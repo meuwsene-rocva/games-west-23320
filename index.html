@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praktijkopleider — Oefenreeks — MBO College West</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --text: #36404D;
+  --text-muted: #526071;
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --surface-subtle: #F9FAFB;
+  --border: #D5DCE4;
+  --border-strong: #B8C3D0;
+  --primary: #E4002B;
+  --primary-hover: #C10D1A;
+  --focus: #1D4ED8;
+
+  /* Vaktechnische & semantische kleuren (gescheiden van merkkleuren) */
+  --ok: #146C43;
+  --ok-bg: #EAF6EF;
+  --ok-border: #76BE97;
+  --warn: #8F4F00;
+  --warn-bg: #FEF6E5;
+  --warn-border: #E2B354;
+  --err: #8A1C1C;
+  --err-bg: #FDF1F1;
+  --err-border: #DF8E8E;
+  --w4: #0F766E;
+  --w4-bg: #ECFDF8;
+  --w4-border: #6EE7D2;
+  --w5: #1E40AF;
+  --w5-bg: #EEF4FF;
+  --w5-border: #93B4F8;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 10px rgba(54, 64, 77, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(54, 64, 77, 0.04);
+}
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.logo-frame {
+  background: #FFFFFF;
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.logo-frame img {
+  display: block;
+  width: 128px;
+  height: auto;
+  aspect-ratio: 176 / 79;
+}
+.title-meta {
+  min-width: 0;
+}
+.kd-tag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--w4);
+  background: var(--w4-bg);
+  border: 1px solid var(--w4-border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 4px;
+}
+.site-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+.site-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+button, .btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+}
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg);
+  border-color: var(--text-muted);
+}
+.btn-ghost {
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--border);
+  font-size: 0.88rem;
+  padding: 7px 12px;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #ECEFF3;
+}
+.btn-ghost[aria-pressed="true"], .btn-ghost[aria-expanded="true"] {
+  background: var(--w5-bg);
+  border-color: var(--w5-border);
+  color: var(--w5);
+}
+
+/* Main container */
+.app-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Cards & Panels */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.card-desc {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+/* Exercise status bar */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.progress-wrap {
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #E4E8EE;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--w4);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+.stat-pill.has-errors {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+
+/* Drawers: Begrippen & Fictief Reglement */
+.info-drawer {
+  background: var(--surface);
+  border: 1.5px solid var(--w5-border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.info-drawer[hidden] { display: none; }
+.info-drawer h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--w5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.glossary-item {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.88rem;
+}
+.glossary-item strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+}
+
+.reglement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.reg-art {
+  background: var(--surface-subtle);
+  border-left: 4px solid var(--w5);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+}
+.reg-art.art-w4 { border-left-color: var(--w4); }
+.reg-art strong { display: block; margin-bottom: 3px; }
+.docent-note-bar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--warn-bg);
+  border: 1px dashed var(--warn-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--warn);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-w4 { background: var(--w4-bg); color: var(--w4); border-color: var(--w4-border); }
+.badge-w5 { background: var(--w5-bg); color: var(--w5); border-color: var(--w5-border); }
+.badge-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.badge-err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+.badge-neutral { background: var(--bg); color: var(--text-muted); border-color: var(--border); }
+
+/* Feedback banners (text + symbol) */
+.feedback-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  margin-top: 14px;
+  font-size: 0.94rem;
+}
+.feedback-box[hidden] { display: none; }
+.feedback-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.feedback-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok);
+}
+.feedback-ok .feedback-icon { background: var(--ok); color: #FFFFFF; }
+.feedback-err {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err);
+}
+.feedback-err .feedback-icon { background: var(--err); color: #FFFFFF; }
+.feedback-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+.feedback-warn .feedback-icon { background: var(--warn); color: #FFFFFF; }
+.feedback-body strong { display: block; margin-bottom: 2px; }
+.feedback-body p { margin: 0; color: var(--text); }
+
+/* SVG Stage */
+.svg-stage {
+  background: #FAFBFD;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+}
+
+/* Interactive grids & choice buttons */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.choice-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 48px;
+  align-items: flex-start;
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--w5);
+  background: #F6F9FF;
+}
+.choice-btn.selected {
+  border-color: var(--w5);
+  background: var(--w5-bg);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--w5);
+}
+.choice-btn.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.choice-btn.is-wrong {
+  border-color: var(--err);
+  background: var(--err-bg);
+}
+.choice-key {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.choice-btn.selected .choice-key {
+  background: var(--w5);
+  color: #FFFFFF;
+  border-color: var(--w5);
+}
+
+/* Matching cards (Ex 1) */
+.pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.item-card {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 82px;
+}
+.item-card:hover:not(:disabled) { border-color: var(--w5); background: #F6F9FF; }
+.item-card.active {
+  border-color: var(--w5);
+  background: var(--w5-bg);
+  box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.2);
+}
+.item-card.placed {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  opacity: 0.9;
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.slot-card {
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 104px;
+}
+.slot-card:hover:not(:disabled) { border-color: var(--w4); background: var(--w4-bg); }
+.slot-card.filled {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.slot-card.trap-warn {
+  border-color: var(--warn-border);
+}
+.slot-card.slot-err {
+  border-style: solid;
+  border-color: var(--err);
+  background: var(--err-bg);
+}
+
+/* Segmented pills for 3-step evidence weighing (Ex 3) */
+.step-section {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-top: 12px;
+}
+.step-section-title {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill-choice {
+  flex: 1 1 170px;
+  min-height: 46px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  justify-content: flex-start;
+  text-align: left;
+}
+.pill-choice:hover:not(:disabled) { border-color: var(--w5); background: #F6F9FF; }
+.pill-choice.selected {
+  border-color: var(--w5);
+  background: var(--w5-bg);
+  color: var(--w5);
+  box-shadow: inset 0 0 0 1px var(--w5);
+}
+
+/* Evidence dossier quote card */
+.evidence-paper {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.evidence-paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.evidence-quote {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+/* Menu Grid (index.html) */
+.menu-hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+.menu-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+.menu-card.done {
+  border-color: var(--ok-border);
+}
+.menu-card h3 {
+  margin: 6px 0 4px;
+  font-size: 1.05rem;
+}
+.menu-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Action bar */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Completion & Certificate */
+.summary-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.cert-shell {
+  background: #FFFFFF;
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-top: 16px;
+  position: relative;
+}
+.cert-accent {
+  height: 6px;
+  background: var(--primary);
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+.cert-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.cert-logo-box {
+  background: #FFFFFF;
+  padding: 6px 8px;
+}
+.cert-logo-box img {
+  width: 148px;
+  height: auto;
+  display: block;
+}
+.cert-title {
+  margin: 0 0 6px;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.cert-name-row {
+  margin: 18px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.cert-name-input {
+  flex: 1 1 260px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+}
+.cert-name-print { display: none; font-size: 1.35rem; font-weight: 700; border-bottom: 2px solid var(--text); padding-bottom: 4px; }
+.cert-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+.cert-meta-grid span { display: block; font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.cert-meta-grid strong { font-size: 1rem; color: var(--text); }
+.cert-footnote {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 14px;
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1120px;
+  margin: 8px auto 24px;
+  padding: 12px 20px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Embed / Canvas iframe mode */
+body.is-embed .site-footer,
+body.is-embed .embed-hide {
+  display: none !important;
+}
+body.is-embed .header-inner {
+  padding: 8px 14px;
+}
+body.is-embed .logo-frame img {
+  width: 108px;
+}
+body.is-embed .app-main {
+  padding: 12px 14px;
+}
+body.is-embed .card {
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+/* Responsive (tablet & mobile) */
+@media (max-width: 820px) {
+  .two-col, .menu-hero {
+    grid-template-columns: 1fr;
+  }
+  .header-inner {
+    padding: 10px 14px;
+  }
+  .app-main {
+    padding: 14px;
+  }
+  .site-title {
+    font-size: 1.1rem;
+  }
+}
+
+/* Print styles for certificate */
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  html, body { background: #FFFFFF !important; color: #000000 !important; }
+  .site-header, .status-bar, .info-drawer, .site-footer, .no-print, .ex-play-area {
+    display: none !important;
+  }
+  .app-main { max-width: 100%; padding: 0; margin: 0; }
+  .card { border: none; box-shadow: none; padding: 0; margin: 0; }
+  .cert-shell {
+    border: 2px solid #36404D;
+    padding: 24px;
+    margin: 0;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cert-accent { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cert-name-input, .cert-name-label { display: none !important; }
+  .cert-name-print { display: block !important; margin-top: 4px; }
+}
+</style>
+</head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="logo-frame">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPCAIAAADEEdjFAAALVUlEQVR4Xu2bCVxNaR/H5/N+XmuJFkWToYyyUxhibFEZ8o6xRVkaEYqxZqlGhCzRtBGl4jWWIVtCSIwo3sgWTY2l0ZDK7bpLd6nuve9Th+M5z9O9kpvJzP//+X7O5//8n/9yT+fnnHs/c+Yz1T/JeKYDAM18Rv7N/tZGnz9AAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOIAgAA4gCIADCALgAIIAOPxlgnAf1DtjsxcZrWOjzx8g0I4gZAcT2Y5KoZiNN/hXE4aiwpdYumrLzPGle/2fxC07s2MDHtdsQucF7BTh9GXkdg2MPn+AoKaCoCuZuOLPF0Rc8ayQ2Vrlu1q3oe5174kp88cgTZTJy6VSaeql9OMnzqb4ub04Fiq5dKDwf8lvZ6gxejROiaU9WaDe6HKA4IMEUXbxGh1XPH8tiBbNjEb2tsnwcy3aF6SnY7AnJCgsLJZfxBMUFT/d/qN475qy9BPZ93OUSiVnEmZ0c3Wo1DfBjS4ECD5IEHSQ9+YOsStiO7orNG6gy9+5JHfVVP1mRufPpJSUiCJDw3fH/mza8nPx4fDS4xFIHPmP88hhVUZ31gxZX53RVQBB7QWhDiSI9Jhgp85fNmnYDGlihct3CR4jPV1dCn9/4DzN01jfBKkEbbU0MH2Ym8cr5iNNiEWSWo9jIMrVGV34IZRfv1PxOJ+OM1TkPilLvUHH6znaFMTz1rb6esZIBNvDoi+lXOnaoTPymzbSW+ox+9D+Q95LfDpbdUeRYx5OxcGeyAncFH71SsYQczNyWM3GsZDF6o2uxVEKRUqBiPEFY73QUn42lYmzCZKtMbyqi438Uv+wV4NcKqveJLxO4wtQBG2Vrg5HjmzvcXqWNDa+4vc8vHk9QQuCYHOMGlfeEvZNt19sZxM4z6OFrqFukxbofmBmbJaZdMS23xATPSOUIIz2frz2e+TM916DjgaNdKf1t/Ye2tOlf2/Ns5S8V+wsenpNjO7J6V91aUs6DGd9QhCiuf6MTypA41J2OIlxFE+fs4KjBSFPTMELpZH7mSWrJ9nuox9BPR8kiFf2bnjOVp8Vyx37yhIir62dGeri2LdbT2H0MnnyvmNe33m5ulxeO+vowglR7qPzt3iNtu5m3uZLC70WPsNtnob7XAz+kbfNO27yYF+HSk3Qg3jveeHVGd0Wh73YiPK7ObggWPBMvBBphehDoKy8o4Syu4Qg0FEad4RdVmQ/wj8M45Rdvck4r/o70/21xQcJgsj57Ubaktme9zfOEkQtfbT1B1/3qSW7NsgStsuSYr0cBkhPRKCfFVfWu1tZdrPtb4fuDQ/TzxX8elKeFJe1c82jkIV+9jYbRn1FT6EH1drozjjMnx59B2KvAf3IQHcpPMLGha6LiT440uhDbLD81gPUlhYEC9rCO9AJdH8tUntBoKcsmaRSpaVl3Dt//GbCnqDFnnm3M7KvXs7+OSQ5PCA27pD4cIQ4flvyCleBoDQyPGrssGHLp0++4D0xZb3nnYAZ/53uIHqao6puEO/jCgJfEoJgfeWbJ4u6QtYXTvNGS/GyTWxQUcRDjwNaEEQH8dKNeLc6FQFO7QVBZlTZgwe5KRfTYnbGtTezSIgK6djWwmHYN18PdKyoUBTfShcdj846tX/vmiV92plvGTeoi0nrdXNmJMeFFJ6NRjcMpkMNB9XO6OY49FWhHxmK/AIUEU5aiAfRd0y8UJ5wAd9lu+ERWhCI8sz76vIrnuRXJmTcRcfSwEh8nHbRpiAkEvmFC2k3rmXoNG7+ZRsLh0HDoqcON2vVFl3ssM0hpWLpH38U+E8dO7pjO1dry8k9LYebm3UxMTXUb9XFqvvWLZHbYw6pajao1kY3r/+wEvk4aFMQN29mJSVdQoKIiogMGNVvXJf2m8cMsLOx6WDe0WGIPbpt8POybxwIj/edlR/jH+vjlR+8aIxtHxtzC5+VAcFBETujD8rk5fQg+bHz5KTaGt283oJ0oCgoQkd0b6B36w6tCcKgucl174mBYwZe9XWdO8puldMA2clIQezqTD+33ta2ifHxCXOdvBy/fnY7nZ+fJ0mIzt0dKjgdN8G2V+vmRpNtOjn3sBzftb2ejiE9iJ5Va6M7AwRaE0Qnq+7S4+GyxB28vYE3A74PmzRUci1RdnrXrxHr+/aynT+ge17QnHs+LsO7dvH+j523Q9+4+S7tDY31dAx2uwy5vmT8nZWTj8wc0ejfOid7jXznrFob3Rkg0J4gzC1L968VxoeUHtz0cpdv5ppph9wcVtj1HNjfrkkD3UEdLU8smOTU2xp9nzBtqoe+Q/QwNLQwNJ4yZdY3trZpi8cfmTVy21TH5rpGxcUv6Vn0OFXVRyJD7zK6LUCgNUEgk8vLREJpeXmFXFZeELv88KKJ6YHuzXT0rbv0aFD1VkTTRnroqNdQp2fr1t3afDHCflTAuuDUa/d/vZK5buXqDQEbBK8EqupmsQjHzy9Ly+T3GavhY2gwuiFAoE1BICspESFB3LmdbW1mZtDc+Ku+g630DdGPDvuhjkgN6Ing6ure3qLzoA4WjEQmO7v5+G08de7ahdSsZwU8tg89TgPY/HcYXQsQaFkQIpFEKpEXFgvSMnI27jjIi139Z7S/z4h+nar+sxaibVurwKUL727yfBEy79vR4+bMXuDmsSjh9OWzKZlEK3qiBohadUYXAgRaFgQyiVR2Je12dl7hnlmjTi2aKMi8GL9gkvt8P6PmJiZGnzsMHn5h+ZRHP82Lnuc8sKMVumd4zl2UfPmuEHvxjjV6qAbI4uqMrgIItC8IZEmpNxIj1oU6DxE8vCU6GJRx5/fUzBzvNSEXL2fG7Dqg20DnRfBcUZyvlUkr9GP1Sd5zvqAaNTBGz6XhW39LlqkxupaFSCBKFMUl7+xA8L759YQ6EQSywvsZyatnnFs6/lbMqvu5T7Ny/kDfEnIe5mdlP2nW1MDY8PM2rdq1NDA11m9FVlZn9PQafgzC6HIW2YHEygyFgmiLL8Urt9CF6sDLPyFqKogPsajDZzxX/XTi3BXki8SSbWE7rLv3NjX+4vupMwufF5HZdWn0+ePgOUQJUc4sRe4r2Ygiv4DOZ+zTem/qYwii/hh9/jhsjlJc+UofupDoKJy+jLMlEL1pVmVKJQ9TA2NsPmMgCC0b7z2fCxqMPn8cRgGKp8/ZZMZRSmXoKPkpjo0w+USawMkD74ZnfkL8xYKQbIkhQ5TxPpYgiEH0stpPgoLCCT8QETaTHlHPqakgBONevw7DOKhSvDwIX2K5Kp7ZQARyKp7kV2TlMru8qheHkKN8yWciqBY5TAf5kbNsEyaOHPGSDcynfN32jS/75RSzZI81NKaDBthM9LOicon97x54Al2IKA2MZHYFI2dqzqzP1FQQvKozLLFyRN/D8Qiv6tVTRd6fzPKtycukUb9U3Mth04gjY4wvj0+S7T9JJ9D5jEmCdkm2Vt5a1CWoMx51/gREJrq0zLL8buWJ4AlKiZTNZJyy81cZp9Q3GM8kHiX1nJoKQvXmb8Q6rM/uMg77bpnQZXH5nd9K/UPZXebIvPDDtxmDx+me8qPn8M5824lsgmRzNL7Fjn6n4YOqRbrjAJFJF75tp1JJYw6jiHDcPDz4Oq3i9b8cNvJJ8H6CYN6jRI544XqeGkEgh99jNE+9INBR5OHH+m8d9KCheuIJIrfljF93ggDeQxB/A6PPHyAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXAAQQAcQBAABxAEwAEEAXD4P7FddF9IaUEwAAAAAElFTkSuQmCC" alt="MBO College West" width="128" height="57">
+        </div>
+        <div class="title-meta">
+          <div class="kd-tag">Praktijkopleider · KD 23320 · Opleiding 25801 · Niv. 4</div>
+          <h1 class="site-title">Praktijkopleider — Oefenreeks</h1>
+          <p class="site-subtitle embed-hide">Woonzorgcentrum De Linde · 5 interactieve praktijkoefeningen</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" id="btn-back-menu" hidden>← Keuzemenu</button>
+        <button type="button" class="btn-ghost" id="btn-glossary" aria-expanded="false">📘 Begrippen</button>
+        <button type="button" class="btn-ghost" id="btn-sound" aria-pressed="true">🔊 Geluid aan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="main-content">
+    <div class="info-drawer" id="global-glossary" hidden></div>
+    
+  <section id="menu-view">
+    <div class="card">
+      <div class="menu-hero">
+        <div>
+          <span class="badge badge-w4">Fictieve werkplek · Woonzorgcentrum De Linde</span>
+          <h2 class="card-title" style="margin-top:8px;font-size:1.35rem;">Oefenreeks Praktijkopleider (niv. 4)</h2>
+          <p class="card-desc">Oefen stap voor stap vijf kerntaken uit SBB-kwalificatiedossier <strong>KD 23320</strong> (opleidingscode <strong>25801</strong>, profiel <strong>P1 Praktijkopleider</strong>): van bpv organiseren en leerplan bijstellen tot bewijs wegen (<code>W4</code> vs. <code>W5</code>), werkbegeleider coachen en een afsluitende praktijkopdracht met oefencertificaat vanaf 80%.</p>
+          <p id="menu-progress-text" style="margin:10px 0 0;font-weight:700;color:var(--w4);"></p>
+        </div>
+        <div class="svg-stage" style="margin-bottom:0;">
+          <svg viewBox="0 0 380 180" role="img" aria-label="Overzicht Woonzorgcentrum De Linde">
+            <rect x="4" y="4" width="372" height="172" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <rect x="26" y="46" width="210" height="110" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+            <rect x="26" y="46" width="210" height="24" rx="6" fill="#36404D"/>
+            <text x="131" y="62" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">WOONZORGCENTRUM DE LINDE</text>
+            <rect x="44" y="84" width="42" height="28" rx="4" fill="#E0F2FE" stroke="#94A3B8"/>
+            <rect x="100" y="84" width="42" height="28" rx="4" fill="#EAF6EF" stroke="#76BE97"/>
+            <rect x="156" y="84" width="62" height="28" rx="4" fill="#EEF4FF" stroke="#93B4F8"/>
+            <rect x="108" y="124" width="36" height="32" rx="3" fill="#CBD5E1" stroke="#64748B"/>
+            <!-- Lindeboom -->
+            <circle cx="304" cy="86" r="34" fill="#86EFAC" stroke="#146C43" stroke-width="2"/>
+            <rect x="298" y="114" width="12" height="42" fill="#92400E"/>
+            <line x1="16" y1="156" x2="364" y2="156" stroke="#94A3B8" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="docent-note-bar" style="margin-top:14px;">
+        <strong>Oefenversie · Docentcontrole:</strong> Alle personen en het BPV-/examenreglement van <em>Woonzorgcentrum De Linde</em> zijn fictief. Cohort en lokale regels van MBO College West staan open ter controle door het docententeam.
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <section id="exercise-root" hidden></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>MBO College West (ROC van Amsterdam) · Praktijkopleider (KD 23320 / 25801 niv. 4, versie Gewijzigd 2022)</span>
+    <span>Fictieve oefenlocatie: Woonzorgcentrum De Linde · Oefenversie (cohort &amp; lokale regels ter docentcontrole)</span>
+  </footer>
+
+  <script>
+    window.__COLLEGE_LOGO__ = "data:image/png;base64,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";
+    
+/* ===== Geluid (subtiel, uitschakelbaar via Web Audio API) ===== */
+const SoundFX = (() => {
+  let enabled = true;
+  let ctx = null;
+  function getCtx() {
+    if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+    }
+    return ctx;
+  }
+  function tone(freq, dur, type, gainVal, delay) {
+    if (!enabled) return;
+    try {
+      const c = getCtx();
+      if (!c) return;
+      if (c.state === 'suspended') c.resume();
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(gainVal || 0.06, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur);
+    } catch (_) {}
+  }
+  return {
+    isEnabled: () => enabled,
+    toggle: () => { enabled = !enabled; return enabled; },
+    ok: () => { tone(523.25, 0.11, 'sine', 0.06, 0); tone(659.25, 0.16, 'sine', 0.06, 0.09); },
+    err: () => { tone(240, 0.16, 'triangle', 0.06, 0); tone(196, 0.2, 'triangle', 0.05, 0.12); },
+    win: () => { tone(523.25, 0.12, 'sine', 0.06, 0); tone(659.25, 0.12, 'sine', 0.06, 0.1); tone(783.99, 0.24, 'sine', 0.07, 0.2); }
+  };
+})();
+
+/* ===== Embed-detectie (?embed=true of iframe) ===== */
+function detectEmbedMode() {
+  const params = new URLSearchParams(window.location.search);
+  let inIframe = false;
+  try { inIframe = window.self !== window.top; } catch (_) { inIframe = true; }
+  if (params.get('embed') === 'true' || inIframe) {
+    document.body.classList.add('is-embed');
+  }
+}
+
+/* ===== Begrippenlijst & Fictief Reglement De Linde ===== */
+const GLOSSARY = [
+  { term: 'BPV (Beroepspraktijkvorming)', def: 'Het leren in de praktijk bij een erkend leerbedrijf, zoals Woonzorgcentrum De Linde.' },
+  { term: 'Leerplaatsprofiel (B1-K1-W1)', def: 'Beschrijving van een afdeling/werkplek: welke taken, begeleiding en mbo-niveaus daar mogelijk zijn.' },
+  { term: 'Individueel leerplan (B1-K2-W2)', def: 'Persoonlijk plan met SMART-leerdoelen en leeractiviteiten, afgestemd op student, leerbedrijf en opleidingseisen.' },
+  { term: 'Ontwikkelgerichte beoordeling (B1-K2-W4)', def: 'Formatieve beoordeling tijdens het leerproces gericht op voortgang, feedback en groei — géén examenuitslag.' },
+  { term: 'Bpv-examinering (B1-K2-W5)', def: 'Kwalificerende beoordeling volgens vastgestelde exameneisen en procedures; de onderwijsinstelling is eindverantwoordelijk.' },
+  { term: 'Objectiviteit & validiteit', def: 'Oordelen op basis van concrete, zichtbare waarnemingen met het juiste beoordelingsinstrument (geen meningen).' },
+  { term: 'STARR-reflectie', def: 'Gestructureerde reflectiemethode: Situatie, Taak, Actie, Resultaat en Reflectie.' },
+  { term: 'PDCA-cyclus (B1-K4-W3)', def: 'Plan – Do – Check – Act: cyclisch evalueren en verbeteren van de kwaliteit van de bpv.' }
+];
+
+const REGLEMENT_HTML = `
+  <div class="reglement-grid">
+    <div class="reg-art art-w4">
+      <strong>Art. 1 — Scheiding W4 vs. W5</strong>
+      Ontwikkelgerichte feedback (<code>B1-K2-W4</code>) meet tussentijdse voortgang en stuurt het leren bij. Bpv-examinering (<code>B1-K2-W5</code>) is kwalificerend en valt onder eindverantwoordelijkheid van de onderwijsinstelling.
+    </div>
+    <div class="reg-art">
+      <strong>Art. 2 — Objectiviteit (waarneming)</strong>
+      Beoordelingen beschrijven concreet, observeerbaar gedrag in de praktijk — nooit persoonlijke meningen of algemene etiketten (zoals "aardig" of "hardwerkend").
+    </div>
+    <div class="reg-art">
+      <strong>Art. 3 — Authenticiteit &amp; volledigheid</strong>
+      Elk bewijsstuk bevat naam student, datum, leercontext en paraaf/handtekening van student én bevoegd begeleider of beoordelaar.
+    </div>
+    <div class="reg-art">
+      <strong>Art. 4 — Instrument &amp; escalatie (W5)</strong>
+      Gebruik altijd het actuele, vastgestelde beoordelingsinstrument en bevoegde bemensing. Bij een afwijking in een examen meldt de praktijkopleider dit direct bij de onderwijsinstelling en past nooit zelfstandig examenregels aan.
+    </div>
+  </div>
+  <div class="docent-note-bar">
+    <strong>Fictief oefenreglement (Woonzorgcentrum De Linde):</strong>
+    Cohort/schooljaar: <em>[open voor docentcontrole]</em> · Lokale bpv- en examenregels MBO College West: <em>[open voor docentcontrole]</em>.
+  </div>
+`;
+
+function renderGlossaryDrawer(container) {
+  container.innerHTML = `
+    <h3>
+      <span>📘 Begrippenlijst Praktijkopleider (KD 23320)</span>
+      <button type="button" class="btn-ghost" data-close-drawer>Sluiten ✕</button>
+    </h3>
+    <div class="glossary-grid">
+      ${GLOSSARY.map(g => `<div class="glossary-item"><strong>${g.term}</strong>${g.def}</div>`).join('')}
+    </div>
+  `;
+}
+
+function renderReglementDrawer(container) {
+  container.innerHTML = `
+    <h3>
+      <span>📋 Fictief BPV- &amp; Examenreglement — Woonzorgcentrum De Linde</span>
+      <button type="button" class="btn-ghost" data-close-drawer>Sluiten ✕</button>
+    </h3>
+    ${REGLEMENT_HTML}
+  `;
+}
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* =========================================================================
+   OEFENING 1 — Fictieve bpv organiseren (B1-K2-W1 p.11, i.c.m. B1-K1-W1 p.7-8)
+   ========================================================================= */
+function mountExercise1(root, opts) {
+  const STUDENTS = [
+    { id: 'mila', name: 'Mila Hendriks', level: 'BOL niv. 3 · 1e jaar', need: 'Basiszorg leren; veel structuur en ervaren begeleider nodig.', targetSlot: 'esdoorn' },
+    { id: 'daan', name: 'Daan Peters', level: 'BBL niv. 4 · 2e jaar', need: 'Complexe zorg & coördinatie; zelfstandig inzetbaar.', targetSlot: 'berk-lotte' },
+    { id: 'youssef', name: 'Youssef Amrani', level: 'BOL niv. 3 · MZ', need: 'Groepsactiviteiten & welzijnsbegeleiding organiseren.', targetSlot: 'wilg' }
+  ];
+  const SLOTS = [
+    { id: 'esdoorn', dept: 'Afdeling Esdoorn', type: 'Somatiek basis', mentor: 'Karim (ervaren · 1/2 bezet)', cap: 'Ruimte voor 1e-jaars niv. 3', trap: false },
+    { id: 'berk-lotte', dept: 'Afdeling Berk', type: 'Psychogeriatrie complex', mentor: 'Lotte (senior · 0/2 bezet)', cap: 'Bevoegd niv. 4 complexe zorg', trap: false },
+    { id: 'berk-sanne', dept: 'Afdeling Berk', type: 'Psychogeriatrie complex', mentor: 'Sanne (startend · 2/2 VOL)', cap: 'Geen extra capaciteit!', trap: true },
+    { id: 'wilg', dept: 'Afdeling Wilg', type: 'Dagbesteding & Welzijn', mentor: 'Roos (ervaren · 1/2 bezet)', cap: 'Welzijn & groepsactiviteiten', trap: false }
+  ];
+  const MILESTONES = [
+    { id: 'intro', label: 'Introductie & hulpmiddelen', detail: 'Kennismaking, pasje, rooster & werkafspraken', targetWeek: 'w1' },
+    { id: 'voortgang', label: 'Tussentijdse voortgang', detail: 'Voortgangsgesprek & ontwikkelgerichte feedback', targetWeek: 'w10' },
+    { id: 'beoordeling', label: 'Eindbeoordeling & borging', detail: 'Beoordeling afronden en resultaten registreren', targetWeek: 'w19' }
+  ];
+  const WEEKS = [
+    { id: 'w1', label: 'Week 1 (Start bpv)' },
+    { id: 'w10', label: 'Week 10 (Halverwege)' },
+    { id: 'w19', label: 'Week 19 (Afronding)' }
+  ];
+
+  let state = {};
+  function reset() {
+    state = {
+      selectedStudent: null,
+      matched: {}, // slotId -> studentId
+      selectedMilestone: null,
+      planned: {}, // weekId -> milestoneId
+      errors: 0,
+      lastSlotErr: null,
+      feedback: null, // { type, title, text }
+      completed: false
+    };
+    render();
+  }
+
+  function totalDone() {
+    return Object.keys(state.matched).length + Object.keys(state.planned).length;
+  }
+
+  function svgBoard() {
+    const m = state.matched;
+    const p = state.planned;
+    const studentName = id => { const s = STUDENTS.find(x => x.id === id); return s ? s.name : ''; };
+    const slotFill = (id, trap) => m[id] ? '#EAF6EF' : (state.lastSlotErr === id ? '#FDF1F1' : (trap ? '#FEF6E5' : '#FFFFFF'));
+    const slotStroke = (id, trap) => m[id] ? '#146C43' : (state.lastSlotErr === id ? '#8A1C1C' : (trap ? '#E2B354' : '#94A3B8'));
+    const wkFill = id => p[id] ? '#EAF6EF' : '#FFFFFF';
+    const wkStroke = id => p[id] ? '#146C43' : '#94A3B8';
+    const wkText = id => { const ms = MILESTONES.find(x => x.id === p[id]); return ms ? ms.label : 'Leeg tijdvak'; };
+    return `
+    <svg viewBox="0 0 840 270" role="img" aria-label="BPV-planbord Woonzorgcentrum De Linde">
+      <rect x="4" y="4" width="832" height="262" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="4" y="4" width="832" height="36" rx="12" fill="#36404D"/>
+      <rect x="4" y="28" width="832" height="12" fill="#36404D"/>
+      <text x="20" y="27" fill="#FFFFFF" font-size="14" font-weight="700">BPV-PLANBORD · WOONZORGCENTRUM DE LINDE (KD 23320 · B1-K2-W1)</text>
+      <text x="820" y="27" text-anchor="end" fill="#E2E8F0" font-size="12" font-weight="600">${totalDone()}/6 ingepland</text>
+
+      <!-- Afdelingen rij -->
+      ${[
+        { id: 'esdoorn', x: 18, title: 'Esdoorn · Basis', sub: 'Karim (1/2 vrij)', trap: false },
+        { id: 'berk-lotte', x: 222, title: 'Berk · PG Complex', sub: 'Lotte (0/2 vrij)', trap: false },
+        { id: 'berk-sanne', x: 426, title: 'Berk · PG Complex', sub: 'Sanne (2/2 VOL!)', trap: true },
+        { id: 'wilg', x: 630, title: 'Wilg · Dagbesteding', sub: 'Roos (1/2 vrij)', trap: false }
+      ].map(b => `
+        <g>
+          <rect x="${b.x}" y="52" width="192" height="104" rx="9" fill="${slotFill(b.id, b.trap)}" stroke="${slotStroke(b.id, b.trap)}" stroke-width="2"/>
+          <text x="${b.x + 12}" y="73" fill="#36404D" font-size="13" font-weight="700">${b.title}</text>
+          <text x="${b.x + 12}" y="91" fill="${b.trap ? '#8F4F00' : '#526071'}" font-size="11.5" font-weight="600">${b.sub}</text>
+          <!-- Capaciteitsbalk -->
+          <rect x="${b.x + 12}" y="100" width="168" height="7" rx="3.5" fill="#E2E8F0"/>
+          <rect x="${b.x + 12}" y="100" width="${b.trap ? 168 : (m[b.id] ? 140 : (b.id === 'berk-lotte' ? 16 : 84))}" height="7" rx="3.5" fill="${b.trap ? '#D97706' : (m[b.id] ? '#146C43' : '#0F766E')}"/>
+          ${m[b.id]
+            ? `<rect x="${b.x + 12}" y="116" width="168" height="28" rx="6" fill="#146C43"/>
+               <text x="${b.x + 22}" y="134" fill="#FFFFFF" font-size="12" font-weight="700">✓ ${studentName(m[b.id])}</text>`
+            : `<rect x="${b.x + 12}" y="116" width="168" height="28" rx="6" fill="${b.trap ? '#FDECC8' : '#F1F5F9'}" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+               <text x="${b.x + 96}" y="134" text-anchor="middle" fill="${b.trap ? '#8F4F00' : '#64748B'}" font-size="11.5" font-weight="600">${b.trap ? '▲ Geen plek vrij' : 'Wacht op match'}</text>`
+          }
+        </g>
+      `).join('')}
+
+      <!-- Tijdlijn rij -->
+      <text x="20" y="180" fill="#36404D" font-size="12.5" font-weight="700">BPV-TIJDLIJN (20 WEKEN)</text>
+      <line x1="36" y1="224" x2="804" y2="224" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      ${[
+        { id: 'w1', x: 24, label: 'Week 1' },
+        { id: 'w10', x: 300, label: 'Week 10' },
+        { id: 'w19', x: 576, label: 'Week 19' }
+      ].map(w => `
+        <g>
+          <rect x="${w.x}" y="192" width="240" height="60" rx="8" fill="${wkFill(w.id)}" stroke="${wkStroke(w.id)}" stroke-width="2"/>
+          <text x="${w.x + 12}" y="213" fill="#1E40AF" font-size="12" font-weight="700">${w.label}</text>
+          <text x="${w.x + 12}" y="236" fill="${p[w.id] ? '#146C43' : '#64748B'}" font-size="12" font-weight="600">${p[w.id] ? '✓ ' + wkText(w.id) : wkText(w.id)}</text>
+        </g>
+      `).join('')}
+    </svg>`;
+  }
+
+  function assignStudentToSlot(slotId) {
+    if (!state.selectedStudent) {
+      state.feedback = { type: 'warn', title: 'Kies eerst een student', text: 'Selecteer hierboven eerst een studentkaart en klik daarna op de passende afdeling.' };
+      render();
+      return;
+    }
+    const stu = STUDENTS.find(s => s.id === state.selectedStudent);
+    const slot = SLOTS.find(sl => sl.id === slotId);
+    if (state.matched[slotId]) return;
+
+    if (stu.targetSlot === slotId) {
+      state.matched[slotId] = stu.id;
+      state.selectedStudent = null;
+      state.lastSlotErr = null;
+      state.feedback = {
+        type: 'ok',
+        title: `Match akkoord: ${stu.name} → ${slot.dept} (${slot.mentor.split(' ')[0]})`,
+        text: 'Het leerplaatsprofiel, mbo-niveau en de begeleiderscapaciteit sluiten op elkaar aan.'
+      };
+      SoundFX.ok();
+    } else {
+      state.errors++;
+      state.lastSlotErr = slotId;
+      let reason = '';
+      if (slot.trap) {
+        reason = `Gevolg: Sanne is startend werkbegeleider en zit al op maximale capaciteit (2/2). Extra belasting geeft risico op uitval en zwakke begeleiding. Herstel: kies een werkbegeleider met vrije capaciteit die past bij ${stu.name}.`;
+      } else if (stu.id === 'mila' && slotId === 'berk-lotte') {
+        reason = `Gevolg: Psychogeriatrie complex is te zwaar voor een 1e-jaars BOL-student die eerst basiszorg moet oefenen. Herstel: plaats Mila op een basisafdeling met structuur.`;
+      } else if (stu.id === 'mila' && slotId === 'wilg') {
+        reason = `Gevolg: Afdeling Wilg biedt welzijn/dagbesteding maar onvoldoende basiszorg uit Mila's leerplaatsprofiel. Herstel: kies Afdeling Esdoorn (Somatiek basis).`;
+      } else if (stu.id === 'daan') {
+        reason = `Gevolg: Daan (BBL niv. 4, 2e jaar) heeft complexe zorg en coördinatietaken nodig. Op ${slot.dept} kan hij zijn niveau-4 leerdoelen niet halen. Herstel: match Daan met een senior begeleider op een complexe afdeling.`;
+      } else {
+        reason = `Gevolg: Youssef (Maatschappelijke Zorg) moet groepsactiviteiten en welzijn oefenen. Op ${slot.dept} ligt de nadruk te eenzijdig op medische zorg. Herstel: plaats Youssef op Afdeling Wilg.`;
+      }
+      state.feedback = { type: 'err', title: `Mismatch bij ${stu.name} op ${slot.dept}`, text: reason };
+      SoundFX.err();
+    }
+    checkComplete();
+    render();
+  }
+
+  function assignMilestoneToWeek(weekId) {
+    if (!state.selectedMilestone) {
+      state.feedback = { type: 'warn', title: 'Kies eerst een mijlpaal', text: 'Selecteer eerst een mijlpaalkaart (introductie, voortgang of eindbeoordeling) en kies daarna een tijdvak.' };
+      render();
+      return;
+    }
+    const ms = MILESTONES.find(x => x.id === state.selectedMilestone);
+    if (state.planned[weekId]) return;
+
+    if (ms.targetWeek === weekId) {
+      state.planned[weekId] = ms.id;
+      state.selectedMilestone = null;
+      state.feedback = {
+        type: 'ok',
+        title: `Ingepland: ${ms.label} in ${WEEKS.find(w => w.id === weekId).label}`,
+        text: 'De mijlpaal staat op het juiste moment in het leertraject.'
+      };
+      SoundFX.ok();
+    } else {
+      state.errors++;
+      let reason = '';
+      if (ms.id === 'intro') {
+        reason = 'Gevolg: Zonder introductie in Week 1 start de student zonder toegangspas, werkafspraken en veilige kennismaking (B1-K1-W3). Herstel: plan de introductie direct in Week 1.';
+      } else if (ms.id === 'voortgang') {
+        reason = 'Gevolg: Als het tussentijdse voortgangsgesprek niet halverwege plaatsvindt, signaleer je achterstanden te laat om bij te sturen. Herstel: plan dit in Week 10.';
+      } else {
+        reason = 'Gevolg: De eindbeoordeling moet aan het slot van het traject staan zodat alle leerdoelen voldoende zijn geoefend. Herstel: plan de eindbeoordeling in Week 19.';
+      }
+      state.feedback = { type: 'err', title: `Onlogisch moment voor ${ms.label}`, text: reason };
+      SoundFX.err();
+    }
+    checkComplete();
+    render();
+  }
+
+  function checkComplete() {
+    if (totalDone() === 6 && !state.completed) {
+      state.completed = true;
+      SoundFX.win();
+      if (opts && opts.onComplete) opts.onComplete(1, { errors: state.errors });
+    }
+  }
+
+  function render() {
+    const done = totalDone();
+    const pct = Math.round((done / 6) * 100);
+    const matchedStudentIds = Object.values(state.matched);
+    const plannedMilestoneIds = Object.values(state.planned);
+    const phaseBReady = matchedStudentIds.length === 3;
+
+    root.innerHTML = `
+      <div class="status-bar" role="region" aria-label="Voortgang oefening 1">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Voortgang: ${done} van 6 onderdelen</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="status-pills">
+          <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
+          <button type="button" class="btn-secondary" data-action="reset">↺ Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-w4">B1-K2-W1 (p. 11) · i.c.m. B1-K1-W1 (p. 7–8)</span>
+            <h2 class="card-title" style="margin-top:6px;">Oefening 1 · Fictieve bpv organiseren</h2>
+            <p class="card-desc">Jij bent praktijkopleider bij <strong>Woonzorgcentrum De Linde</strong>. Koppel eerst 3 nieuwe studenten aan de juiste afdeling en werkbegeleider, en plan daarna de 3 verplichte bpv-mijlpalen op de tijdlijn.</p>
+          </div>
+        </div>
+
+        <div class="svg-stage">${svgBoard()}</div>
+
+        ${state.feedback ? `
+          <div class="feedback-box feedback-${state.feedback.type}" role="status" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : (state.feedback.type === 'err' ? '✕' : '!')}</span>
+            <div class="feedback-body">
+              <strong>${escHtml(state.feedback.title)}</strong>
+              <p>${escHtml(state.feedback.text)}</p>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="step-section">
+          <h3 class="step-section-title">Stap A · Kies een student en klik op de passende leerwerkplek (${matchedStudentIds.length}/3)</h3>
+          <div class="pool-grid">
+            ${STUDENTS.map(s => {
+              const isPlaced = matchedStudentIds.includes(s.id);
+              const isSel = state.selectedStudent === s.id;
+              return `
+                <button type="button" class="item-card ${isPlaced ? 'placed' : ''} ${isSel ? 'active' : ''}"
+                  data-select-student="${s.id}" ${isPlaced ? 'disabled' : ''} aria-pressed="${isSel}">
+                  <span class="badge ${isPlaced ? 'badge-ok' : 'badge-neutral'}">${isPlaced ? '✓ Gematcht' : s.level}</span>
+                  <strong>${s.name}</strong>
+                  <span style="font-size:0.86rem;color:var(--text-muted);">${s.need}</span>
+                </button>`;
+            }).join('')}
+          </div>
+
+          <div class="slot-grid">
+            ${SLOTS.map(sl => {
+              const stuId = state.matched[sl.id];
+              const stu = STUDENTS.find(s => s.id === stuId);
+              return `
+                <button type="button" class="slot-card ${stu ? 'filled' : ''} ${sl.trap ? 'trap-warn' : ''} ${state.lastSlotErr === sl.id ? 'slot-err' : ''}"
+                  data-assign-slot="${sl.id}" ${stu ? 'disabled' : ''}>
+                  <span class="badge ${stu ? 'badge-ok' : (sl.trap ? 'badge-warn' : 'badge-w4')}">${stu ? '✓ Geplaatst: ' + stu.name : sl.type}</span>
+                  <strong>${sl.dept}</strong>
+                  <span style="font-size:0.85rem;color:var(--text-muted);">${sl.mentor}</span>
+                  <span style="font-size:0.82rem;color:${sl.trap ? 'var(--warn)' : 'var(--text-muted)'};">${sl.cap}</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="step-section">
+          <h3 class="step-section-title">Stap B · Plan de bpv-mijlpalen op de 20-wekentijdlijn (${plannedMilestoneIds.length}/3) ${!phaseBReady ? '<span class="badge badge-neutral">Rond eerst Stap A af</span>' : ''}</h3>
+          <div class="pool-grid">
+            ${MILESTONES.map(ms => {
+              const isPlaced = plannedMilestoneIds.includes(ms.id);
+              const isSel = state.selectedMilestone === ms.id;
+              return `
+                <button type="button" class="item-card ${isPlaced ? 'placed' : ''} ${isSel ? 'active' : ''}"
+                  data-select-ms="${ms.id}" ${(!phaseBReady || isPlaced) ? 'disabled' : ''} aria-pressed="${isSel}">
+                  <span class="badge ${isPlaced ? 'badge-ok' : 'badge-w5'}">${isPlaced ? '✓ Ingepland' : 'Mijlpaal'}</span>
+                  <strong>${ms.label}</strong>
+                  <span style="font-size:0.85rem;color:var(--text-muted);">${ms.detail}</span>
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="slot-grid">
+            ${WEEKS.map(w => {
+              const msId = state.planned[w.id];
+              const ms = MILESTONES.find(x => x.id === msId);
+              return `
+                <button type="button" class="slot-card ${ms ? 'filled' : ''}" style="min-height:76px;"
+                  data-assign-week="${w.id}" ${(!phaseBReady || ms) ? 'disabled' : ''}>
+                  <strong>${w.label}</strong>
+                  <span style="font-size:0.86rem;color:${ms ? 'var(--ok)' : 'var(--text-muted)'};">${ms ? '✓ ' + ms.label : 'Klik om geselecteerde mijlpaal hier te plaatsen'}</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        ${state.completed ? `
+          <div class="feedback-box feedback-ok" role="status">
+            <span class="feedback-icon" aria-hidden="true">✓</span>
+            <div class="feedback-body">
+              <strong>Oefening 1 voltooid — BPV-planning De Linde gereed!</strong>
+              <p>Alle 3 studenten zijn passend gematcht op leerplaatsprofiel en werkbegeleiderscapaciteit (Sanne bleef terecht ontzien) en de tijdlijn is compleet. Aantal fouten: ${state.errors}.</p>
+              <div class="summary-list">
+                <div class="summary-item"><span>✓</span><span><strong>Karim (Esdoorn):</strong> begeleidt Mila Hendriks (basiszorg, structuur).</span></div>
+                <div class="summary-item"><span>✓</span><span><strong>Lotte (Berk):</strong> begeleidt Daan Peters (complexe zorg &amp; coördinatie niv. 4).</span></div>
+                <div class="summary-item"><span>✓</span><span><strong>Roos (Wilg):</strong> begeleidt Youssef Amrani (dagbesteding &amp; welzijn).</span></div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    root.querySelector('[data-action="reset"]').addEventListener('click', reset);
+    root.querySelectorAll('[data-select-student]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedStudent = btn.getAttribute('data-select-student');
+        state.lastSlotErr = null;
+        render();
+      });
+    });
+    root.querySelectorAll('[data-assign-slot]').forEach(btn => {
+      btn.addEventListener('click', () => assignStudentToSlot(btn.getAttribute('data-assign-slot')));
+    });
+    root.querySelectorAll('[data-select-ms]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedMilestone = btn.getAttribute('data-select-ms');
+        render();
+      });
+    });
+    root.querySelectorAll('[data-assign-week]').forEach(btn => {
+      btn.addEventListener('click', () => assignMilestoneToWeek(btn.getAttribute('data-assign-week')));
+    });
+  }
+
+  reset();
+}
+
+/* =========================================================================
+   OEFENING 2 — Individueel leerplan bijstellen (B1-K2-W2 p.11, B1-K2-W3 p.12)
+   ========================================================================= */
+function mountExercise2(root, opts) {
+  const ITEMS = [
+    {
+      id: 'comm',
+      area: '1. Communicatie met bewoners',
+      current: '“Ik wil tijdens mijn stage gewoon beter communiceren met de bewoners.”',
+      signal: 'Signaal werkbegeleider Roos: het doel is zo vaag dat we niet kunnen zien wanneer het behaald is.',
+      criteriaTag: 'Meetbaarheid (SMART)',
+      options: [
+        { id: 'a', text: '“Ik ben elke dag vriendelijk en geduldig tegen alle bewoners op afdeling Wilg.”', ok: false,
+          err: 'Gevolg: “vriendelijk” blijft subjectief en niet objectief toetsbaar. Herstel: maak concreet welk gedrag, hoe vaak en hoe het geobserveerd wordt.' },
+        { id: 'b', text: '“In week 8 voert Samira 3 geplande bewoner-gesprekken met luistertechnieken (LSD), geobserveerd door Roos met het observatieformulier.”', ok: true,
+          okMsg: 'Sterk SMART bijgesteld: concreet gedrag, aantal, tijdstip én meetinstrument zijn helder.' },
+        { id: 'c', text: '“Dit leerdoel schrappen we, want Samira praat al makkelijk met collega’s.”', ok: false,
+          err: 'Gevolg: een verplichte opleidingseis valt weg uit het leerplan. Herstel: schrap geen opleidingseis, maar maak het doel concreet en toetsbaar.' }
+      ]
+    },
+    {
+      id: 'groep',
+      area: '2. Groepsactiviteiten (knelpunt verbouwing)',
+      current: '“Wekelijks een grote zaalactiviteit voor 30 bewoners organiseren op afdeling Wilg.”',
+      signal: 'Signaal De Linde: door verbouwing is de grote zaal van Wilg 8 weken dicht.',
+      criteriaTag: 'Uitvoerbaarheid in leerbedrijf',
+      options: [
+        { id: 'a', text: '“Doel ongewijzigd laten staan; Samira probeert het maar als de zaal ooit weer open is.”', ok: false,
+          err: 'Gevolg: onuitvoerbaar binnen de stageperiode, waardoor Samira studievertraging oploopt. Herstel: organiseer een haalbaar alternatief binnen De Linde.' },
+        { id: 'b', text: '“Opleidingseis groepsbegeleiding volledig uit het leerplan halen wegens verbouwing.”', ok: false,
+          err: 'Gevolg: het leerplan dekt de opleidingseisen niet meer. Herstel: behoud de opleidingseis maar zoek een passende vervangende leersituatie.' },
+        { id: 'c', text: '“In overleg met afdeling Esdoorn 2 kleinschalige huiskameractiviteiten (6–8 bewoners) voorbereiden en uitvoeren in week 6 en 9.”', ok: true,
+          okMsg: 'Uitstekend: afgestemd op de mogelijkheden van De Linde én volledig dekkend voor de opleidingseis.' }
+      ]
+    },
+    {
+      id: 'med',
+      area: '3. Medicatieveiligheid',
+      current: '“In week 4 zelfstandig complexe medicatie uitzetten en toedienen zonder toezicht.”',
+      signal: 'Signaal protocol De Linde: eerstejaars/beginnende stagiairs mogen pas zelfstandig handelen na toetsing van bekwaamheid.',
+      criteriaTag: 'Haalbaarheid & veiligheid',
+      options: [
+        { id: 'a', text: '“Eerst dubbele controle oefenen onder direct toezicht van een bevoegde werkbegeleider en het protocol medicatieveiligheid aftekenen vóór zelfstandige uitvoering.”', ok: true,
+          okMsg: 'Veilig en haalbaar: de leerroute respecteert bekwaamheid, protocol en cliëntveiligheid.' },
+        { id: 'b', text: '“Alvast alleen laten proberen op een rustige avond om zelfvertrouwen op te bouwen.”', ok: false,
+          err: 'Gevolg: ernstig risico voor cliëntveiligheid en overtreding van het leerbedrijfsprotocol. Herstel: bouw eerst begeleide oefening en bevoegdheidscheck in.' },
+        { id: 'c', text: '“Samira kijkt de hele stage alleen vanaf een afstand toe en oefent helemaal niet.”', ok: false,
+          err: 'Gevolg: te passief — Samira ontwikkelt de vereiste beroepsvaardigheid niet. Herstel: bied veilige, begeleide oefenstappen aan.' }
+      ]
+    },
+    {
+      id: 'refl',
+      area: '4. Voortgang & reflectie (B1-K2-W3)',
+      current: '“Aan het eind van mijn stage kijk ik wel een keer terug hoe het is gegaan.”',
+      signal: 'Signaal opleiding: tijdens het traject zijn tussentijdse reflecties en dossierregistratie nodig.',
+      criteriaTag: 'Bewaken voortgang & opleidingseis',
+      options: [
+        { id: 'a', text: '“Alleen de werkbegeleider vult in week 20 een eindcijfer in zonder gesprek.”', ok: false,
+          err: 'Gevolg: Samira wordt niet uitgenodigd tot reflectie en knelpunten komen te laat in beeld. Herstel: plan periodieke reflectie- en voortgangsmomenten.' },
+        { id: 'b', text: '“Elke 3 weken een kort STARR-reflectieverslag voorbereiden, bespreken in het voortgangsgesprek en vastleggen in het leertrajectdossier.”', ok: true,
+          okMsg: 'Volledig conform B1-K2-W2 en W3: systematische reflectie, tijdige bijsturing en zorgvuldige registratie.' },
+        { id: 'c', text: '“We praten af en toe op de gang zonder iets vast te leggen, dat scheelt papierwerk.”', ok: false,
+          err: 'Gevolg: bevindingen en wijzigingen zijn niet geregistreerd volgens de procedures (B1-K2-W3). Herstel: leg afspraken bondig en objectief vast.' }
+      ]
+    }
+  ];
+
+  let state = {};
+  function reset() {
+    state = { idx: 0, solved: {}, errors: 0, feedback: null, wrongId: null, completed: false };
+    render();
+  }
+
+  function svgPlan() {
+    const labels = ['Communicatie', 'Groepsactiviteit', 'Medicatieveilig', 'Reflectie & W3'];
+    const crits = ['Meetbaar', 'Uitvoerbaar', 'Haalbaar', 'Opleidingseis'];
+    const solvedCount = Object.keys(state.solved).length;
+    return `
+    <svg viewBox="0 0 840 210" role="img" aria-label="Individueel leerplanbord van Samira El-Haddad">
+      <rect x="4" y="4" width="832" height="202" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="4" y="4" width="832" height="36" rx="12" fill="#36404D"/>
+      <rect x="4" y="28" width="832" height="12" fill="#36404D"/>
+      <text x="20" y="27" fill="#FFFFFF" font-size="14" font-weight="700">INDIVIDUEEL LEERPLAN · SAMIRA EL-HADDAD (DE LINDE · B1-K2-W2 / W3)</text>
+      <text x="820" y="27" text-anchor="end" fill="#E2E8F0" font-size="12" font-weight="600">${solvedCount}/4 goedgekeurd</text>
+
+      ${ITEMS.map((it, i) => {
+        const x = 18 + i * 204;
+        const ok = !!state.solved[it.id];
+        const act = !state.completed && state.idx === i;
+        return `
+          <g>
+            <rect x="${x}" y="54" width="192" height="86" rx="9" fill="${ok ? '#EAF6EF' : (act ? '#EEF4FF' : '#FFFFFF')}" stroke="${ok ? '#146C43' : (act ? '#1E40AF' : '#CBD5E1')}" stroke-width="${act ? 2.5 : 1.5}"/>
+            <text x="${x + 12}" y="76" fill="#36404D" font-size="12.5" font-weight="700">${i + 1}. ${labels[i]}</text>
+            <text x="${x + 12}" y="96" fill="#526071" font-size="11">${crits[i]}</text>
+            <rect x="${x + 12}" y="108" width="168" height="22" rx="5" fill="${ok ? '#146C43' : (act ? '#1E40AF' : '#FEF6E5')}"/>
+            <text x="${x + 96}" y="123" text-anchor="middle" fill="${ok || act ? '#FFFFFF' : '#8F4F00'}" font-size="11.5" font-weight="700">${ok ? '✓ SMART & haalbaar' : (act ? '● Nu bijstellen' : '▲ Bijstelling nodig')}</text>
+          </g>
+        `;
+      }).join('')}
+
+      <!-- Kwaliteitsmeter -->
+      <text x="20" y="166" fill="#36404D" font-size="12" font-weight="700">KWALITEITSCHECK LEERPLAN:</text>
+      ${crits.map((c, i) => {
+        const ok = !!state.solved[ITEMS[i].id];
+        const x = 215 + i * 152;
+        return `
+          <rect x="${x}" y="151" width="142" height="28" rx="14" fill="${ok ? '#EAF6EF' : '#F1F5F9'}" stroke="${ok ? '#146C43' : '#CBD5E1'}"/>
+          <text x="${x + 71}" y="169" text-anchor="middle" fill="${ok ? '#146C43' : '#64748B'}" font-size="11.5" font-weight="700">${ok ? '✓ ' : '○ '}${c}</text>
+        `;
+      }).join('')}
+    </svg>`;
+  }
+
+  function pick(optId) {
+    const item = ITEMS[state.idx];
+    const opt = item.options.find(o => o.id === optId);
+    if (opt.ok) {
+      state.solved[item.id] = opt.text;
+      state.wrongId = null;
+      state.feedback = { type: 'ok', title: 'Leerdoel succesvol bijgesteld', text: opt.okMsg };
+      SoundFX.ok();
+      if (Object.keys(state.solved).length === ITEMS.length) {
+        state.completed = true;
+        SoundFX.win();
+        if (opts && opts.onComplete) opts.onComplete(2, { errors: state.errors });
+      }
+    } else {
+      state.errors++;
+      state.wrongId = optId;
+      state.feedback = { type: 'err', title: 'Nog niet geschikt voor het leerplan', text: opt.err };
+      SoundFX.err();
+    }
+    render();
+  }
+
+  function nextItem() {
+    if (state.idx < ITEMS.length - 1) {
+      state.idx++;
+      state.feedback = null;
+      state.wrongId = null;
+      render();
+    }
+  }
+
+  function render() {
+    const solvedCount = Object.keys(state.solved).length;
+    const pct = Math.round((solvedCount / ITEMS.length) * 100);
+    const item = ITEMS[state.idx];
+    const curSolved = !!state.solved[item.id];
+
+    root.innerHTML = `
+      <div class="status-bar" role="region" aria-label="Voortgang oefening 2">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Voortgang: ${solvedCount} van ${ITEMS.length} leerplanonderdelen</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="status-pills">
+          <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
+          <button type="button" class="btn-secondary" data-action="reset">↺ Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-w4">B1-K2-W2 (p. 11) · bijstelling B1-K2-W3 (p. 12)</span>
+            <h2 class="card-title" style="margin-top:6px;">Oefening 2 · Individueel leerplan bijstellen</h2>
+            <p class="card-desc">Stagiair <strong>Samira El-Haddad</strong> (niv. 3) loopt vast op haar leerplan bij <strong>Woonzorgcentrum De Linde</strong>. Beoordeel per onderdeel het knelpunt en kies de beste SMART-bijstelling.</p>
+          </div>
+        </div>
+
+        <div class="svg-stage">${svgPlan()}</div>
+
+        ${!state.completed ? `
+          <div class="evidence-paper">
+            <div class="evidence-paper-meta">
+              <span class="badge badge-warn">▲ Aandachtspunt: ${item.criteriaTag}</span>
+              <span><strong>${item.area}</strong></span>
+            </div>
+            <p class="evidence-quote"><strong>Huidig leerdoel:</strong> ${item.current}</p>
+            <p style="margin:6px 0 0;font-size:0.9rem;color:var(--text-muted);">${item.signal}</p>
+          </div>
+
+          <div class="step-section">
+            <h3 class="step-section-title">Kies de juiste bijstelling voor dit leerplanonderdeel:</h3>
+            <div class="choice-list">
+              ${item.options.map((o, idx) => `
+                <button type="button" class="choice-btn ${curSolved && o.ok ? 'is-correct' : ''} ${state.wrongId === o.id ? 'is-wrong' : ''}"
+                  data-pick="${o.id}" ${curSolved ? 'disabled' : ''}>
+                  <span class="choice-key">${String.fromCharCode(65 + idx)}</span>
+                  <span>${o.text}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${state.feedback ? `
+            <div class="feedback-box feedback-${state.feedback.type}" role="status" aria-live="polite">
+              <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : '✕'}</span>
+              <div class="feedback-body">
+                <strong>${escHtml(state.feedback.title)}</strong>
+                <p>${escHtml(state.feedback.text)}</p>
+              </div>
+            </div>
+          ` : ''}
+
+          ${curSolved && state.idx < ITEMS.length - 1 ? `
+            <div class="action-row">
+              <span></span>
+              <button type="button" class="btn-primary" data-action="next">Volgende leerplanonderdeel →</button>
+            </div>
+          ` : ''}
+        ` : `
+          <div class="feedback-box feedback-ok" role="status">
+            <span class="feedback-icon" aria-hidden="true">✓</span>
+            <div class="feedback-body">
+              <strong>Oefening 2 voltooid — Bijgesteld leerplan Samira goedgekeurd!</strong>
+              <p>Alle 4 leerplanonderdelen zijn SMART, haalbaar binnen Woonzorgcentrum De Linde en dekken de opleidingseisen. Aantal fouten: ${state.errors}.</p>
+              <div class="summary-list">
+                ${ITEMS.map(it => `<div class="summary-item"><span>✓</span><span><strong>${it.area}:</strong> ${state.solved[it.id]}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+
+    root.querySelector('[data-action="reset"]').addEventListener('click', reset);
+    root.querySelectorAll('[data-pick]').forEach(btn => {
+      btn.addEventListener('click', () => pick(btn.getAttribute('data-pick')));
+    });
+    const nextBtn = root.querySelector('[data-action="next"]');
+    if (nextBtn) nextBtn.addEventListener('click', nextItem);
+  }
+
+  reset();
+}
+
+/* =========================================================================
+   OEFENING 3 — Bewijs wegen: W4 vs W5 + Fictief reglement + Onderbouwing
+   ========================================================================= */
+function mountExercise3(root, opts) {
+  const CASES = [
+    {
+      id: 'c1',
+      title: 'Bewijsstuk 1 · Tussentijdse observatie (week 7)',
+      meta: 'Student: Joris van Dijk · Ingevuld door werkbegeleider · Doel: tussentijdse voortgang meten',
+      quote: '“Joris is een hele aardige, hardwerkende jongen die prettig in het team ligt. Wat mij betreft op koers.”',
+      correctType: 'W4',
+      correctVerdict: 'aanvullen',
+      correctReason: 'art2',
+      reasons: [
+        { id: 'art2', text: 'Art. 2 (Objectiviteit): subjectief waardeoordeel i.p.v. concrete waarneming van gedrag; laat werkbegeleider feitelijke voorbeelden toevoegen.' },
+        { id: 'art4', text: 'Art. 4 (Examinering): ongeldig exameninstrument gebruikt; direct melden bij examencommissie.' },
+        { id: 'valid', text: 'Art. 2 & 3: volledig, objectief en direct bruikbaar als onderbouwd voortgangsbewijs.' }
+      ],
+      okMsg: 'Juist! Bij ontwikkelgerichte beoordeling (B1-K2-W4) bewaak je objectiviteit: vraag om concreet gedrag zodat Joris weet wat goed gaat en wat hij nog kan ontwikkelen.'
+    },
+    {
+      id: 'c2',
+      title: 'Bewijsstuk 2 · Kwalificerend praktijkexamen (week 18)',
+      meta: 'Student: Joris van Dijk · Context: summatieve bpv-examinering · Gebruikt formulier: versie 2019 (verouderd)',
+      quote: '“Praktijkexamen uitgevoerd en gescoord op het oude 2019-formulier dat nog in de map lag. Beoordelaar noteerde: voldoende.”',
+      correctType: 'W5',
+      correctVerdict: 'ongeldig',
+      correctReason: 'art4',
+      reasons: [
+        { id: 'art2', text: 'Art. 2: alleen even vragen om een extra voorbeeldzinnetje en dan zelf goedkeuren.' },
+        { id: 'art4', text: 'Art. 4 (Instrument & escalatie): verouderd exameninstrument bij bpv-examinering; onderwijsinstelling is eindverantwoordelijk en bepaalt de oplossing.' },
+        { id: 'art3', text: 'Art. 3: formulier is geldig zolang er maar een handtekening onder staat.' }
+      ],
+      okMsg: 'Exact! Dit valt onder bewaking van bpv-examinering (B1-K2-W5). Een verouderd instrument maakt de afname niet conform procedure; overleg direct met de onderwijsinstelling.'
+    },
+    {
+      id: 'c3',
+      title: 'Bewijsstuk 3 · Productbewijs zorgplan (week 9)',
+      meta: 'Student: Joris van Dijk · Context: voortgangsmap leertraject · Handtekening & datum ontbreken',
+      quote: '“Uitgewerkt zorgplan met heldere doelen en acties. Onderaan ontbreken datum, afdelingscontext en paraaf van werkbegeleider en student.”',
+      correctType: 'W4',
+      correctVerdict: 'aanvullen',
+      correctReason: 'art3',
+      reasons: [
+        { id: 'art3', text: 'Art. 3 (Authenticiteit & volledigheid): datum, context en paraaf ontbreken; laat eerst completeren voordat het de voortgangsmap in gaat.' },
+        { id: 'art4', text: 'Art. 4: ongeldige examenuitslag, student moet het hele praktijkexamen overdoen.' },
+        { id: 'valid', text: 'Art. 2: inhoud is netjes, dus handtekening en datum zijn niet nodig.' }
+      ],
+      okMsg: 'Goed gezien! In een ontwikkelgericht dossier (B1-K2-W4) laat je ontbrekende datum en paraaf aanvullen om authenticiteit en voortgangsregistratie betrouwbaar te houden.'
+    },
+    {
+      id: 'c4',
+      title: 'Bewijsstuk 4 · Observatie + interview praktijkexamen (week 19)',
+      meta: 'Student: Joris van Dijk · Context: summatief bpv-examen · Actueel examendocument · Ondertekend door bevoegde beoordelaars & student',
+      quote: '“Per examencriterium concrete gedragswaarnemingen vastgelegd, aangevuld met antwoorden uit het criteriumgericht interview. Volledig gedateerd en getekend.”',
+      correctType: 'W5',
+      correctVerdict: 'geldig',
+      correctReason: 'all',
+      reasons: [
+        { id: 'all', text: 'Art. 2, 3 & 4: objectieve waarnemingen, volledig en authentiek op het actuele exameninstrument; gereed voor registratie volgens procedure.' },
+        { id: 'art2', text: 'Art. 2: onvoldoende omdat er geen persoonlijke mening van het team in staat.' },
+        { id: 'art4', text: 'Art. 4: moet alsnog ongeldig verklaard worden omdat er ook een interview bij zit.' }
+      ],
+      okMsg: 'Uitstekend gewogen! Dit examenbewijs (B1-K2-W5) voldoet aan alle kwaliteitseisen uit het fictieve reglement van De Linde.'
+    },
+    {
+      id: 'c5',
+      title: 'Bewijsstuk 5 · Afgetekend bpv-examen door onbevoegde invaller (week 19)',
+      meta: 'Student: Joris van Dijk · Context: summatief bpv-examen · Afgenomen zonder aangewezen beoordelaar/assessor',
+      quote: '“Omdat de aangewezen beoordelaar ziek was, heeft een invalcollega zonder beoordelaarstraining het examen alleen afgenomen en afgetekend.”',
+      correctType: 'W5',
+      correctVerdict: 'ongeldig',
+      correctReason: 'art4',
+      reasons: [
+        { id: 'art3', text: 'Art. 3: geldig zolang de invaller zijn naam en datum heeft genoteerd.' },
+        { id: 'art4', text: 'Art. 4 (Procedure & bemensing): bevoegde bemensing ontbreekt; meld deze examenafwijking direct bij de onderwijsinstelling en keur niet zelfstandig goed.' },
+        { id: 'art2', text: 'Art. 2: behandel dit gewoon als ontwikkelgerichte feedback en geef geen melding door.' }
+      ],
+      okMsg: 'Scherp bewaakt! Bij bpv-examinering (B1-K2-W5) bewaak je bevoegde bemensing en procedures. Afwijkingen los je altijd samen met de eindverantwoordelijke onderwijsinstelling op.'
+    }
+  ];
+
+  let state = {};
+  function reset() {
+    state = {
+      idx: 0,
+      selType: null,
+      selVerdict: null,
+      selReason: null,
+      results: {}, // caseId -> { type, verdict }
+      errors: 0,
+      feedback: null,
+      showReg: false,
+      completed: false
+    };
+    render();
+  }
+
+  function svgScale() {
+    const done = Object.keys(state.results).length;
+    const geldig = Object.values(state.results).filter(r => r.verdict === 'geldig').length;
+    const aanvullen = Object.values(state.results).filter(r => r.verdict === 'aanvullen').length;
+    const ongeldig = Object.values(state.results).filter(r => r.verdict === 'ongeldig').length;
+    let tilt = 0;
+    if (state.selVerdict === 'geldig') tilt = -8;
+    if (state.selVerdict === 'ongeldig') tilt = 8;
+    return `
+    <svg viewBox="0 0 840 205" role="img" aria-label="Beoordelingstafel met weegschaal en dossierbakken">
+      <rect x="4" y="4" width="832" height="197" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="4" y="4" width="832" height="36" rx="12" fill="#36404D"/>
+      <rect x="4" y="28" width="832" height="12" fill="#36404D"/>
+      <text x="20" y="27" fill="#FFFFFF" font-size="14" font-weight="700">BEOORDELINGSTAFEL · DOSSIER JORIS VAN DIJK (W4 FEEDBACK VS. W5 EXAMINERING)</text>
+      <text x="820" y="27" text-anchor="end" fill="#E2E8F0" font-size="12" font-weight="600">${done}/5 gewogen</text>
+
+      <!-- Weegschaal links -->
+      <g transform="translate(150, 128)">
+        <rect x="-46" y="48" width="92" height="10" rx="5" fill="#36404D"/>
+        <rect x="-5" y="-42" width="10" height="90" rx="4" fill="#526071"/>
+        <g transform="rotate(${tilt}, 0, -34)">
+          <rect x="-92" y="-38" width="184" height="7" rx="3.5" fill="#1E40AF"/>
+          <line x1="-76" y1="-31" x2="-76" y2="8" stroke="#64748B" stroke-width="2"/>
+          <line x1="76" y1="-31" x2="76" y2="8" stroke="#64748B" stroke-width="2"/>
+          <path d="M-104 8 Q-76 26 -48 8 Z" fill="#EAF6EF" stroke="#146C43" stroke-width="2"/>
+          <path d="M48 8 Q76 26 104 8 Z" fill="#FDF1F1" stroke="#8A1C1C" stroke-width="2"/>
+          <text x="-76" y="-46" text-anchor="middle" fill="#146C43" font-size="11" font-weight="700">BEWIJSKRACHT ✓</text>
+          <text x="76" y="-46" text-anchor="middle" fill="#8A1C1C" font-size="11" font-weight="700">AFWIJKING ✕</text>
+        </g>
+        <circle cx="0" cy="-34" r="7" fill="#FFFFFF" stroke="#36404D" stroke-width="2.5"/>
+      </g>
+
+      <!-- 3 Dossierbakken rechts -->
+      <g>
+        <rect x="310" y="60" width="160" height="118" rx="9" fill="#EAF6EF" stroke="#76BE97" stroke-width="2"/>
+        <text x="390" y="84" text-anchor="middle" fill="#146C43" font-size="12.5" font-weight="700">✓ GELDIG BEWIJS</text>
+        <text x="390" y="130" text-anchor="middle" fill="#146C43" font-size="30" font-weight="700">${geldig}</text>
+        <text x="390" y="160" text-anchor="middle" fill="#526071" font-size="11">Gereed voor dossier</text>
+
+        <rect x="486" y="60" width="160" height="118" rx="9" fill="#FEF6E5" stroke="#E2B354" stroke-width="2"/>
+        <text x="566" y="84" text-anchor="middle" fill="#8F4F00" font-size="12.5" font-weight="700">▲ AANVULLEN (W4)</text>
+        <text x="566" y="130" text-anchor="middle" fill="#8F4F00" font-size="30" font-weight="700">${aanvullen}</text>
+        <text x="566" y="160" text-anchor="middle" fill="#526071" font-size="11">Terug naar begeleider</text>
+
+        <rect x="662" y="60" width="160" height="118" rx="9" fill="#FDF1F1" stroke="#DF8E8E" stroke-width="2"/>
+        <text x="742" y="84" text-anchor="middle" fill="#8A1C1C" font-size="12.5" font-weight="700">✕ MELDEN SCHOOL (W5)</text>
+        <text x="742" y="130" text-anchor="middle" fill="#8A1C1C" font-size="30" font-weight="700">${ongeldig}</text>
+        <text x="742" y="160" text-anchor="middle" fill="#526071" font-size="11">Afstemmen examen</text>
+      </g>
+    </svg>`;
+  }
+
+  function submitCase() {
+    const c = CASES[state.idx];
+    if (!state.selType || !state.selVerdict || !state.selReason) {
+      state.feedback = { type: 'warn', title: 'Vul alle 3 stappen in', text: 'Kies eerst het type (W4 of W5), daarna de weging én de onderbouwing uit het fictieve reglement.' };
+      render();
+      return;
+    }
+    const errs = [];
+    if (state.selType !== c.correctType) {
+      errs.push(c.correctType === 'W4'
+        ? 'Type: dit is tussentijdse ontwikkelgerichte feedback (B1-K2-W4), géén kwalificerend examen (W5).'
+        : 'Type: dit betreft een kwalificerend praktijkexamen (B1-K2-W5), géén vrijblijvende ontwikkelgerichte feedback (W4).');
+    }
+    if (state.selVerdict !== c.correctVerdict) {
+      errs.push(c.correctVerdict === 'ongeldig'
+        ? 'Weging: bij een procedure- of instrumentfout in een examen mag je het bewijs niet goedkeuren of stilzwijgend aanvullen — meld de afwijking bij de onderwijsinstelling.'
+        : (c.correctVerdict === 'aanvullen'
+          ? 'Weging: dit stuk mist objectiviteit of volledigheid; het is nog niet geldig, maar kan in een W4-voortgangstraject worden aangevuld.'
+          : 'Weging: dit examenbewijs voldoet aan alle criteria (objectief, volledig, actueel instrument, bevoegd getekend) en is geldig.'));
+    }
+    if (state.selReason !== c.correctReason) {
+      errs.push('Onderbouwing: controleer het Fictief Reglement De Linde (Art. 1 t/m 4) en kies het artikel dat precies verklaart waarom dit oordeel klopt.');
+    }
+
+    if (errs.length === 0) {
+      state.results[c.id] = { type: state.selType, verdict: state.selVerdict };
+      state.feedback = { type: 'ok', title: 'Bewijsweging & onderbouwing akkoord!', text: c.okMsg };
+      SoundFX.ok();
+      if (Object.keys(state.results).length === CASES.length) {
+        state.completed = true;
+        SoundFX.win();
+        if (opts && opts.onComplete) opts.onComplete(3, { errors: state.errors });
+      }
+    } else {
+      state.errors++;
+      state.feedback = {
+        type: 'err',
+        title: 'Herstel je bewijsweging',
+        text: errs.join(' ') + ' Pas je selectie aan en controleer opnieuw.'
+      };
+      SoundFX.err();
+    }
+    render();
+  }
+
+  function nextCase() {
+    if (state.idx < CASES.length - 1) {
+      state.idx++;
+      state.selType = null;
+      state.selVerdict = null;
+      state.selReason = null;
+      state.feedback = null;
+      render();
+    }
+  }
+
+  function render() {
+    const done = Object.keys(state.results).length;
+    const pct = Math.round((done / CASES.length) * 100);
+    const c = CASES[state.idx];
+    const isSolved = !!state.results[c.id];
+
+    root.innerHTML = `
+      <div class="status-bar" role="region" aria-label="Voortgang oefening 3">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Voortgang: ${done} van ${CASES.length} bewijsstukken gewogen</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="status-pills">
+          <button type="button" class="btn-ghost" data-toggle-reg aria-expanded="${state.showReg}">📋 Fictief reglement De Linde</button>
+          <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
+          <button type="button" class="btn-secondary" data-action="reset">↺ Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="info-drawer" ${state.showReg ? '' : 'hidden'} data-reg-drawer></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-w4">B1-K2-W4 (p. 12) · Ontwikkelgericht</span>
+            <span class="badge badge-w5">B1-K2-W5 (p. 13) · Bewaking examinering</span>
+            <h2 class="card-title" style="margin-top:6px;">Oefening 3 · Bewijs wegen en onderbouwen</h2>
+            <p class="card-desc">Beoordeel 5 bewijsstukken van student <strong>Joris van Dijk</strong> bij <strong>Woonzorgcentrum De Linde</strong>. Scheid ontwikkelgerichte feedback (<code>W4</code>) van bewaking van bpv-examinering (<code>W5</code>) en onderbouw je keuze met het fictieve reglement.</p>
+          </div>
+        </div>
+
+        <div class="svg-stage">${svgScale()}</div>
+
+        ${!state.completed ? `
+          <div class="evidence-paper">
+            <div class="evidence-paper-meta">
+              <span class="badge badge-neutral">Stuk ${state.idx + 1} van ${CASES.length}</span>
+              <span><strong>${c.title}</strong></span>
+            </div>
+            <p style="margin:0 0 6px;font-size:0.86rem;color:var(--text-muted);">${c.meta}</p>
+            <p class="evidence-quote">${c.quote}</p>
+          </div>
+
+          <div class="step-section">
+            <h3 class="step-section-title">1. Welke rol/situatie is dit? (Scheid W4 van W5)</h3>
+            <div class="pill-row">
+              <button type="button" class="pill-choice ${state.selType === 'W4' ? 'selected' : ''}" data-type="W4" ${isSolved ? 'disabled' : ''}>
+                ● Ontwikkelgerichte feedback (B1-K2-W4)
+              </button>
+              <button type="button" class="pill-choice ${state.selType === 'W5' ? 'selected' : ''}" data-type="W5" ${isSolved ? 'disabled' : ''}>
+                ◆ Bewaking bpv-examinering (B1-K2-W5)
+              </button>
+            </div>
+          </div>
+
+          <div class="step-section">
+            <h3 class="step-section-title">2. Wat is jouw bewijsweging?</h3>
+            <div class="pill-row">
+              <button type="button" class="pill-choice ${state.selVerdict === 'geldig' ? 'selected' : ''}" data-verdict="geldig" ${isSolved ? 'disabled' : ''}>
+                ✓ Geldig bewijs
+              </button>
+              <button type="button" class="pill-choice ${state.selVerdict === 'aanvullen' ? 'selected' : ''}" data-verdict="aanvullen" ${isSolved ? 'disabled' : ''}>
+                ▲ Aanvullen / herschrijven
+              </button>
+              <button type="button" class="pill-choice ${state.selVerdict === 'ongeldig' ? 'selected' : ''}" data-verdict="ongeldig" ${isSolved ? 'disabled' : ''}>
+                ✕ Ongeldig — melden bij onderwijsinstelling
+              </button>
+            </div>
+          </div>
+
+          <div class="step-section">
+            <h3 class="step-section-title">3. Onderbouw je weging met het fictieve reglement van De Linde:</h3>
+            <div class="choice-list">
+              ${c.reasons.map((r, i) => `
+                <button type="button" class="choice-btn ${state.selReason === r.id ? 'selected' : ''}" data-reason="${r.id}" ${isSolved ? 'disabled' : ''}>
+                  <span class="choice-key">${i + 1}</span>
+                  <span>${r.text}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${state.feedback ? `
+            <div class="feedback-box feedback-${state.feedback.type}" role="status" aria-live="polite">
+              <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : (state.feedback.type === 'err' ? '✕' : '!')}</span>
+              <div class="feedback-body">
+                <strong>${escHtml(state.feedback.title)}</strong>
+                <p>${escHtml(state.feedback.text)}</p>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="action-row">
+            <button type="button" class="btn-ghost" data-toggle-reg-inline>📋 Bekijk fictief reglement</button>
+            ${!isSolved
+              ? `<button type="button" class="btn-primary" data-action="submit">Controleer bewijsweging</button>`
+              : (state.idx < CASES.length - 1 ? `<button type="button" class="btn-primary" data-action="next">Volgende bewijsstuk →</button>` : '')
+            }
+          </div>
+        ` : `
+          <div class="feedback-box feedback-ok" role="status">
+            <span class="feedback-icon" aria-hidden="true">✓</span>
+            <div class="feedback-body">
+              <strong>Oefening 3 voltooid — Alle 5 bewijsstukken scherp gewogen en onderbouwd!</strong>
+              <p>Je hebt ontwikkelgerichte feedback (<code>B1-K2-W4</code>) zuiver gescheiden van kwalificerende bpv-examinering (<code>B1-K2-W5</code>) en elke afwijking correct geëscaleerd volgens het fictieve reglement. Aantal fouten: ${state.errors}.</p>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+
+    const drawer = root.querySelector('[data-reg-drawer]');
+    renderReglementDrawer(drawer);
+    const closeBtn = drawer.querySelector('[data-close-drawer]');
+    if (closeBtn) closeBtn.addEventListener('click', () => { state.showReg = false; render(); });
+
+    const toggleReg = () => { state.showReg = !state.showReg; render(); };
+    root.querySelector('[data-toggle-reg]').addEventListener('click', toggleReg);
+    const inlineReg = root.querySelector('[data-toggle-reg-inline]');
+    if (inlineReg) inlineReg.addEventListener('click', toggleReg);
+    root.querySelector('[data-action="reset"]').addEventListener('click', reset);
+
+    root.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => { state.selType = b.getAttribute('data-type'); render(); }));
+    root.querySelectorAll('[data-verdict]').forEach(b => b.addEventListener('click', () => { state.selVerdict = b.getAttribute('data-verdict'); render(); }));
+    root.querySelectorAll('[data-reason]').forEach(b => b.addEventListener('click', () => { state.selReason = b.getAttribute('data-reason'); render(); }));
+    const sub = root.querySelector('[data-action="submit"]');
+    if (sub) sub.addEventListener('click', submitCase);
+    const nxt = root.querySelector('[data-action="next"]');
+    if (nxt) nxt.addEventListener('click', nextCase);
+  }
+
+  reset();
+}
+
+/* =========================================================================
+   OEFENING 4 — Werkbegeleider coachen (B1-K3-W3 p. 15–16)
+   ========================================================================= */
+function mountExercise4(root, opts) {
+  const PHASES = [
+    {
+      id: 'p1',
+      step: 'Fase 1 · Opening & zienswijze verkennen',
+      nadiaSays: '“Eerlijk gezegd kost een stagiair me nu vooral extra tijd. Als het druk is neem ik het liever zelf even over.”',
+      nonverbal: 'Non-verbaal signaal: Nadia zit met gekruiste armen en kijkt gespannen naar de klok.',
+      agreement: 'Verkenning: Nadia’s knelpunt (tijdsdruk bij piekmomenten) is gehoord.',
+      options: [
+        { id: 'a', text: '“Nadia, je moet echt stoppen met taken overnemen. Zo leert een stagiair nooit zelfstandig werken.”', ok: false,
+          err: 'Gevolg: een directief oordeel roept weerstand op — Nadia klapt dicht en deelt haar knelpunt niet. Herstel: stel een open, uitnodigende vraag naar haar ervaring.' },
+        { id: 'b', text: '“Ik hoor dat het begeleiden tijdens drukte veel vraagt. Hoe ervaar jij het begeleiden tot nu toe en waar loop je het meest tegenaan?”', ok: true,
+          okMsg: 'Goed geopend! Door open te vragen zonder oordeel nodig je Nadia uit om haar eigen zienswijze en knelpunt te delen.' },
+        { id: 'c', text: '“Ach, dat went vanzelf wel. Over een paar weken gaat het vast makkelijker.”', ok: false,
+          err: 'Gevolg: je bagatelliseert haar ervaring en laat het begeleidingsprobleem onopgelost. Herstel: neem haar signaal serieus en vraag door.' }
+      ]
+    },
+    {
+      id: 'p2',
+      step: 'Fase 2 · Aansluiten op non-verbaal signaal & leerbehoefte',
+      nadiaSays: '“Ik ben bang dat bewoners te lang wachten als ik alles moet uitleggen… Ik weet eigenlijk niet goed hoe ik dat aanpak.”',
+      nonverbal: 'Non-verbaal signaal: Nadia zucht, ontspant haar schouders iets maar kijkt onzeker naar tafel.',
+      agreement: 'Leerbehoefte: praktische handvatten voor coachen tijdens korte zorgmomenten.',
+      options: [
+        { id: 'a', text: '“Ik stuur je vanmiddag het hele 45-pagina begeleidingshandboek per mail, lees dat maar even door.”', ok: false,
+          err: 'Gevolg: sluit niet aan bij Nadia’s praktijkgerichte leervoorkeur en drukte (B1-K3-W3). Herstel: erken het gevoel en sluit aan op haar concrete vraag.' },
+        { id: 'b', text: '“Ik zie dat je graag goede zorg wilt leveren en dat die tweestrijd spanning geeft. Wat zou jou op de werkvloer het meest helpen?”', ok: true,
+          okMsg: 'Sterk gereageerd op zowel de inhoud als het non-verbale signaal! Nadia voelt erkenning en denkt nu actief mee.' },
+        { id: 'c', text: '“Dan nemen we deze week gewoon even geen stagiairs op jouw dienst.”', ok: false,
+          err: 'Gevolg: je ontwijkt de ontwikkeling van Nadia als werkbegeleider en benadeelt het leertraject van de student. Herstel: coach Nadia op een werkbare aanpak.' }
+      ]
+    },
+    {
+      id: 'p3',
+      step: 'Fase 3 · Constructieve feedback & reflectie stimuleren',
+      nadiaSays: '“Gisteren tijdens de ochtendzorg liep het uit en heb ik het wassen maar snel zelf afgemaakt.”',
+      nonverbal: 'Non-verbaal signaal: Nadia maakt oogcontact en staat open voor een spiegel.',
+      agreement: 'Reflectie: Nadia herkent het effect van overnemen op het leerproces van de student.',
+      options: [
+        { id: 'a', text: '“Je bent ook altijd te ongeduldig en geeft alleen maar korte kritiek.”', ok: false,
+          err: 'Gevolg: een verwijtende generalisatie (“altijd”) schendt de feedbackregels en beschadigt het vertrouwen. Herstel: beschrijf concreet gedrag, benoem het effect en stel een reflectievraag.' },
+        { id: 'b', text: '“Ik zag gisteren dat je het wassen overnam toen de bel ging. Het effect was dat de stagiair de handeling niet kon afmaken en onzeker werd. Hoe kijk jij daarop terug?”', ok: true,
+          okMsg: 'Zuivere constructieve feedback! Concreet waargenomen gedrag, duidelijk effect en een open reflectievraag.' },
+        { id: 'c', text: '“Prima hoor, als de bewoners maar op tijd klaar zijn is dat het belangrijkste.”', ok: false,
+          err: 'Gevolg: je bewaakt het belang van opleiden in de praktijk onvoldoende (KD p. 7). Herstel: bespreek het effect op de student op een constructieve manier.' }
+      ]
+    },
+    {
+      id: 'p4',
+      step: 'Fase 4 · Passende leersituatie kiezen & werkafspraak maken',
+      nadiaSays: '“Eigenlijk wil ik haar wel ruimte geven, maar niet midden in de drukste piek zonder plan.”',
+      nonverbal: 'Non-verbaal signaal: Nadia pakt haar notitieboekje erbij en knikt actief.',
+      agreement: 'Werkafspraak: 1 rustig zorgmoment met duidelijk leerpunt + 5 min. nabespreken.',
+      options: [
+        { id: 'a', text: '“Vanaf morgen mag je niets meer overnemen, ook niet als er drie bellen tegelijk gaan.”', ok: false,
+          err: 'Gevolg: een starre regel zonder maatwerk vergroot stress en past niet bij coaching op maat. Herstel: kies samen een geschikte, haalbare leersituatie.' },
+        { id: 'b', text: '“Laten we samen 1 rustig zorgmoment per dienst kiezen waarin de stagiair zelfstandig oefent op 1 helder leerpunt, met daarna 5 minuten nabespreken. Past dat bij jou?”', ok: true,
+          okMsg: 'Prachtig afgerond! Samen een passende leersituatie gekozen die zowel de cliëntveiligheid als het leren van de student én Nadia’s draagkracht respecteert.' },
+        { id: 'c', text: '“Kijk zelf maar een beetje wanneer het uitkomt, we zien elkaar over twee maanden wel weer.”', ok: false,
+          err: 'Gevolg: te vrijblijvend zonder heldere afspraak of opvolging. Herstel: maak een concrete, toetsbare begeleidingsafspraak.' }
+      ]
+    }
+  ];
+
+  let state = {};
+  function reset() {
+    state = { idx: 0, trust: 25, mood: 'closed', agreements: [], errors: 0, feedback: null, wrongId: null, phaseDone: false, completed: false };
+    render();
+  }
+
+  function svgRoom() {
+    const mood = state.mood; // closed | tense | warm | open
+    const mouth = mood === 'tense' ? 'M 547 112 Q 562 104 577 112' : (mood === 'closed' ? 'M 548 110 L 576 110' : 'M 547 106 Q 562 118 577 106');
+    const arms = (mood === 'closed' || mood === 'tense')
+      ? '<path d="M520 156 Q562 142 604 156" stroke="#36404D" stroke-width="9" stroke-linecap="round" fill="none"/>'
+      : '<path d="M520 152 L508 174 M604 152 L616 174" stroke="#0F766E" stroke-width="9" stroke-linecap="round"/>';
+    const meterColor = state.trust >= 75 ? '#146C43' : (state.trust >= 45 ? '#0F766E' : '#B45309');
+    return `
+    <svg viewBox="0 0 840 225" role="img" aria-label="Gesprekskamer Woonzorgcentrum De Linde met werkbegeleider Nadia Bakker">
+      <rect x="4" y="4" width="832" height="217" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="4" y="4" width="832" height="36" rx="12" fill="#36404D"/>
+      <rect x="4" y="28" width="832" height="12" fill="#36404D"/>
+      <text x="20" y="27" fill="#FFFFFF" font-size="14" font-weight="700">COACHINGSGESPREK · WERKBEGELEIDER NADIA BAKKER (DE LINDE · B1-K3-W3)</text>
+
+      <!-- Raam met lindeboom -->
+      <rect x="28" y="54" width="150" height="96" rx="8" fill="#E0F2FE" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="102" cy="96" r="28" fill="#86EFAC"/>
+      <rect x="97" y="118" width="10" height="32" fill="#92400E"/>
+      <line x1="103" y1="54" x2="103" y2="150" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="103" y="166" text-anchor="middle" fill="#526071" font-size="11" font-weight="600">De Linde · Spreekkamer</text>
+
+      <!-- Praktijkopleider (links) -->
+      <circle cx="290" cy="94" r="26" fill="#E2E8F0" stroke="#36404D" stroke-width="2"/>
+      <path d="M250 174 Q290 126 330 174 Z" fill="#1E40AF"/>
+      <circle cx="281" cy="90" r="2.8" fill="#36404D"/>
+      <circle cx="299" cy="90" r="2.8" fill="#36404D"/>
+      <path d="M278 104 Q290 112 302 104" stroke="#36404D" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <text x="290" y="194" text-anchor="middle" fill="#36404D" font-size="12" font-weight="700">Jij</text>
+      <text x="290" y="209" text-anchor="middle" fill="#526071" font-size="11" font-weight="600">Praktijkopleider</text>
+
+      <!-- Gesprekstafel -->
+      <rect x="352" y="154" width="146" height="22" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+      <rect x="378" y="140" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#64748B"/>
+      <rect x="456" y="140" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#64748B"/>
+
+      <!-- Nadia (rechts) -->
+      <circle cx="562" cy="94" r="26" fill="#FDE68A" stroke="#36404D" stroke-width="2"/>
+      <path d="M522 174 Q562 126 602 174 Z" fill="#0F766E"/>
+      <circle cx="553" cy="90" r="2.8" fill="#36404D"/>
+      <circle cx="571" cy="90" r="2.8" fill="#36404D"/>
+      <path d="${mouth}" stroke="#36404D" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      ${arms}
+      <text x="562" y="194" text-anchor="middle" fill="#36404D" font-size="12" font-weight="700">Nadia Bakker</text>
+      <text x="562" y="209" text-anchor="middle" fill="#526071" font-size="11" font-weight="600">Werkbegeleider</text>
+
+      <!-- Vertrouwensmeter -->
+      <rect x="670" y="58" width="148" height="142" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="744" y="79" text-anchor="middle" fill="#36404D" font-size="11.5" font-weight="700">GESPREKSKLIMAAT</text>
+      <rect x="728" y="92" width="32" height="78" rx="8" fill="#E2E8F0"/>
+      <rect x="728" y="${92 + Math.round(78 * (1 - state.trust / 100))}" width="32" height="${Math.round(78 * state.trust / 100)}" rx="8" fill="${meterColor}"/>
+      <text x="744" y="189" text-anchor="middle" fill="${meterColor}" font-size="12.5" font-weight="700">${state.trust}% open</text>
+    </svg>`;
+  }
+
+  function pick(optId) {
+    const ph = PHASES[state.idx];
+    const opt = ph.options.find(o => o.id === optId);
+    if (opt.ok) {
+      state.wrongId = null;
+      state.phaseDone = true;
+      state.trust = Math.min(100, 25 + (state.idx + 1) * 19);
+      if (state.idx === PHASES.length - 1) state.trust = 100;
+      state.mood = state.idx >= 2 ? 'open' : 'warm';
+      state.agreements.push(ph.agreement);
+      state.feedback = { type: 'ok', title: 'Coachende reactie werkt!', text: opt.okMsg };
+      SoundFX.ok();
+      if (state.idx === PHASES.length - 1) {
+        state.completed = true;
+        SoundFX.win();
+        if (opts && opts.onComplete) opts.onComplete(4, { errors: state.errors });
+      }
+    } else {
+      state.errors++;
+      state.wrongId = optId;
+      state.mood = 'tense';
+      state.trust = Math.max(10, state.trust - 10);
+      state.feedback = { type: 'err', title: 'Weerstand neemt toe', text: opt.err };
+      SoundFX.err();
+    }
+    render();
+  }
+
+  function nextPhase() {
+    if (state.idx < PHASES.length - 1) {
+      state.idx++;
+      state.phaseDone = false;
+      state.wrongId = null;
+      state.feedback = null;
+      render();
+    }
+  }
+
+  function render() {
+    const doneCount = state.agreements.length;
+    const pct = Math.round((doneCount / PHASES.length) * 100);
+    const ph = PHASES[state.idx];
+
+    root.innerHTML = `
+      <div class="status-bar" role="region" aria-label="Voortgang oefening 4">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Voortgang: ${doneCount} van ${PHASES.length} gespreksfasen</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="status-pills">
+          <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
+          <button type="button" class="btn-secondary" data-action="reset">↺ Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-w4">B1-K3-W3 (p. 15–16) · Coacht werkbegeleiders</span>
+            <h2 class="card-title" style="margin-top:6px;">Oefening 4 · Werkbegeleider coachen</h2>
+            <p class="card-desc">Voer een coachingsgesprek met werkbegeleider <strong>Nadia Bakker</strong> bij <strong>Woonzorgcentrum De Linde</strong>. Let op haar non-verbale signalen, gebruik constructieve feedbackregels en kom samen tot een passende werkafspraak.</p>
+          </div>
+        </div>
+
+        <div class="svg-stage">${svgRoom()}</div>
+
+        ${!state.completed ? `
+          <div class="evidence-paper">
+            <div class="evidence-paper-meta">
+              <span class="badge badge-w4">${ph.step}</span>
+            </div>
+            <p class="evidence-quote"><strong>Nadia:</strong> ${ph.nadiaSays}</p>
+            <p style="margin:6px 0 0;font-size:0.88rem;color:var(--text-muted);">👁 ${ph.nonverbal}</p>
+          </div>
+
+          <div class="step-section">
+            <h3 class="step-section-title">Hoe reageer jij als praktijkopleider?</h3>
+            <div class="choice-list">
+              ${ph.options.map((o, idx) => `
+                <button type="button" class="choice-btn ${state.phaseDone && o.ok ? 'is-correct' : ''} ${state.wrongId === o.id ? 'is-wrong' : ''}"
+                  data-pick="${o.id}" ${state.phaseDone ? 'disabled' : ''}>
+                  <span class="choice-key">${String.fromCharCode(65 + idx)}</span>
+                  <span>${o.text}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${state.feedback ? `
+            <div class="feedback-box feedback-${state.feedback.type}" role="status" aria-live="polite">
+              <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : '✕'}</span>
+              <div class="feedback-body">
+                <strong>${escHtml(state.feedback.title)}</strong>
+                <p>${escHtml(state.feedback.text)}</p>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.phaseDone && state.idx < PHASES.length - 1 ? `
+            <div class="action-row">
+              <span></span>
+              <button type="button" class="btn-primary" data-action="next">Volgende gespreksfase →</button>
+            </div>
+          ` : ''}
+        ` : `
+          <div class="feedback-box feedback-ok" role="status">
+            <span class="feedback-icon" aria-hidden="true">✓</span>
+            <div class="feedback-body">
+              <strong>Oefening 4 voltooid — Coachingsafsprakenkaart Nadia Bakker gereed!</strong>
+              <p>Je hebt het gesprek op maat gevoerd en samen een haalbare begeleidingsafspraak gemaakt. Aantal fouten: ${state.errors}.</p>
+              <div class="summary-list">
+                ${state.agreements.map(a => `<div class="summary-item"><span>✓</span><span>${a}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+
+    root.querySelector('[data-action="reset"]').addEventListener('click', reset);
+    root.querySelectorAll('[data-pick]').forEach(btn => btn.addEventListener('click', () => pick(btn.getAttribute('data-pick'))));
+    const nxt = root.querySelector('[data-action="next"]');
+    if (nxt) nxt.addEventListener('click', nextPhase);
+  }
+
+  reset();
+}
+
+/* =========================================================================
+   OEFENING 5 — Afsluitende praktijkopdracht (integraal, certificaat >= 80%)
+   ========================================================================= */
+function mountExercise5(root, opts) {
+  const LOGO_URL = window.__COLLEGE_LOGO__ || '';
+  const STEPS = [
+    {
+      id: 's1',
+      code: 'B1-K2-W1 (p. 11)',
+      short: '1. Planning',
+      title: 'Stap 1 · Onverwachte uitval opvangen',
+      situation: 'Op afdeling Esdoorn van Woonzorgcentrum De Linde valt de vaste werkbegeleider van student Tessa Vermeer (niv. 4) voor 4 weken uit. De werkdruk is hoog.',
+      question: 'Welke actie past het best bij jouw rol als praktijkopleider?',
+      options: [
+        { id: 'a', text: 'In overleg met de teamleider een beschikbare, passende werkbegeleider (met voldoende capaciteit) koppelen, de nieuwe taakverdeling communiceren en de bpv-planning bijwerken.', ok: true },
+        { id: 'b', text: 'Tessa 4 weken zonder vaste werkbegeleider laten meelopen zodat niemand extra belast wordt.', ok: false },
+        { id: 'c', text: 'Tessa direct overplaatsen naar een willekeurige andere afdeling zonder overleg met teamleider of student.', ok: false }
+      ],
+      okFeedback: 'Correct! Je bewaakt de continuïteit, stemt af met de leidinggevende en informeert betrokkenen transparant (B1-K2-W1).',
+      errFeedback: 'Niet optimaal. Gevolg: zonder tijdige, passende herverdeling in overleg met leidinggevenden komt de kwaliteit van de begeleiding in gevaar. Juiste aanpak: herverdelen op capaciteit/profiel in overleg met teamleider en planning bijwerken.'
+    },
+    {
+      id: 's2',
+      code: 'B1-K2-W2 (p. 11)',
+      short: '2. Leerplan',
+      title: 'Stap 2 · Vastgelopen leerdoel bijstellen',
+      situation: 'Door de wisseling loopt Tessa achter met haar doel “beter leidinggeven aan overdrachten”. Het doel is vaag en ze twijfelt of het nog haalbaar is.',
+      question: 'Hoe stel je samen met Tessa het individuele leerplan bij?',
+      options: [
+        { id: 'a', text: 'Het doel schrappen uit het leerplan zodat Tessa minder stress ervaart.', ok: false },
+        { id: 'b', text: 'Het doel SMART bijstellen (bijv. 2 dienstoverdrachten voorzitten in week 14 en 16 met observatieformulier) en afstemmen op zowel De Linde als de opleidingseisen.', ok: true },
+        { id: 'c', text: 'Het vage doel laten staan en aan het eind van de stage beoordelen op gevoel.', ok: false }
+      ],
+      okFeedback: 'Precies goed! Het leerplan blijft haalbaar, uitvoerbaar, meetbaar én voldoet aan de opleidingseisen (B1-K2-W2).',
+      errFeedback: 'Onjuist. Gevolg: schrappen schendt opleidingseisen en een vaag doel is niet toetsbaar. Juiste aanpak: SMART herformuleren met concrete leeractiviteiten binnen De Linde.'
+    },
+    {
+      id: 's3',
+      code: 'B1-K2-W4 / W5 (p. 12–13)',
+      short: '3. Bewijs & W5',
+      title: 'Stap 3 · Betwist praktijkexamenbewijs wegen en onderbouwen',
+      situation: 'Op je bureau ligt het kwalificerende bpv-examenverslag van Tessa. Er staat alleen “Tessa doet het prima” en de handtekening van de aangewezen examinator ontbreekt.',
+      question: 'Welke weging + onderbouwing (Fictief Reglement De Linde) is juist?',
+      options: [
+        { id: 'a', text: 'Ontwikkelgericht (W4) — goedkeuren, want de inhoud is positief en Tessa werkt hard.', ok: false },
+        { id: 'b', text: 'Bewaking examinering (W5) — zelf snel de ontbrekende handtekening erbij zetten om vertraging te voorkomen.', ok: false },
+        { id: 'c', text: 'Bewaking examinering (W5) — niet goedkeuren en afwijking direct melden bij de onderwijsinstelling o.b.v. Art. 2 (subjectief), Art. 3 (onvolledig) en Art. 4 (eindverantwoordelijkheid school).', ok: true }
+      ],
+      okFeedback: 'Uitstekend onderbouwd! Je scheidt W5 scherp van W4, past Art. 2, 3 en 4 toe en respecteert de eindverantwoordelijkheid van de onderwijsinstelling.',
+      errFeedback: 'Gevolg: een subjectief en ongetekend examenverslag maakt de examenuitslag ongeldig en zelf aanpassen schendt de examenintegriteit. Juiste aanpak (W5): niet goedkeuren en direct melden bij de onderwijsinstelling o.b.v. Art. 2, 3 & 4.'
+    },
+    {
+      id: 's4',
+      code: 'B1-K3-W3 (p. 15–16)',
+      short: '4. Coaching',
+      title: 'Stap 4 · Overbelaste werkbegeleider coachen',
+      situation: 'Werkbegeleider Rik de Groot zucht diep tijdens jullie overleg: “Met die uitval erbij trek ik het begeleiden niet meer. Ik wil stoppen.”',
+      question: 'Hoe intervenieer je coachend als praktijkopleider?',
+      options: [
+        { id: 'a', text: 'Zijn signaal erkennen, open doorvragen wat precies te zwaar is, en samen realistische randvoorwaarden en een haalbare begeleidingsafspraak vormgeven.', ok: true },
+        { id: 'b', text: 'Zeggen dat begeleiden nu eenmaal bij zijn functie hoort en dat hij even moet doorzetten.', ok: false },
+        { id: 'c', text: 'Hem direct een algemeen protocol over motivatietheorie toesturen zonder gesprek.', ok: false }
+      ],
+      okFeedback: 'Sterk gecoacht! Je sluit aan bij zijn signalen en behoefte en bouwt samen aan haalbare werkbegeleiding op maat (B1-K3-W3).',
+      errFeedback: 'Gevolg: weerstand en kans op uitval van een ervaren werkbegeleider. Juiste aanpak: non-verbaal signaal erkennen, open verkennen en samen passende afspraken maken.'
+    },
+    {
+      id: 's5',
+      code: 'B1-K4-W3 (p. 18–19)',
+      short: '5. PDCA-kwaliteit',
+      title: 'Stap 5 · Evalueren en borgen met PDCA',
+      situation: 'Aan het eind van het semester evalueer je de bpv bij Woonzorgcentrum De Linde. Je hebt feedback opgehaald bij studenten, werkbegeleiders en de school.',
+      question: 'Hoe sluit je de kwaliteitscyclus (PDCA) professioneel af?',
+      options: [
+        { id: 'a', text: 'Alleen de positieve reacties samenvatten zodat het management tevreden is.', ok: false },
+        { id: 'b', text: 'Verzamelde gegevens toetsen op betrouwbaarheid/volledigheid, logische conclusies trekken, een realistisch verbetervoorstel (bijv. achtervang-protocol bij uitval) opstellen, bespreken met betrokkenen en rapporteren.', ok: true },
+        { id: 'c', text: 'De evaluatieformulieren in de kast leggen en volgend jaar op dezelfde manier doorgaan.', ok: false }
+      ],
+      okFeedback: 'Professioneel geborgd! Zo draag je methodisch bij aan kwaliteitszorg van de bpv volgens de PDCA-cyclus (B1-K4-W3).',
+      errFeedback: 'Gevolg: knelpunten herhalen zich elk semester omdat gegevens niet betrouwbaar worden geanalyseerd en omgezet in verbeteracties. Juiste aanpak: gegevens toetsen, conclusies trekken, verbetervoorstel bespreken en rapporteren.'
+    }
+  ];
+
+  let state = {};
+  function reset() {
+    state = {
+      idx: 0,
+      selected: null,
+      answers: {}, // stepId -> { optId, ok }
+      errors: 0,
+      showReg: false,
+      studentName: '',
+      finished: false
+    };
+    render();
+  }
+
+  function scorePct() {
+    const okCount = Object.values(state.answers).filter(a => a.ok).length;
+    return Math.round((okCount / STEPS.length) * 100);
+  }
+
+  function svgDashboard() {
+    const answered = Object.keys(state.answers).length;
+    const pct = scorePct();
+    const passColor = pct >= 80 ? '#146C43' : (answered > 0 ? '#1E40AF' : '#64748B');
+    return `
+    <svg viewBox="0 0 840 205" role="img" aria-label="Integraal praktijkopleidersdashboard Woonzorgcentrum De Linde">
+      <rect x="4" y="4" width="832" height="197" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="4" y="4" width="832" height="36" rx="12" fill="#36404D"/>
+      <rect x="4" y="28" width="832" height="12" fill="#36404D"/>
+      <text x="20" y="27" fill="#FFFFFF" font-size="14" font-weight="700">PRAKTIJKOPDRACHT DASHBOARD · DE LINDE (CERTIFICAAT VANAF 80%)</text>
+      <text x="820" y="27" text-anchor="end" fill="#E2E8F0" font-size="12" font-weight="600">Score: ${pct}%</text>
+
+      ${STEPS.map((st, i) => {
+        const x = 16 + i * 163;
+        const ans = state.answers[st.id];
+        const act = !state.finished && state.idx === i;
+        const fill = ans ? (ans.ok ? '#EAF6EF' : '#FDF1F1') : (act ? '#EEF4FF' : '#FFFFFF');
+        const stroke = ans ? (ans.ok ? '#146C43' : '#8A1C1C') : (act ? '#1E40AF' : '#CBD5E1');
+        const pill = ans ? (ans.ok ? '✓ 20%' : '✕ 0%') : (act ? '● Actief' : 'Open');
+        const pillBg = ans ? (ans.ok ? '#146C43' : '#8A1C1C') : (act ? '#1E40AF' : '#E2E8F0');
+        const pillFg = (ans || act) ? '#FFFFFF' : '#526071';
+        return `
+          <g>
+            <rect x="${x}" y="52" width="153" height="82" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${act ? 2.5 : 1.5}"/>
+            <text x="${x + 10}" y="74" fill="#36404D" font-size="12" font-weight="700">${st.short}</text>
+            <text x="${x + 10}" y="92" fill="#526071" font-size="10.2">${st.code.replace(/\s*\(.*\)/, '')}</text>
+            <rect x="${x + 10}" y="103" width="133" height="22" rx="5" fill="${pillBg}"/>
+            <text x="${x + 76}" y="118" text-anchor="middle" fill="${pillFg}" font-size="11" font-weight="700">${pill}</text>
+          </g>
+        `;
+      }).join('')}
+
+      <!-- Scorebalk met 80%-grens -->
+      <text x="20" y="160" fill="#36404D" font-size="12" font-weight="700">EXAMENSCORE &amp; 80%-CERTIFICAATGRENS:</text>
+      <rect x="20" y="168" width="760" height="18" rx="9" fill="#E2E8F0"/>
+      <rect x="20" y="168" width="${Math.round(760 * pct / 100)}" height="18" rx="9" fill="${passColor}"/>
+      <line x1="${20 + Math.round(760 * 0.8)}" y1="162" x2="${20 + Math.round(760 * 0.8)}" y2="192" stroke="#36404D" stroke-width="2.5" stroke-dasharray="3 2"/>
+      <text x="${20 + Math.round(760 * 0.8)}" y="158" text-anchor="middle" fill="#36404D" font-size="11" font-weight="700">80%-grens</text>
+      <text x="794" y="181" fill="${passColor}" font-size="13" font-weight="700">${pct}%</text>
+    </svg>`;
+  }
+
+  function submitStep() {
+    const st = STEPS[state.idx];
+    if (!state.selected || state.answers[st.id]) return;
+    const opt = st.options.find(o => o.id === state.selected);
+    state.answers[st.id] = { optId: opt.id, ok: opt.ok };
+    if (opt.ok) {
+      SoundFX.ok();
+    } else {
+      state.errors++;
+      SoundFX.err();
+    }
+    render();
+  }
+
+  function nextOrFinish() {
+    if (state.idx < STEPS.length - 1) {
+      state.idx++;
+      state.selected = null;
+      render();
+    } else {
+      state.finished = true;
+      const pct = scorePct();
+      if (pct >= 80) SoundFX.win();
+      if (opts && opts.onComplete) opts.onComplete(5, { errors: state.errors, score: pct, passed: pct >= 80 });
+      render();
+    }
+  }
+
+  function render() {
+    const answered = Object.keys(state.answers).length;
+    const progPct = Math.round((answered / STEPS.length) * 100);
+    const st = STEPS[state.idx];
+    const ans = state.answers[st.id];
+    const pct = scorePct();
+    const passed = pct >= 80;
+    const todayStr = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
+
+    root.innerHTML = `
+      <div class="status-bar" role="region" aria-label="Voortgang afsluitende praktijkopdracht">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Voortgang: ${answered} van ${STEPS.length} examenstappen</span>
+            <span>Score: ${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${progPct}%"></div></div>
+        </div>
+        <div class="status-pills">
+          <button type="button" class="btn-ghost" data-toggle-reg aria-expanded="${state.showReg}">📋 Fictief reglement De Linde</button>
+          <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
+          <button type="button" class="btn-secondary" data-action="reset">↺ Opnieuw</button>
+        </div>
+      </div>
+
+      <div class="info-drawer" ${state.showReg ? '' : 'hidden'} data-reg-drawer></div>
+
+      <div class="card">
+        <div class="ex-play-area">
+          <div class="card-header">
+            <div>
+              <span class="badge badge-w5">Afsluitende praktijkopdracht · Certificaat vanaf 80%</span>
+              <h2 class="card-title" style="margin-top:6px;">Oefening 5 · Integrale bpv-casus Woonzorgcentrum De Linde</h2>
+              <p class="card-desc">Los 5 opeenvolgende beroepssituaties op rond student <strong>Tessa Vermeer</strong> en werkbegeleider <strong>Rik de Groot</strong>. Elke stap telt voor 20%. Bij minimaal <strong>80%</strong> ontvang je het printbare oefencertificaat.</p>
+            </div>
+          </div>
+
+          <div class="svg-stage">${svgDashboard()}</div>
+
+          ${!state.finished ? `
+            <div class="evidence-paper">
+              <div class="evidence-paper-meta">
+                <span class="badge badge-w5">${st.code}</span>
+                <span><strong>${st.title}</strong></span>
+              </div>
+              <p class="evidence-quote">${st.situation}</p>
+            </div>
+
+            <div class="step-section">
+              <h3 class="step-section-title">${st.question}</h3>
+              <div class="choice-list">
+                ${st.options.map((o, i) => {
+                  let cls = '';
+                  if (ans) {
+                    if (o.ok) cls = 'is-correct';
+                    else if (ans.optId === o.id) cls = 'is-wrong';
+                  } else if (state.selected === o.id) {
+                    cls = 'selected';
+                  }
+                  return `
+                    <button type="button" class="choice-btn ${cls}" data-pick="${o.id}" ${ans ? 'disabled' : ''}>
+                      <span class="choice-key">${String.fromCharCode(65 + i)}</span>
+                      <span>${o.text}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            ${ans ? `
+              <div class="feedback-box feedback-${ans.ok ? 'ok' : 'err'}" role="status" aria-live="polite">
+                <span class="feedback-icon" aria-hidden="true">${ans.ok ? '✓' : '✕'}</span>
+                <div class="feedback-body">
+                  <strong>${ans.ok ? 'Stap behaald (+20%)' : 'Aandachtspunt (0% op deze stap)'}</strong>
+                  <p>${escHtml(ans.ok ? st.okFeedback : st.errFeedback)}</p>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="action-row">
+              <span></span>
+              ${!ans
+                ? `<button type="button" class="btn-primary" data-action="submit" ${!state.selected ? 'disabled' : ''}>Bevestig keuze</button>`
+                : `<button type="button" class="btn-primary" data-action="next">${state.idx < STEPS.length - 1 ? 'Volgende stap →' : 'Bekijk eindresultaat →'}</button>`
+              }
+            </div>
+          ` : `
+            <div class="feedback-box feedback-${passed ? 'ok' : 'warn'}" role="status" data-testid="exam-result">
+              <span class="feedback-icon" aria-hidden="true">${passed ? '✓' : '!'}</span>
+              <div class="feedback-body">
+                <strong>${passed ? `Geslaagd met ${pct}% — Oefencertificaat ontgrendeld!` : `Score ${pct}% — Minimaal 80% nodig voor het oefencertificaat`}</strong>
+                <p>${passed
+                  ? 'Vul hieronder je naam in en gebruik “Printen / Opslaan als PDF” om je oefencertificaat in te leveren in Canvas.'
+                  : 'Bekijk hieronder per gemist werkproces de kernregel en klik op “Opnieuw proberen” om opnieuw te starten.'}</p>
+              </div>
+            </div>
+
+            <div class="summary-list">
+              ${STEPS.map(s => {
+                const a = state.answers[s.id];
+                return `<div class="summary-item">
+                  <span>${a && a.ok ? '✓' : '✕'}</span>
+                  <span><strong>${s.short} (${s.code}):</strong> ${a && a.ok ? 'Behaald (20%)' : s.errFeedback}</span>
+                </div>`;
+              }).join('')}
+            </div>
+
+            ${!passed ? `
+              <div class="action-row">
+                <span></span>
+                <button type="button" class="btn-primary" data-action="retry-bottom">↺ Opnieuw proberen</button>
+              </div>
+            ` : ''}
+          `}
+        </div>
+
+        ${state.finished && passed ? `
+          <section class="cert-shell" aria-label="Oefencertificaat Praktijkopleider" data-testid="certificate">
+            <div class="cert-accent"></div>
+            <div class="cert-top">
+              <div class="cert-logo-box">
+                <img src="${LOGO_URL}" alt="MBO College West" width="148" height="66">
+              </div>
+              <span class="badge badge-ok">✓ Oefencertificaat behaald (${pct}%)</span>
+            </div>
+
+            <h2 class="cert-title">Oefencertificaat Praktijkopleider</h2>
+            <p style="margin:0;color:var(--text-muted);">MBO College West · ROC van Amsterdam · Kwalificatiedossier 23320 · Opleiding 25801 (mbo-niveau 4)</p>
+
+            <div class="cert-name-row">
+              <label for="cert-name-field" class="cert-name-label" style="font-weight:700;">Naam student:</label>
+              <input id="cert-name-field" class="cert-name-input" type="text" placeholder="Vul je volledige naam in voor op de PDF" value="${escHtml(state.studentName)}">
+              <div class="cert-name-print" data-cert-name-print>${escHtml(state.studentName || '..............................................')}</div>
+            </div>
+
+            <div class="cert-meta-grid">
+              <div><span>Opdracht</span><strong>Afsluitende praktijkopdracht — Woonzorgcentrum De Linde</strong></div>
+              <div><span>Werkprocessen</span><strong>B1-K2-W1, W2, W4/W5 · B1-K3-W3 · B1-K4-W3</strong></div>
+              <div><span>Behaalde score</span><strong>${pct}% (norm: ≥ 80%)</strong></div>
+              <div><span>Datum</span><strong>${todayStr}</strong></div>
+            </div>
+
+            <p class="cert-footnote">
+              Oefenbewijs voor inlevering in Canvas (oefenversie). Gebaseerd op SBB KD 23320 (Gewijzigd 2022) met fictieve casus Woonzorgcentrum De Linde. Cohort en lokale regels: ter controle docent.
+            </p>
+
+            <div class="action-row no-print">
+              <button type="button" class="btn-secondary" data-action="retry-cert">↺ Opnieuw oefenen</button>
+              <button type="button" class="btn-primary" data-action="print-cert">🖨 Printen / Opslaan als PDF</button>
+            </div>
+          </section>
+        ` : ''}
+      </div>
+    `;
+
+    const drawer = root.querySelector('[data-reg-drawer]');
+    renderReglementDrawer(drawer);
+    const closeBtn = drawer.querySelector('[data-close-drawer]');
+    if (closeBtn) closeBtn.addEventListener('click', () => { state.showReg = false; render(); });
+    root.querySelector('[data-toggle-reg]').addEventListener('click', () => { state.showReg = !state.showReg; render(); });
+    root.querySelector('[data-action="reset"]').addEventListener('click', reset);
+
+    root.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+      state.selected = b.getAttribute('data-pick');
+      render();
+    }));
+    const sub = root.querySelector('[data-action="submit"]');
+    if (sub) sub.addEventListener('click', submitStep);
+    const nxt = root.querySelector('[data-action="next"]');
+    if (nxt) nxt.addEventListener('click', nextOrFinish);
+    const rb = root.querySelector('[data-action="retry-bottom"]');
+    if (rb) rb.addEventListener('click', reset);
+    const rc = root.querySelector('[data-action="retry-cert"]');
+    if (rc) rc.addEventListener('click', reset);
+    const nameInput = root.querySelector('#cert-name-field');
+    if (nameInput) {
+      nameInput.addEventListener('input', e => {
+        state.studentName = e.target.value;
+        const p = root.querySelector('[data-cert-name-print]');
+        if (p) p.textContent = state.studentName || '..............................................';
+      });
+    }
+    const pr = root.querySelector('[data-action="print-cert"]');
+    if (pr) pr.addEventListener('click', () => window.print());
+  }
+
+  reset();
+}
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+      detectEmbedMode();
+      const glossBox = document.getElementById('global-glossary');
+      const glossBtn = document.getElementById('btn-glossary');
+      const soundBtn = document.getElementById('btn-sound');
+
+      renderGlossaryDrawer(glossBox);
+      glossBox.querySelector('[data-close-drawer]').addEventListener('click', () => {
+        glossBox.hidden = true;
+        glossBtn.setAttribute('aria-expanded', 'false');
+      });
+      glossBtn.addEventListener('click', () => {
+        const open = glossBox.hidden;
+        glossBox.hidden = !open;
+        glossBtn.setAttribute('aria-expanded', String(open));
+      });
+      soundBtn.addEventListener('click', () => {
+        const on = SoundFX.toggle();
+        soundBtn.setAttribute('aria-pressed', String(on));
+        soundBtn.textContent = on ? '🔊 Geluid aan' : '🔇 Geluid uit';
+      });
+
+      
+  const MENU_CARDS = [
+    { num: 1, code: 'B1-K2-W1 · p. 11', title: '1. Fictieve bpv organiseren', desc: 'Match 3 nieuwe studenten met afdelingen en werkbegeleiders van De Linde en plan de 20-wekentijdlijn.', mount: mountExercise1 },
+    { num: 2, code: 'B1-K2-W2 / W3 · p. 11–12', title: '2. Individueel leerplan bijstellen', desc: 'Herstel 4 knelpunten in het leerplan van Samira El-Haddad naar SMART, veilig en haalbaar.', mount: mountExercise2 },
+    { num: 3, code: 'B1-K2-W4 vs. W5 · p. 12–13', title: '3. Bewijs wegen en onderbouwen', desc: 'Scheid ontwikkelgerichte feedback (W4) van bewaking van examinering (W5) met het fictieve reglement.', mount: mountExercise3 },
+    { num: 4, code: 'B1-K3-W3 · p. 15–16', title: '4. Werkbegeleider coachen', desc: 'Voer een coachend gesprek met Nadia Bakker op basis van non-verbale signalen en feedbackregels.', mount: mountExercise4 },
+    { num: 5, code: 'Integraal · Certificaat ≥ 80%', title: '5. Afsluitende praktijkopdracht', desc: 'Los 5 opeenvolgende knelpunten op rond Tessa Vermeer & Rik de Groot en behaal je oefencertificaat.', mount: mountExercise5 }
+  ];
+
+  const completedMap = {};
+  const menuView = document.getElementById('menu-view');
+  const exRoot = document.getElementById('exercise-root');
+  const backBtn = document.getElementById('btn-back-menu');
+  const menuGrid = document.getElementById('menu-grid');
+  const menuProgress = document.getElementById('menu-progress-text');
+
+  function renderMenu() {
+    menuView.hidden = false;
+    exRoot.hidden = true;
+    exRoot.innerHTML = '';
+    backBtn.hidden = true;
+    const count = Object.keys(completedMap).length;
+    menuProgress.textContent = `${count} van 5 oefeningen afgerond in deze sessie`;
+    menuGrid.innerHTML = MENU_CARDS.map(c => {
+      const done = completedMap[c.num];
+      const badge = done
+        ? (c.num === 5 && done.score !== undefined ? `<span class="badge ${done.passed ? 'badge-ok' : 'badge-warn'}">${done.passed ? '✓ Behaald' : '▲ Score'}: ${done.score}%</span>` : '<span class="badge badge-ok">✓ Afgerond</span>')
+        : `<span class="badge ${c.num === 5 ? 'badge-w5' : 'badge-w4'}">${c.code}</span>`;
+      return `
+        <article class="menu-card ${done ? 'done' : ''}">
+          <div>
+            ${badge}
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-ex="${c.num}">Start oefening ${c.num} →</button>
+        </article>`;
+    }).join('');
+
+    menuGrid.querySelectorAll('[data-open-ex]').forEach(btn => {
+      btn.addEventListener('click', () => openExercise(Number(btn.getAttribute('data-open-ex'))));
+    });
+  }
+
+  function openExercise(num) {
+    const cfg = MENU_CARDS.find(c => c.num === num);
+    if (!cfg) return;
+    menuView.hidden = true;
+    exRoot.hidden = false;
+    backBtn.hidden = false;
+    cfg.mount(exRoot, {
+      onComplete: (n, info) => { completedMap[n] = info || { done: true }; }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  backBtn.addEventListener('click', renderMenu);
+  renderMenu();
+
+    });
+  </script>
+</body>
+</html>
