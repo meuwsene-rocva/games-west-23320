@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 5 · Afsluitende praktijkopdracht — MBO College West</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  
+  
   <style>
 :root {
   --text: #36404D;
@@ -1066,6 +1066,183 @@ body.is-embed .evidence-quote { font-size: 0.88rem; }
 body.is-embed .action-row { margin-top: 4px; }
 body.is-embed .action-row button { min-height: 40px; padding: 6px 13px; }
 
+
+/* ===== H33: Compacte bouwstenen, rooster-stepper, hint-box, casus-switcher ===== */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.case-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.case-btn:hover { background: var(--bg); }
+.case-btn.is-active {
+  background: var(--text);
+  color: #FFFFFF;
+  border-color: var(--text);
+}
+.hint-box {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid var(--text-muted);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.shift-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border-strong);
+}
+.shift-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-mini-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+.step-mini-btn:hover:not(:disabled) { background: var(--bg); border-color: var(--text); }
+.shift-readout {
+  min-width: 118px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.builder-field {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+}
+.builder-field label, .builder-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.builder-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.builder-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.goal-preview {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w4);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.92rem;
+}
+.goal-preview.needs-adjust {
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+.goal-preview.is-valid {
+  border-left-color: var(--ok);
+  background: var(--ok-bg);
+}
+.objection-banner {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.compact-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.compact-slot-btn {
+  min-height: 78px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  font-size: 0.84rem;
+}
+.compact-slot-btn:hover:not(:disabled) { border-color: var(--w5); background: #F6F9FF; }
+.compact-slot-btn.selected {
+  border-color: var(--w5);
+  background: var(--w5-bg);
+  box-shadow: inset 0 0 0 1px var(--w5);
+}
+.compact-slot-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.compact-slot-btn.is-wrong { border-color: var(--err); background: var(--err-bg); }
+
+@media (max-width: 720px) {
+  .builder-grid, .compact-slot-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .case-bar { margin-bottom: 6px; }
+body.is-embed .shift-control { padding: 7px 10px; }
+body.is-embed .builder-field { padding: 8px 9px; }
+body.is-embed .builder-select { min-height: 36px; font-size: 0.83rem; }
+body.is-embed .hint-box { padding: 7px 10px; font-size: 0.82rem; }
+@media print {
+  .cert-shell, .anim-pop, .anim-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
 /* Print styles for certificate */
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
@@ -1397,117 +1574,422 @@ function mountExercise5(root, opts) {
   activeExerciseContext = 5;
   const LOGO_URL = window.__COLLEGE_LOGO__ || '';
 
-  // Gelijkwaardige lengte en professionele toon voor alle antwoordopties (geen lengte-bias!)
-  const STEPS = [
+  const EXAM_CASES = [
     {
-      id: 's1',
-      code: 'B1-K2-W1 (p. 11)',
-      short: '1. Planning',
-      title: 'Stap 1 · Onverwachte uitval opvangen',
-      situation: 'Op afdeling Esdoorn van Woonzorgcentrum De Linde valt de vaste werkbegeleider van student Tessa Vermeer (niv. 4) voor 4 weken uit tijdens een drukke periode.',
-      question: 'Welke aanpak past het best bij jouw rol als praktijkopleider?',
-      options: [
-        { id: 'a', text: 'In overleg met de teamleider een beschikbare, passende werkbegeleider koppelen, de nieuwe taakverdeling delen en de bpv-planning bijwerken.', ok: true },
-        { id: 'b', text: 'Tessa deze 4 weken zelfstandig met het team laten meedraaien zonder vaste begeleider, zodat de werkdruk op de afdeling beperkt blijft.', ok: false },
-        { id: 'c', text: 'Tessa direct overplaatsen naar een rustigere afdeling zonder afstemming vooraf, zodat de teamleider niet extra wordt belast.', ok: false }
-      ],
-      okFeedback: 'Correct! Je bewaakt de continuïteit, stemt af met de leidinggevende en informeert betrokkenen transparant (B1-K2-W1).',
-      errFeedback: 'Niet optimaal. Gevolg: zonder passende herverdeling in overleg met leidinggevenden komt de begeleidingskwaliteit in gevaar. Juiste aanpak: herverdelen op capaciteit/profiel in overleg met teamleider en planning bijwerken.'
+      id: 'tessa',
+      label: 'Eindcasus A · Tessa Vermeer (niv. 4)',
+      student: 'Tessa Vermeer (BBL niv. 4)',
+      mentor: 'Rik de Groot',
+      shiftsInfo: '2 praktijkdiensten/week (max. 4 begeleide kansen binnen 4 weken)',
+      // STAP 1: Plaatsingsbord
+      step1: {
+        title: 'Stap 1 · Plaatsingsbord (B1-K2-W1)',
+        situation: 'De vaste begeleider van Tessa (niv. 4, complexe zorg & coördinatie) valt 4 weken uit op afdeling Esdoorn. Plaats Tessa op het passende vak van het bpv-bord en kies het overlegmoment.',
+        hint: 'Let op zowel het gevraagde mbo-niveau (niv. 4 complex) als de vrije capaciteit van de werkbegeleider, en stem af vóór de wissel.',
+        slots: [
+          { id: 'berk-sanne', dept: 'Afd. Berk · PG Complex', mentor: 'Sanne (startend · 2/2 VOL)', note: 'Maximale bezetting bereikt', ok: false },
+          { id: 'berk-lotte', dept: 'Afd. Berk · PG Complex', mentor: 'Lotte (senior · 0/2 vrij)', note: 'Bevoegd niv. 4 coördinatie', ok: true },
+          { id: 'wilg-roos', dept: 'Afd. Wilg · Dagbesteding', mentor: 'Roos (ervaren · 1/2 vrij)', note: 'Welzijn & basis niv. 3', ok: false }
+        ],
+        coordOptions: [
+          { id: 'a', text: 'Tessa direct zonder overleg overplaatsen zodat de teamleider niet extra wordt belast tijdens de piekweek.', ok: false }, // LANGST -> FOUT
+          { id: 'b', text: 'Vooraf afstemmen met teamleider en nieuwe taakverdeling delen.', ok: true },
+          { id: 'c', text: 'Tessa 4 weken zelfstandig zonder vaste werkbegeleider laten meelopen.', ok: false }
+        ],
+        okFb: 'Juist geplaatst! Lotte op afdeling Berk past bij niv. 4 en heeft ruimte; overleg vooraf borgt de continuïteit.',
+        errFb: 'Onjuiste plaatsing of afstemming. Gevolg: overbelasting (Sanne) of niveau-mismatch (Wilg) brengt het traject in gevaar. Juist: Lotte op Berk met vooroverleg teamleider.'
+      },
+      // STAP 2: Leerdoel samenstellen (handeling + aantal/termijn + bewijs)
+      step2: {
+        title: 'Stap 2 · Leerdoel combineren (B1-K2-W2)',
+        situation: 'Stel een bijgesteld leerdoel samen voor Tessa bij 2 praktijkdiensten/week (max. 4 kansen in 4 weken), passend bij haar nieuwe leerplek.',
+        hint: 'Kies concreet niv.-4 gedrag, een aantal dat past binnen max. 4 kansen in 4 weken, en een ondertekend bewijsstuk.',
+        actions: [
+          { id: 'a', label: 'Dienstoverdracht voorzitten op afdeling Berk', ok: true },
+          { id: 'b', label: 'Beter en steviger leidinggeven aan het hele team tijdens diensten', ok: false }, // LANGST -> FOUT
+          { id: 'c', label: 'Spelactiviteit voorbereiden voor dagbesteding', ok: false }
+        ],
+        targets: [
+          { id: 'a', label: '8× binnen 4 weken als intensieve volledige praktijkreeks', ok: false }, // LANGST -> FOUT (onhaalbaar!)
+          { id: 'b', label: '2× binnen 4 weken', ok: true },
+          { id: 'c', label: 'Regelmatig op een rustig moment tijdens de stage', ok: false }
+        ],
+        evidences: [
+          { id: 'a', label: 'Algemene mondelinge indruk van het afdelingsteam zonder schriftelijke vastlegging', ok: false }, // LANGST -> FOUT
+          { id: 'b', label: 'Observatieformulier met paraaf begeleider', ok: true },
+          { id: 'c', label: 'Eigen korte notitie zonder datum of handtekening', ok: false }
+        ],
+        okFb: 'Sterk samengesteld! Het leerdoel is SMART, haalbaar bij 2 diensten/week en sluit aan op afdeling Berk.',
+        errFb: 'Onjuiste doelcombinatie. Gevolg: een vaag doel, te veel herhalingen (8× > max. 4 kansen) of subjectief bewijs maakt toetsing ongeldig. Juist: dienstoverdracht voorzitten · 2× binnen 4 weken · observatieformulier met paraaf.'
+      },
+      // STAP 3: Bewijsweging hergebruiken (W4 vs W5 + weging + onderbouwing)
+      step3: {
+        title: 'Stap 3 · Bewijsweging (B1-K2-W4 / W5)',
+        docLabel: 'Praktijkexamen Tessa',
+        situation: 'Op tafel ligt het kwalificerende bpv-examenverslag van Tessa. Er staat alleen “Tessa doet het prima” en de handtekening van de aangewezen examinator ontbreekt.',
+        hint: 'Check Art. 1 t/m 4 op de spiekkaart: is dit W4 of W5, wat ontbreekt er en wie is eindverantwoordelijk?',
+        correctType: 'W5',
+        correctVerdict: 'ongeldig',
+        correctReason: 'r2',
+        reasons: [
+          { id: 'r1', text: 'Art. 1 & 2: omdat het eindoordeel positief is kun je het verslag als ontwikkelgerichte voortgang registreren en zonder melding bij de onderwijsinstelling zelfstandig goedkeuren.' }, // LANGST -> FOUT
+          { id: 'r2', text: 'Art. 2, 3 & 4: subjectief en ongetekend examenbewijs; meld afwijking bij school.' }, // JUIST
+          { id: 'r3', text: 'Art. 3: zet zelf snel de ontbrekende paraaf erbij om vertraging te voorkomen.' }
+        ],
+        okFb: 'Scherp gewogen! Kwalificerende examinering (W5) met subjectieve en onvolledige vastlegging meld je direct bij de onderwijsinstelling.',
+        errFb: 'Foute bewijsweging. Gevolg: een subjectief, ongetekend examenverslag is ongeldig en zelf aanpassen schendt Art. 4. Juist: W5 · Ongeldig — melden school · Art. 2, 3 & 4.'
+      },
+      // STAP 4: Werkbegeleider coachen (bezwaar + afspraak)
+      step4: {
+        title: 'Stap 4 · Werkbegeleider coachen (B1-K3-W3)',
+        situation: 'Werkbegeleider Rik de Groot zucht: “Met die uitval erbij trek ik het begeleiden niet meer. Ik denk eraan om te stoppen.”',
+        hint: 'Erken zijn bezwaar open voordat je afspraken maakt, en kies een haalbare, begrensde begeleidingsafspraak.',
+        reactions: [
+          { id: 'a', text: 'Benadrukken dat werkbegeleiding verplicht in zijn functieprofiel staat en hem het volledige opleidingshandboek mailen zodat hij het nog 6 weken volhoudt.', ok: false }, // LANGST -> FOUT
+          { id: 'b', text: 'Zijn spanning erkennen en vragen welk deel nu te zwaar drukt.', ok: true },
+          { id: 'c', text: 'Zeggen dat het volgende maand vanzelf weer rustiger wordt op de vloer.', ok: false }
+        ],
+        agreements: [
+          { id: 'a', text: 'Zonder verdere afspraak over 2 maanden opnieuw kijken of hij het begeleiden nog volhoudt in de praktijk.', ok: false }, // LANGST -> FOUT
+          { id: 'b', text: '1 begeleid moment/dienst + check over 2 weken.', ok: true },
+          { id: 'c', text: 'Geen begeleidingstaken meer uitvoeren tot einde stage.', ok: false }
+        ],
+        okFb: 'Sterk gecoacht! Je vangt Rik’s bezwaar op en maakt direct een realistische, begrensde werkafspraak.',
+        errFb: 'Niet effectief gecoacht. Gevolg: weerstand en uitval van een ervaren begeleider. Juist: bezwaar erkennen + open vragen en 1 begeleid moment/dienst met 2-wekencheck.'
+      },
+      // STAP 5: Kwaliteitszorg PDCA
+      step5: {
+        title: 'Stap 5 · Kwaliteitsborging PDCA (B1-K4-W3)',
+        situation: 'Aan het eind van het semester evalueer je de bpv bij De Linde met input van studenten, werkbegeleiders en school.',
+        hint: 'Goede kwaliteitszorg toetst gegevens op betrouwbaarheid, trekt conclusies en bespreekt een concreet verbetervoorstel met betrokkenen.',
+        options: [
+          { id: 'a', text: 'Alleen de positieve slagingspercentages bundelen in een uitgebreid managementoverzicht zodat de directie een geruststellend beeld krijgt zonder knelpunten te noemen.', ok: false }, // LANGST -> FOUT
+          { id: 'b', text: 'Gegevens toetsen, conclusies trekken en achtervang-protocol bespreken met team en school.', ok: true },
+          { id: 'c', text: 'Formulieren archiveren in de map en pas bij nieuwe klachten actie ondernemen.', ok: false }
+        ],
+        okFb: 'Professioneel geborgd volgens de PDCA-cyclus (B1-K4-W3)!',
+        errFb: 'Onvoldoende kwaliteitsborging. Gevolg: uitvalknelpunten herhalen zich. Juist: gegevens toetsen, conclusies trekken en verbetervoorstel bespreken met team en school.'
+      }
     },
     {
-      id: 's2',
-      code: 'B1-K2-W2 (p. 11)',
-      short: '2. Leerplan',
-      title: 'Stap 2 · Vastgelopen leerdoel bijstellen',
-      situation: 'Door de begeleiderswissel loopt Tessa achter op haar doel “beter leidinggeven aan overdrachten”. Het doel is vaag en ze twijfelt of het nog haalbaar is.',
-      question: 'Hoe stel je samen met Tessa het individuele leerplan bij?',
-      options: [
-        { id: 'a', text: 'Het doel tijdelijk uit het leerplan halen en vervangen door extra uitvoerende zorgtaken zodat Tessa weer vertrouwen opbouwt.', ok: false },
-        { id: 'b', text: 'Het doel SMART herformuleren (2 dienstoverdrachten voorzitten in week 14 en 16 met observatieformulier) binnen de kaders van De Linde en school.', ok: true },
-        { id: 'c', text: 'Het oorspronkelijke doel ongewijzigd laten staan en de werkbegeleider in week 20 op basis van algemene indruk laten beoordelen.', ok: false }
-      ],
-      okFeedback: 'Precies goed! Het leerplan blijft haalbaar, uitvoerbaar, meetbaar én voldoet aan de opleidingseisen (B1-K2-W2).',
-      errFeedback: 'Onjuist. Gevolg: schrappen schendt opleidingseisen en een vaag doel is niet toetsbaar. Juiste aanpak: SMART herformuleren met concrete leeractiviteiten binnen De Linde.'
-    },
-    {
-      id: 's3',
-      code: 'B1-K2-W4 / W5 (p. 12–13)',
-      short: '3. Bewijs & W5',
-      title: 'Stap 3 · Betwist praktijkexamenbewijs wegen',
-      situation: 'Op je bureau ligt het kwalificerende bpv-examenverslag van Tessa. Er staat alleen “Tessa doet het prima” en de handtekening van de aangewezen examinator ontbreekt.',
-      question: 'Welke weging en onderbouwing (Fictief Reglement De Linde) is juist?',
-      options: [
-        { id: 'a', text: 'Ontwikkelgericht (W4): goedkeuren en archiveren, want de strekking van het oordeel is positief en sluit aan bij Tessa’s ontwikkeling.', ok: false },
-        { id: 'b', text: 'Bewaking examinering (W5): de tekst zelf aanvullen met voorbeelden en de ontbrekende paraaf namens de afdeling erbij zetten tegen vertraging.', ok: false },
-        { id: 'c', text: 'Bewaking examinering (W5): niet goedkeuren en afwijking direct melden bij de onderwijsinstelling o.b.v. Art. 2 (subjectief), Art. 3 (onvolledig) en Art. 4.', ok: true }
-      ],
-      okFeedback: 'Uitstekend onderbouwd! Je scheidt W5 scherp van W4, past Art. 2, 3 en 4 toe en respecteert de eindverantwoordelijkheid van de onderwijsinstelling.',
-      errFeedback: 'Gevolg: een subjectief en ongetekend examenverslag is ongeldig en zelf aanpassen schendt examenintegriteit. Juiste aanpak (W5): niet goedkeuren en direct melden bij school o.b.v. Art. 2, 3 & 4.'
-    },
-    {
-      id: 's4',
-      code: 'B1-K3-W3 (p. 15–16)',
-      short: '4. Coaching',
-      title: 'Stap 4 · Overbelaste werkbegeleider coachen',
-      situation: 'Werkbegeleider Rik de Groot zucht diep tijdens jullie overleg: “Met die uitval erbij trek ik het begeleiden niet meer. Ik denk eraan om te stoppen.”',
-      question: 'Hoe intervenieer je coachend als praktijkopleider?',
-      options: [
-        { id: 'a', text: 'Zijn signaal erkennen, open doorvragen wat precies te zwaar wordt, en samen realistische randvoorwaarden en een haalbare begeleidingsafspraak maken.', ok: true },
-        { id: 'b', text: 'Benadrukken dat werkbegeleiding een vast onderdeel van zijn functieprofiel is en vragen om de resterende 6 weken nog even vol te houden.', ok: false },
-        { id: 'c', text: 'Hem zonder verder gesprek een overzicht van tijdmanagementtips en motivatietheorie toesturen zodat hij zelf een nieuwe planning maakt.', ok: false }
-      ],
-      okFeedback: 'Sterk gecoacht! Je sluit aan bij zijn signalen en behoefte en bouwt samen aan haalbare werkbegeleiding op maat (B1-K3-W3).',
-      errFeedback: 'Gevolg: weerstand en kans op uitval van een ervaren werkbegeleider. Juiste aanpak: signaal erkennen, open verkennen en samen haalbare randvoorwaarden afspreken.'
-    },
-    {
-      id: 's5',
-      code: 'B1-K4-W3 (p. 18–19)',
-      short: '5. PDCA',
-      title: 'Stap 5 · Evalueren en borgen met PDCA',
-      situation: 'Aan het einde van het semester evalueer je de bpv bij Woonzorgcentrum De Linde op basis van input van studenten, werkbegeleiders en school.',
-      question: 'Hoe sluit je de kwaliteitscyclus (PDCA) professioneel af?',
-      options: [
-        { id: 'a', text: 'De positieve slagingspercentages uitlichten in een kort bericht aan het management zodat het leerbedrijf een goede indruk maakt.', ok: false },
-        { id: 'b', text: 'Gegevens toetsen op betrouwbaarheid en volledigheid, conclusies trekken, een realistisch verbetervoorstel bespreken met betrokkenen en rapporteren.', ok: true },
-        { id: 'c', text: 'De evaluatieformulieren ordenen in de kwaliteitsmap als archiefstuk en volgend semester pas ingrijpen als opnieuw klachten ontstaan.', ok: false }
-      ],
-      okFeedback: 'Professioneel geborgd! Zo draag je methodisch bij aan kwaliteitszorg van de bpv volgens de PDCA-cyclus (B1-K4-W3).',
-      errFeedback: 'Gevolg: knelpunten herhalen zich elk semester zonder analyse en verbeteracties. Juiste aanpak: gegevens toetsen, conclusies trekken, verbetervoorstel bespreken en rapporteren.'
+      id: 'milan',
+      label: 'Eindcasus B · Milan Bakker (niv. 3)',
+      student: 'Milan Bakker (BOL niv. 3)',
+      mentor: 'Fatma Özdemir',
+      shiftsInfo: '2 praktijkdiensten/week (max. 4 begeleide kansen binnen 4 weken)',
+      step1: {
+        title: 'Stap 1 · Plaatsingsbord (B1-K2-W1)',
+        situation: 'Door een verbouwing op afdeling Wilg vallen Milan’s groepsactiviteiten (niv. 3 welzijn) tijdelijk uit. Plaats Milan tijdelijk op het passende vak van het bord en kies de juiste afstemming.',
+        hint: 'Kies een afdeling met vrije capaciteit waar kleinschalige welzijns-/huiskameractiviteiten op niv. 3 wél kunnen doorgaan.',
+        slots: [
+          { id: 'esdoorn-karim', dept: 'Afd. Esdoorn · Somatiek basis', mentor: 'Karim (ervaren · 1/2 vrij)', note: 'Huiskameractiviteiten niv. 3 mogelijk', ok: true },
+          { id: 'berk-sanne', dept: 'Afd. Berk · PG Complex', mentor: 'Sanne (startend · 2/2 VOL)', note: 'Maximale bezetting bereikt', ok: false },
+          { id: 'berk-lotte', dept: 'Afd. Berk · PG Complex', mentor: 'Lotte (senior · 0/2 vrij)', note: 'Hoog-complexe zorg niv. 4', ok: false }
+        ],
+        coordOptions: [
+          { id: 'a', text: 'Milan zonder melding aan afdeling of school zelf laten meelopen waar op dat moment handen tekort zijn op de vloer.', ok: false }, // LANGST -> FOUT
+          { id: 'b', text: 'Samen met teamleider en school tijdelijke plaatsing vastleggen.', ok: true },
+          { id: 'c', text: 'Milan thuis theorie laten lezen tot de verbouwing klaar is.', ok: false }
+        ],
+        okFb: 'Goed herplaatst! Op Esdoorn bij Karim kan Milan zijn niv.-3 leerdoelen veilig voortzetten.',
+        errFb: 'Onjuiste plaatsing of afstemming. Juist: Esdoorn bij Karim (vrije plek, passend niveau) met tijdige afstemming met teamleider en school.'
+      },
+      step2: {
+        title: 'Stap 2 · Leerdoel combineren (B1-K2-W2)',
+        situation: 'Stel een haalbaar vervangend leerdoel samen voor Milan bij 2 praktijkdiensten/week (max. 4 kansen in 4 weken).',
+        hint: 'Combineer een kleinschalige huiskameractiviteit met een haalbaar aantal binnen 4 kansen en een ondertekend verslag.',
+        actions: [
+          { id: 'a', label: 'Gezellige sfeer en prettig contact bevorderen tijdens elke dienst op alle afdelingen', ok: false }, // LANGST -> FOUT
+          { id: 'b', label: 'Kleinschalige huiskameractiviteit op Esdoorn begeleiden', ok: true },
+          { id: 'c', label: 'Grote zaalactiviteit leiden in gesloten recreatiezaal', ok: false }
+        ],
+        targets: [
+          { id: 'a', label: '6× binnen 4 weken met wekelijkse uitbreiding naar meerdere afdelingen', ok: false }, // LANGST -> FOUT
+          { id: 'b', label: '2× binnen 4 weken', ok: true },
+          { id: 'c', label: 'Af en toe wanneer het rustig is', ok: false }
+        ],
+        evidences: [
+          { id: 'a', label: 'Algemene mondelinge tevredenheid van aanwezige collega’s zonder formulier of handtekening', ok: false }, // LANGST -> FOUT
+          { id: 'b', label: 'STARR-verslag met paraaf werkbegeleider', ok: true },
+          { id: 'c', label: 'Losse foto zonder bespreking of datum', ok: false }
+        ],
+        okFb: 'Uitstekend leerdoel: haalbaar bij 2 diensten/week en volledig dekkend voor de opleidingseis!',
+        errFb: 'Onjuiste combinatie. Juist: kleinschalige huiskameractiviteit op Esdoorn · 2× binnen 4 weken · STARR-verslag met paraaf werkbegeleider.'
+      },
+      step3: {
+        title: 'Stap 3 · Bewijsweging (B1-K2-W4 / W5)',
+        docLabel: 'Voortgangsobservatie Milan',
+        situation: 'In Milan’s tussentijdse voortgangsmap (week 8) staat: “Milan is super enthousiast en ligt goed in de groep. Voldoende.” Geen concrete voorbeelden.',
+        hint: 'Check Art. 1 en Art. 2 op de spiekkaart: gaat het hier om tussentijdse voortgang (W4) of een examen (W5)?',
+        correctType: 'W4',
+        correctVerdict: 'aanvullen',
+        correctReason: 'r3',
+        reasons: [
+          { id: 'r1', text: 'Art. 4 (Examinering): verklaar dit voortgangsverslag direct ongeldig als examenresultaat en laat de examencommissie een volledig nieuw praktijkexamen plannen.' }, // LANGST -> FOUT
+          { id: 'r2', text: 'Art. 2 & 3: direct goedkeuren omdat enthousiasme voldoende voortgang toont.' },
+          { id: 'r3', text: 'Art. 2: subjectief oordeel; laat concrete gedragsvoorbeelden toevoegen.' } // JUIST
+        ],
+        okFb: 'Zuiver onderscheid! Dit is tussentijdse ontwikkelgerichte feedback (W4) die objectiever moet worden onderbouwd.',
+        errFb: 'Onjuiste bewijsweging. Gevolg: zonder concreet gedrag leert Milan niet wat hij moet bijsturen. Juist: W4 · Aanvullen · Art. 2.'
+      },
+      step4: {
+        title: 'Stap 4 · Werkbegeleider coachen (B1-K3-W3)',
+        situation: 'Werkbegeleider Fatma Özdemir zegt: “Door de verbouwing heb ik echt geen tijd om ook nog een halfuur na te bespreken.”',
+        hint: 'Sluit aan bij haar tijdsknelpunt en maak een korte, haalbare nabespreekafspraak.',
+        reactions: [
+          { id: 'a', text: 'Uitleggen dat uitgebreide nabesprekingen van een halfuur nu eenmaal verplicht zijn volgens het beleidsplan en haar het hele begeleidingshandboek toesturen.', ok: false }, // LANGST -> FOUT
+          { id: 'b', text: 'Tijdsdruk erkennen en samen een korte werkbare vorm zoeken.', ok: true },
+          { id: 'c', text: 'Nabespreken dan maar volledig overslaan tijdens de verbouwing.', ok: false }
+        ],
+        agreements: [
+          { id: 'a', text: 'Pas na de verbouwing over twee maanden terugkijken zonder vaste tussenmomenten in het rooster.', ok: false }, // LANGST -> FOUT
+          { id: 'b', text: '5 min. nabespreken op 1 leerpunt + check over 2 weken.', ok: true },
+          { id: 'c', text: 'Elke dag een volledig schriftelijk verslag laten schrijven.', ok: false }
+        ],
+        okFb: 'Goed gecoacht! Korte, gerichte nabespreking past bij Fatma’s tijdsdruk én Milan’s ontwikkeling.',
+        errFb: 'Niet effectief gecoacht. Juist: tijdsdruk erkennen + 5 min. nabespreken op 1 leerpunt met 2-wekencheck.'
+      },
+      step5: {
+        title: 'Stap 5 · Kwaliteitsborging PDCA (B1-K4-W3)',
+        situation: 'Na de verbouwingsperiode evalueer je de tijdelijke herplaatsingen met studenten, werkbegeleiders en school.',
+        hint: 'Zet geanalyseerde evaluatiegegevens om in een gedragen verbeteractie.',
+        options: [
+          { id: 'a', text: 'Alleen noteren dat iedereen uiteindelijk geslaagd is in een samenvattend bericht zodat er geen extra verbeteracties voor het team ontstaan.', ok: false }, // LANGST -> FOUT
+          { id: 'b', text: 'Evaluaties analyseren en draaiboek voor tijdelijke herplaatsing vaststellen met betrokkenen.', ok: true },
+          { id: 'c', text: 'De notities in het archief leggen voor het geval er ooit weer verbouwd wordt.', ok: false }
+        ],
+        okFb: 'Sterke PDCA-borging! De lessen uit de verbouwing verbeteren toekomstige bpv-trajecten.',
+        errFb: 'Onvoldoende geborgd. Juist: evaluaties analyseren en draaiboek voor herplaatsing bespreken en vaststellen.'
+      }
     }
   ];
 
   let state = {};
   let prevPct = 0;
   let prevScoreW = 0;
+  let prevDeg = 0;
 
-  function reset(focusSel) {
+  function loadCase(caseIdx, focusSel) {
     prevPct = 0;
     prevScoreW = 0;
-    state = { idx: 0, selected: null, answers: {}, errors: 0, studentName: '', nameWarn: false, stepAnim: true, finished: false };
+    prevDeg = 0;
+    state = {
+      caseIdx,
+      step: 1, // 1..5
+      // Stap 1 input
+      s1Slot: '',
+      s1Coord: '',
+      // Stap 2 input
+      s2Action: '',
+      s2Target: '',
+      s2Evidence: '',
+      // Stap 3 input
+      s3Type: '',
+      s3Verdict: '',
+      s3Reason: '',
+      // Stap 4 input
+      s4React: '',
+      s4Agree: '',
+      // Stap 5 input
+      s5Opt: '',
+      results: {}, // 1..5 -> { ok, fb }
+      errors: 0,
+      showHint: false,
+      studentName: '',
+      nameWarn: false,
+      stepAnim: true,
+      finished: false
+    };
     render(focusSel);
   }
 
+  function currentCase() { return EXAM_CASES[state.caseIdx]; }
+
   function scorePct() {
-    const okCount = Object.values(state.answers).filter(a => a.ok).length;
-    return Math.round((okCount / STEPS.length) * 100);
+    const okCount = Object.values(state.results).filter(r => r.ok).length;
+    return Math.round((okCount / 5) * 100);
   }
 
-  function svgDashboard() {
-    const answered = Object.keys(state.answers).length;
-    const pct = scorePct();
-    const passColor = pct >= 80 ? '#146C43' : (answered > 0 ? '#1E40AF' : '#64748B');
-    return `
-    <svg viewBox="0 0 540 245" role="img" aria-label="Integraal praktijkopleidersdashboard Woonzorgcentrum De Linde">
-      <rect x="4" y="4" width="532" height="237" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-      <rect x="4" y="4" width="532" height="36" rx="12" fill="#36404D"/>
-      <rect x="4" y="28" width="532" height="12" fill="#36404D"/>
-      <text x="18" y="27" fill="#FFFFFF" font-size="12.5" font-weight="700">PRAKTIJKOPDRACHT · DE LINDE (NORM ≥ 80%)</text>
-      <text x="522" y="27" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-weight="600">Score: ${pct}%</text>
+  function isCertified() {
+    // 80%-grens ÉN een passende plaatsing op het bpv-bord (Stap 1) vereist!
+    return scorePct() >= 80 && !!(state.results[1] && state.results[1].ok);
+  }
 
-      ${STEPS.map((st, i) => {
+  function canSubmitCurrent() {
+    if (state.results[state.step]) return false;
+    if (state.step === 1) return !!(state.s1Slot && state.s1Coord);
+    if (state.step === 2) return !!(state.s2Action && state.s2Target && state.s2Evidence);
+    if (state.step === 3) return !!(state.s3Type && state.s3Verdict && state.s3Reason);
+    if (state.step === 4) return !!(state.s4React && state.s4Agree);
+    if (state.step === 5) return !!state.s5Opt;
+    return false;
+  }
+
+  function submitStep() {
+    if (!canSubmitCurrent()) return;
+    const c = currentCase();
+    let ok = false;
+    let fb = '';
+
+    if (state.step === 1) {
+      const sl = c.step1.slots.find(x => x.id === state.s1Slot);
+      const co = c.step1.coordOptions.find(x => x.id === state.s1Coord);
+      ok = !!(sl && sl.ok && co && co.ok);
+      fb = ok ? c.step1.okFb : c.step1.errFb;
+    } else if (state.step === 2) {
+      const a = c.step2.actions.find(x => x.id === state.s2Action);
+      const t = c.step2.targets.find(x => x.id === state.s2Target);
+      const e = c.step2.evidences.find(x => x.id === state.s2Evidence);
+      ok = !!(a && a.ok && t && t.ok && e && e.ok);
+      fb = ok ? c.step2.okFb : c.step2.errFb;
+    } else if (state.step === 3) {
+      ok = (state.s3Type === c.step3.correctType && state.s3Verdict === c.step3.correctVerdict && state.s3Reason === c.step3.correctReason);
+      fb = ok ? c.step3.okFb : c.step3.errFb;
+    } else if (state.step === 4) {
+      const r = c.step4.reactions.find(x => x.id === state.s4React);
+      const a = c.step4.agreements.find(x => x.id === state.s4Agree);
+      ok = !!(r && r.ok && a && a.ok);
+      fb = ok ? c.step4.okFb : c.step4.errFb;
+    } else if (state.step === 5) {
+      const o = c.step5.options.find(x => x.id === state.s5Opt);
+      ok = !!(o && o.ok);
+      fb = ok ? c.step5.okFb : c.step5.errFb;
+    }
+
+    state.results[state.step] = { ok, fb };
+    state.stepAnim = false;
+    if (ok) SoundFX.ok();
+    else { state.errors++; SoundFX.err(); }
+    render('[data-action="next"]');
+  }
+
+  function nextOrFinish() {
+    if (state.step < 5) {
+      state.step++;
+      state.showHint = false;
+      state.stepAnim = true;
+      render('[data-focus-first]');
+    } else {
+      state.finished = true;
+      const cert = isCertified();
+      if (cert) SoundFX.win();
+      if (opts && opts.onComplete) opts.onComplete(5, { errors: state.errors, score: scorePct(), passed: cert, caseId: currentCase().id });
+      render(cert ? '[data-cert-heading]' : '[data-action="retry-bottom"]');
+    }
+  }
+
+  function svgVisual() {
+    const c = currentCase();
+    const pct = scorePct();
+    const answered = Object.keys(state.results).length;
+    const passColor = isCertified() ? '#146C43' : (answered > 0 ? '#1E40AF' : '#64748B');
+    const stepMeta = [
+      { n: 1, short: '1. Bord', code: 'B1-K2-W1' },
+      { n: 2, short: '2. Doel', code: 'B1-K2-W2' },
+      { n: 3, short: '3. Bewijs', code: 'W4 / W5' },
+      { n: 4, short: '4. Coach', code: 'B1-K3-W3' },
+      { n: 5, short: '5. PDCA', code: 'B1-K4-W3' }
+    ];
+
+    // Op Stap 1 tonen we het hergebruikte interactieve plaatsingsbord!
+    if (!state.finished && state.step === 1) {
+      const done1 = !!state.results[1];
+      return `
+      <svg viewBox="0 0 540 236" role="img" aria-label="Interactief plaatsingsbord eindopdracht Woonzorgcentrum De Linde">
+        <rect x="4" y="4" width="532" height="228" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="4" y="4" width="532" height="34" rx="12" fill="#36404D"/>
+        <rect x="4" y="26" width="532" height="12" fill="#36404D"/>
+        <text x="16" y="25" fill="#FFFFFF" font-size="12" font-weight="700">PLAATSINGSBORD · KLIK WAAR ${escHtml(c.student.split(' ')[0].toUpperCase())} MOET STAAN</text>
+        <text x="524" y="25" text-anchor="end" fill="#E2E8F0" font-size="11" font-weight="600">Score: ${pct}%</text>
+
+        ${c.step1.slots.map((sl, i) => {
+          const x = 14 + i * 173;
+          const isSel = state.s1Slot === sl.id;
+          let fill = isSel ? '#EEF4FF' : '#FFFFFF';
+          let stroke = isSel ? '#1E40AF' : '#94A3B8';
+          if (done1) {
+            if (sl.ok) { fill = '#EAF6EF'; stroke = '#146C43'; }
+            else if (isSel) { fill = '#FFF3ED'; stroke = '#7C2D12'; }
+          }
+          return `
+            <g class="${!done1 ? 'svg-interactive' : ''}" ${!done1 ? `data-s1-slot="${sl.id}" role="button" tabindex="0" aria-label="${escHtml(sl.dept + ' ' + sl.mentor)}"` : ''}>
+              <rect x="${x}" y="48" width="164" height="114" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 2.6 : 1.6}"/>
+              <text x="${x + 10}" y="68" fill="#36404D" font-size="10.8" font-weight="700">${escHtml(sl.dept)}</text>
+              <text x="${x + 10}" y="86" fill="#526071" font-size="10">${escHtml(sl.mentor)}</text>
+              <text x="${x + 10}" y="103" fill="#526071" font-size="9.5">${escHtml(sl.note)}</text>
+              <rect x="${x + 10}" y="122" width="144" height="28" rx="6" fill="${isSel ? (done1 ? (sl.ok ? '#146C43' : '#7C2D12') : '#1E40AF') : '#F1F5F9'}" stroke="${isSel ? 'none' : '#CBD5E1'}" stroke-dasharray="${isSel ? 'none' : '4 3'}"/>
+              <text x="${x + 82}" y="140" text-anchor="middle" fill="${isSel ? '#FFFFFF' : '#64748B'}" font-size="10.5" font-weight="700">${isSel ? '● ' + escHtml(c.student.split(' ')[0]) : 'Klik om te plaatsen'}</text>
+            </g>`;
+        }).join('')}
+
+        <!-- Compacte scorebalk onderaan -->
+        <text x="16" y="186" fill="#36404D" font-size="10.8" font-weight="700">EXAMENSCORE (NORM ≥ 80% + PASSENDE PLAATSING)</text>
+        <rect x="16" y="194" width="460" height="16" rx="8" fill="#E2E8F0"/>
+        <rect class="svg-smooth-bar" data-score-bar x="16" y="194" width="${Math.round(460 * pct / 100)}" height="16" rx="8" fill="${passColor}"/>
+        <line x1="${16 + Math.round(460 * 0.8)}" y1="189" x2="${16 + Math.round(460 * 0.8)}" y2="215" stroke="#36404D" stroke-width="2.2" stroke-dasharray="3 2"/>
+        <text x="488" y="206" fill="${passColor}" font-size="12" font-weight="700">${pct}%</text>
+      </svg>`;
+    }
+
+    // Op Stap 3 hergebruiken we de natuurkundige balansweegschaal!
+    if (!state.finished && state.step === 3) {
+      const done3 = !!state.results[3];
+      const deg = state.s3Verdict === 'geldig' ? -9 : (state.s3Verdict === 'ongeldig' ? 9 : 0);
+      const rad = (deg * Math.PI) / 180;
+      const arm = 64;
+      const lx = -arm * Math.cos(rad), ly = -arm * Math.sin(rad);
+      const rx = arm * Math.cos(rad), ry = arm * Math.sin(rad);
+      return `
+      <svg viewBox="0 0 540 236" role="img" aria-label="Beoordelingstafel eindopdracht met weegschaal">
+        <rect x="4" y="4" width="532" height="228" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="4" y="4" width="532" height="34" rx="12" fill="#36404D"/>
+        <rect x="4" y="26" width="532" height="12" fill="#36404D"/>
+        <text x="16" y="25" fill="#FFFFFF" font-size="12" font-weight="700">BEWIJSWEGING · ${escHtml(c.step3.docLabel.toUpperCase())}</text>
+        <text x="524" y="25" text-anchor="end" fill="#E2E8F0" font-size="11" font-weight="600">Score: ${pct}%</text>
+
+        <g transform="translate(118, 112)">
+          <rect x="-40" y="38" width="80" height="8" rx="4" fill="#36404D"/>
+          <rect x="-4" y="-34" width="8" height="72" rx="4" fill="#526071"/>
+          <line data-scale-beam x1="${lx.toFixed(1)}" y1="${(-28 + ly).toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(-28 + ry).toFixed(1)}" stroke="#1E40AF" stroke-width="6" stroke-linecap="round"/>
+          <line data-scale-lline x1="${lx.toFixed(1)}" y1="${(-28 + ly).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(6 + ly).toFixed(1)}" stroke="#64748B" stroke-width="1.8"/>
+          <path data-scale-lpan d="M${(lx - 26).toFixed(1)} ${(6 + ly).toFixed(1)} Q${lx.toFixed(1)} ${(22 + ly).toFixed(1)} ${(lx + 26).toFixed(1)} ${(6 + ly).toFixed(1)} Z" fill="#EAF6EF" stroke="#146C43" stroke-width="2"/>
+          <line data-scale-rline x1="${rx.toFixed(1)}" y1="${(-28 + ry).toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(6 + ry).toFixed(1)}" stroke="#64748B" stroke-width="1.8"/>
+          <path data-scale-rpan d="M${(rx - 26).toFixed(1)} ${(6 + ry).toFixed(1)} Q${rx.toFixed(1)} ${(22 + ry).toFixed(1)} ${(rx + 26).toFixed(1)} ${(6 + ry).toFixed(1)} Z" fill="#FFF3ED" stroke="#7C2D12" stroke-width="2"/>
+          <circle cx="0" cy="-28" r="6" fill="#FFFFFF" stroke="#36404D" stroke-width="2.2"/>
+          <text x="-56" y="-44" text-anchor="middle" fill="#146C43" font-size="10" font-weight="700">BEWIJS ✓</text>
+          <text x="56" y="-44" text-anchor="middle" fill="#7C2D12" font-size="10" font-weight="700">AFWIJKING ✕</text>
+        </g>
+
+        <g transform="translate(242, 50)">
+          <rect x="0" y="0" width="276" height="104" rx="8" fill="#FFFDF7" stroke="#D9CFAF" stroke-width="1.8"/>
+          <rect x="14" y="14" width="110" height="9" rx="3" fill="#CBD5E1"/>
+          <rect x="14" y="31" width="244" height="7" rx="3" fill="#E2E8F0"/>
+          <rect x="14" y="44" width="210" height="7" rx="3" fill="#E2E8F0"/>
+          <text x="14" y="88" fill="#526071" font-size="10.8" font-weight="700">${escHtml(c.step3.docLabel)}</text>
+          ${done3 ? `<g transform="translate(148, 42)"><g class="anim-stamp"><rect x="0" y="0" width="114" height="30" rx="5" fill="${state.results[3].ok ? '#EAF6EF' : '#FFF3ED'}" stroke="${state.results[3].ok ? '#146C43' : '#7C2D12'}" stroke-width="2.2"/><text x="57" y="19" text-anchor="middle" fill="${state.results[3].ok ? '#146C43' : '#7C2D12'}" font-size="11" font-weight="800">${state.results[3].ok ? 'JUIST ✓' : 'AFWIJKING ✕'}</text></g></g>` : ''}
+        </g>
+
+        <text x="16" y="186" fill="#36404D" font-size="10.8" font-weight="700">EXAMENSCORE (NORM ≥ 80% + PASSENDE PLAATSING)</text>
+        <rect x="16" y="194" width="460" height="16" rx="8" fill="#E2E8F0"/>
+        <rect class="svg-smooth-bar" data-score-bar x="16" y="194" width="${Math.round(460 * pct / 100)}" height="16" rx="8" fill="${passColor}"/>
+        <line x1="${16 + Math.round(460 * 0.8)}" y1="189" x2="${16 + Math.round(460 * 0.8)}" y2="215" stroke="#36404D" stroke-width="2.2" stroke-dasharray="3 2"/>
+        <text x="488" y="206" fill="${passColor}" font-size="12" font-weight="700">${pct}%</text>
+      </svg>`;
+    }
+
+    // Overige stappen & einddashboard: overzicht van alle 5 onderdelen + 80%-grens
+    return `
+    <svg viewBox="0 0 540 236" role="img" aria-label="Integraal praktijkopleidersdashboard Woonzorgcentrum De Linde">
+      <rect x="4" y="4" width="532" height="228" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="4" y="4" width="532" height="34" rx="12" fill="#36404D"/>
+      <rect x="4" y="26" width="532" height="12" fill="#36404D"/>
+      <text x="16" y="25" fill="#FFFFFF" font-size="12" font-weight="700">PRAKTIJKOPDRACHT · ${escHtml(c.student.toUpperCase())}</text>
+      <text x="524" y="25" text-anchor="end" fill="#E2E8F0" font-size="11" font-weight="600">Score: ${pct}%</text>
+
+      ${stepMeta.map((st, i) => {
         const x = 14 + i * 103;
-        const ans = state.answers[st.id];
-        const act = !state.finished && state.idx === i;
+        const ans = state.results[st.n];
+        const act = !state.finished && state.step === st.n;
         const fill = ans ? (ans.ok ? '#EAF6EF' : '#FFF3ED') : (act ? '#EEF4FF' : '#FFFFFF');
         const stroke = ans ? (ans.ok ? '#146C43' : '#7C2D12') : (act ? '#1E40AF' : '#CBD5E1');
         const pill = ans ? (ans.ok ? '✓ 20%' : '✕ 0%') : (act ? '● Actief' : 'Open');
@@ -1515,67 +1997,184 @@ function mountExercise5(root, opts) {
         const pillFg = (ans || act) ? '#FFFFFF' : '#526071';
         return `
           <g>
-            <rect x="${x}" y="52" width="97" height="92" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${act ? 2.2 : 1.5}"/>
-            <text x="${x + 8}" y="74" fill="#36404D" font-size="10.8" font-weight="700">${st.short}</text>
-            <text x="${x + 8}" y="91" fill="#526071" font-size="9.2">${st.code.replace(/\s*\(.*\)/, '')}</text>
-            <rect x="${x + 8}" y="110" width="81" height="23" rx="5" fill="${pillBg}"/>
-            <text x="${x + 48.5}" y="125" text-anchor="middle" fill="${pillFg}" font-size="10.5" font-weight="700">${pill}</text>
+            <rect x="${x}" y="48" width="97" height="92" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${act ? 2.2 : 1.5}"/>
+            <text x="${x + 8}" y="70" fill="#36404D" font-size="10.8" font-weight="700">${st.short}</text>
+            <text x="${x + 8}" y="87" fill="#526071" font-size="9.2">${st.code}</text>
+            <rect x="${x + 8}" y="106" width="81" height="23" rx="5" fill="${pillBg}"/>
+            <text x="${x + 48.5}" y="121" text-anchor="middle" fill="${pillFg}" font-size="10.5" font-weight="700">${pill}</text>
           </g>`;
       }).join('')}
 
-      <!-- Scorebalk met 80%-grens -->
-      <text x="18" y="176" fill="#36404D" font-size="11.5" font-weight="700">EXAMENSCORE &amp; 80%-CERTIFICAATGRENS</text>
-      <rect x="18" y="186" width="460" height="20" rx="10" fill="#E2E8F0"/>
-      <rect class="svg-smooth-bar" data-score-bar x="18" y="186" width="${Math.round(460 * pct / 100)}" height="20" rx="10" fill="${passColor}"/>
-      <line x1="${18 + Math.round(460 * 0.8)}" y1="180" x2="${18 + Math.round(460 * 0.8)}" y2="214" stroke="#36404D" stroke-width="2.5" stroke-dasharray="3 2"/>
-      <text x="${18 + Math.round(460 * 0.8)}" y="228" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="700">80%-grens</text>
-      <text x="490" y="201" fill="${passColor}" font-size="13" font-weight="700">${pct}%</text>
+      <text x="16" y="170" fill="#36404D" font-size="11" font-weight="700">EXAMENSCORE &amp; 80%-CERTIFICAATGRENS (+ PASSENDE PLAATSING)</text>
+      <rect x="16" y="180" width="460" height="18" rx="9" fill="#E2E8F0"/>
+      <rect class="svg-smooth-bar" data-score-bar x="16" y="180" width="${Math.round(460 * pct / 100)}" height="18" rx="9" fill="${passColor}"/>
+      <line x1="${16 + Math.round(460 * 0.8)}" y1="174" x2="${16 + Math.round(460 * 0.8)}" y2="205" stroke="#36404D" stroke-width="2.4" stroke-dasharray="3 2"/>
+      <text x="${16 + Math.round(460 * 0.8)}" y="218" text-anchor="middle" fill="#36404D" font-size="10" font-weight="700">80%-grens</text>
+      <text x="488" y="194" fill="${passColor}" font-size="12.5" font-weight="700">${pct}%</text>
     </svg>`;
   }
 
-  function submitStep() {
-    const st = STEPS[state.idx];
-    if (!state.selected || state.answers[st.id]) return;
-    const opt = st.options.find(o => o.id === state.selected);
-    state.answers[st.id] = { optId: opt.id, ok: opt.ok };
-    if (opt.ok) { SoundFX.ok(); } else { state.errors++; SoundFX.err(); }
-    render('[data-action="next"]');
-  }
+  function renderStepBody() {
+    const c = currentCase();
+    const ans = state.results[state.step];
+    const dis = ans ? 'disabled' : '';
 
-  function nextOrFinish() {
-    if (state.idx < STEPS.length - 1) {
-      state.idx++;
-      state.selected = null;
-      render('[data-pick="a"]');
-    } else {
-      state.finished = true;
-      const pct = scorePct();
-      if (pct >= 80) SoundFX.win();
-      if (opts && opts.onComplete) opts.onComplete(5, { errors: state.errors, score: pct, passed: pct >= 80 });
-      render(pct >= 80 ? '[data-cert-heading]' : '[data-action="retry-bottom"]');
+    if (state.step === 1) {
+      return `
+        <div class="step-section">
+          <h3 class="step-section-title">1. Kies de passende leerwerkplek op het bord:</h3>
+          <div class="compact-slot-grid">
+            ${c.step1.slots.map((sl, i) => `
+              <button type="button" class="compact-slot-btn ${state.s1Slot === sl.id ? 'selected' : ''} ${ans ? (sl.ok ? 'is-correct' : (state.s1Slot === sl.id ? 'is-wrong' : '')) : ''}"
+                data-s1-slot="${sl.id}" ${i === 0 ? 'data-focus-first' : ''} ${dis}>
+                <strong>${escHtml(sl.dept)}</strong>
+                <span style="color:var(--text-muted);">${escHtml(sl.mentor)}</span>
+                <span style="font-size:0.78rem;color:var(--text-muted);">${escHtml(sl.note)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="step-section">
+          <h3 class="step-section-title">2. Hoe stem je deze herplaatsing af?</h3>
+          <div class="choice-list">
+            ${c.step1.coordOptions.map((o, i) => `
+              <button type="button" class="choice-btn ${state.s1Coord === o.id ? 'selected' : ''} ${ans ? (o.ok ? 'is-correct' : (state.s1Coord === o.id ? 'is-wrong' : '')) : ''}"
+                data-s1-coord="${o.id}" ${dis}>
+                <span class="choice-key">${String.fromCharCode(65 + i)}</span>
+                <span>${escHtml(o.text)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
     }
+
+    if (state.step === 2) {
+      return `
+        <div class="step-section">
+          <h3 class="step-section-title">Combineer een meetbaar en haalbaar leerdoel (${escHtml(c.shiftsInfo)}):</h3>
+          <div class="choice-list">
+            <div class="builder-field">
+              <label for="ex5-s2-a">1. Handeling</label>
+              <select id="ex5-s2-a" class="builder-select" data-s2="s2Action" data-focus-first ${dis}>
+                <option value="">— Kies handeling —</option>
+                ${c.step2.actions.map(o => `<option value="${o.id}" ${state.s2Action === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="ex5-s2-t">2. Aantal &amp; termijn</label>
+              <select id="ex5-s2-t" class="builder-select" data-s2="s2Target" ${dis}>
+                <option value="">— Kies aantal &amp; termijn —</option>
+                ${c.step2.targets.map(o => `<option value="${o.id}" ${state.s2Target === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="ex5-s2-e">3. Bewijsvorm</label>
+              <select id="ex5-s2-e" class="builder-select" data-s2="s2Evidence" ${dis}>
+                <option value="">— Kies bewijsvorm —</option>
+                ${c.step2.evidences.map(o => `<option value="${o.id}" ${state.s2Evidence === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    if (state.step === 3) {
+      return `
+        <div class="step-section">
+          <h3 class="step-section-title">1. Situatie (scheid W4 van W5):</h3>
+          <div class="pill-row">
+            <button type="button" class="pill-choice ${state.s3Type === 'W4' ? 'selected' : ''}" data-s3-type="W4" data-focus-first ${dis}>● Ontwikkelgericht (W4)</button>
+            <button type="button" class="pill-choice ${state.s3Type === 'W5' ? 'selected' : ''}" data-s3-type="W5" ${dis}>◆ Examinering (W5)</button>
+          </div>
+        </div>
+        <div class="step-section">
+          <h3 class="step-section-title">2. Bewijsweging:</h3>
+          <div class="pill-row">
+            <button type="button" class="pill-choice ${state.s3Verdict === 'geldig' ? 'selected' : ''}" data-s3-verdict="geldig" ${dis}>✓ Geldig</button>
+            <button type="button" class="pill-choice ${state.s3Verdict === 'aanvullen' ? 'selected' : ''}" data-s3-verdict="aanvullen" ${dis}>▲ Aanvullen</button>
+            <button type="button" class="pill-choice ${state.s3Verdict === 'ongeldig' ? 'selected' : ''}" data-s3-verdict="ongeldig" ${dis}>✕ Ongeldig — melden school</button>
+          </div>
+        </div>
+        <div class="step-section">
+          <h3 class="step-section-title">3. Onderbouwing (Fictief Reglement De Linde):</h3>
+          <div class="choice-list">
+            ${c.step3.reasons.map((r, i) => `
+              <button type="button" class="choice-btn ${state.s3Reason === r.id ? 'selected' : ''} ${ans ? (r.id === c.step3.correctReason ? 'is-correct' : (state.s3Reason === r.id ? 'is-wrong' : '')) : ''}"
+                data-s3-reason="${r.id}" ${dis}>
+                <span class="choice-key">${i + 1}</span>
+                <span>${escHtml(r.text)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    if (state.step === 4) {
+      return `
+        <div class="step-section">
+          <h3 class="step-section-title">1. Hoe reageer je op het bezwaar van ${escHtml(c.mentor)}?</h3>
+          <div class="choice-list">
+            ${c.step4.reactions.map((o, i) => `
+              <button type="button" class="choice-btn ${state.s4React === o.id ? 'selected' : ''} ${ans ? (o.ok ? 'is-correct' : (state.s4React === o.id ? 'is-wrong' : '')) : ''}"
+                data-s4-react="${o.id}" ${i === 0 ? 'data-focus-first' : ''} ${dis}>
+                <span class="choice-key">${String.fromCharCode(65 + i)}</span>
+                <span>${escHtml(o.text)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="step-section">
+          <h3 class="step-section-title">2. Welke concrete werkafspraak spreek je af?</h3>
+          <div class="choice-list">
+            ${c.step4.agreements.map((o, i) => `
+              <button type="button" class="choice-btn ${state.s4Agree === o.id ? 'selected' : ''} ${ans ? (o.ok ? 'is-correct' : (state.s4Agree === o.id ? 'is-wrong' : '')) : ''}"
+                data-s4-agree="${o.id}" ${dis}>
+                <span class="choice-key">${i + 1}</span>
+                <span>${escHtml(o.text)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    return `
+      <div class="step-section">
+        <h3 class="step-section-title">Hoe sluit je de kwaliteitscyclus (PDCA) af?</h3>
+        <div class="choice-list">
+          ${c.step5.options.map((o, i) => `
+            <button type="button" class="choice-btn ${state.s5Opt === o.id ? 'selected' : ''} ${ans ? (o.ok ? 'is-correct' : (state.s5Opt === o.id ? 'is-wrong' : '')) : ''}"
+              data-s5-opt="${o.id}" ${i === 0 ? 'data-focus-first' : ''} ${dis}>
+              <span class="choice-key">${String.fromCharCode(65 + i)}</span>
+              <span>${escHtml(o.text)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>`;
   }
 
   function render(focusSel) {
-    const answered = Object.keys(state.answers).length;
-    const progPct = Math.round((answered / STEPS.length) * 100);
-    const st = STEPS[state.idx];
-    const ans = state.answers[st.id];
+    const c = currentCase();
+    const answered = Object.keys(state.results).length;
+    const progPct = Math.round((answered / 5) * 100);
     const pct = scorePct();
-    const passed = pct >= 80;
+    const cert = isCertified();
+    const curStepObj = c['step' + state.step];
+    const ans = state.results[state.step];
     const todayStr = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
+    const placementFailed = !(state.results[1] && state.results[1].ok);
 
     root.innerHTML = `
       <div class="status-bar" role="region" aria-label="Voortgang afsluitende praktijkopdracht">
         <div class="progress-wrap">
           <div class="progress-label">
-            <span>Voortgang: ${answered} van ${STEPS.length} examenstappen</span>
+            <span>Voortgang: ${answered} van 5 beroepshandelingen</span>
             <span>Score: ${pct}%</span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${prevPct}%"></div></div>
         </div>
         <div class="status-pills">
-          <button type="button" class="btn-ghost" data-open-reg>${ICONS.clipboard} Fictief reglement De Linde</button>
+          <button type="button" class="btn-ghost" data-toggle-hint aria-expanded="${state.showHint}">Hint</button>
+          <button type="button" class="btn-ghost" data-open-reg>${ICONS.clipboard} Reglement</button>
           <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
           <button type="button" class="btn-secondary" data-action="reset">${ICONS.reset} Opnieuw</button>
         </div>
@@ -1583,58 +2182,49 @@ function mountExercise5(root, opts) {
 
       <div class="card">
         <div class="ex-play-area">
+          <div class="case-bar">
+            <div><span class="badge badge-w5">Afsluitende praktijkopdracht · Certificaat ≥ 80% + passende plaatsing</span></div>
+            <div class="case-pills" role="group" aria-label="Kies eindcasus">
+              ${EXAM_CASES.map((ec, i) => `
+                <button type="button" class="case-btn ${i === state.caseIdx ? 'is-active' : ''}" data-switch-case="${i}" aria-pressed="${i === state.caseIdx}">${ec.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
           <div class="card-header">
             <div>
-              <span class="badge badge-w5">Afsluitende praktijkopdracht · Certificaat vanaf 80%</span>
-              <h2 class="card-title" style="margin-top:5px;">Oefening 5 · Integrale bpv-casus Woonzorgcentrum De Linde</h2>
-              <p class="card-desc">Los 5 beroepssituaties op rond student <strong>Tessa Vermeer</strong> en werkbegeleider <strong>Rik de Groot</strong>.</p>
+              <h2 class="card-title">Oefening 5 · Integrale praktijkopdracht — Woonzorgcentrum De Linde</h2>
+              <p class="card-desc">Combineer zelf een passende leerplek, meetbaar leerdoel, bewijsweging, coaching en PDCA-borging voor <strong>${c.student}</strong>.</p>
             </div>
           </div>
 
           ${!state.finished ? `
             <div class="exam-rule-bar">
-              Examenregel: 5 stappen × 20% · je eerste bevestigde keuze telt direct mee voor je score · vanaf 80% ontvang je het printbare oefencertificaat.
+              Examenregel: 5 beroepshandelingen × 20% · je bevestigde combinatie telt direct mee · certificaat bij ≥ 80% én passende plaatsing (Stap 1).
             </div>
+            ${state.showHint ? `<div class="hint-box" role="note" style="margin-bottom:10px;"><strong>Hint:</strong> ${escHtml(curStepObj.hint)}</div>` : ''}
+
             <div class="workspace-split">
               <div class="workspace-left">
-                <div class="svg-stage">${svgDashboard()}</div>
+                <div class="svg-stage">${svgVisual()}</div>
                 <div class="evidence-paper ${state.stepAnim ? 'anim-fade' : ''}">
                   <div class="evidence-paper-meta">
-                    <span class="badge badge-w5">${st.code}</span>
-                    <span><strong>${st.title}</strong></span>
+                    <span class="badge badge-w5">${escHtml(curStepObj.title)}</span>
                   </div>
-                  <p class="evidence-quote">${st.situation}</p>
+                  <p class="evidence-quote">${escHtml(curStepObj.situation)}</p>
                 </div>
-                ${st.id === 's3' ? REG_SPIEKSTRIP_HTML : ''}
+                ${state.step === 3 ? REG_SPIEKSTRIP_HTML : ''}
               </div>
 
               <div class="workspace-right">
-                <div class="step-section">
-                  <h3 class="step-section-title">${st.question}</h3>
-                  <div class="choice-list">
-                    ${st.options.map((o, i) => {
-                      let cls = '';
-                      if (ans) {
-                        if (o.ok) cls = 'is-correct';
-                        else if (ans.optId === o.id) cls = 'is-wrong';
-                      } else if (state.selected === o.id) {
-                        cls = 'selected';
-                      }
-                      return `
-                        <button type="button" class="choice-btn ${cls}" data-pick="${o.id}" ${ans ? 'disabled' : ''}>
-                          <span class="choice-key">${String.fromCharCode(65 + i)}</span>
-                          <span>${o.text}</span>
-                        </button>`;
-                    }).join('')}
-                  </div>
-                </div>
+                ${renderStepBody()}
 
                 ${ans ? `
-                  <div class="feedback-box feedback-${ans.ok ? 'ok' : 'err'} ${ans.ok ? 'anim-fade' : 'anim-shake'}" role="status" aria-live="polite">
+                  <div class="feedback-box feedback-${ans.ok ? 'ok' : 'err'} ${ans.ok ? '' : 'anim-shake'}" role="status" aria-live="polite">
                     <span class="feedback-icon" aria-hidden="true">${ans.ok ? '✓' : '✕'}</span>
                     <div class="feedback-body">
-                      <strong>${ans.ok ? 'Stap behaald (+20%)' : 'Aandachtspunt (0% op deze stap)'}</strong>
-                      <p>${escHtml(ans.ok ? st.okFeedback : st.errFeedback)}</p>
+                      <strong>${ans.ok ? 'Handeling behaald (+20%)' : 'Aandachtspunt (0% op deze stap)'}</strong>
+                      <p>${escHtml(ans.fb)}</p>
                     </div>
                   </div>
                 ` : ''}
@@ -1642,44 +2232,48 @@ function mountExercise5(root, opts) {
                 <div class="action-row">
                   <span></span>
                   ${!ans
-                    ? `<button type="button" class="btn-primary" data-action="submit" ${!state.selected ? 'disabled' : ''}>Bevestig keuze</button>`
-                    : `<button type="button" class="btn-primary" data-action="next">${state.idx < STEPS.length - 1 ? 'Volgende stap →' : 'Bekijk eindresultaat →'}</button>`
+                    ? `<button type="button" class="btn-primary" data-action="submit" ${!canSubmitCurrent() ? 'disabled' : ''}>Bevestig stap ${state.step}</button>`
+                    : `<button type="button" class="btn-primary" data-action="next">${state.step < 5 ? 'Volgende stap →' : 'Bekijk eindresultaat →'}</button>`
                   }
                 </div>
               </div>
             </div>
           ` : `
-            <div class="svg-stage" style="max-width:560px;margin:0 auto 14px;">${svgDashboard()}</div>
-            <div class="feedback-box feedback-${passed ? 'ok' : 'warn'} anim-pop" role="status" data-testid="exam-result">
-              <span class="feedback-icon" aria-hidden="true">${passed ? '✓' : '!'}</span>
+            <div class="svg-stage" style="max-width:560px;margin:0 auto 14px;">${svgVisual()}</div>
+            <div class="feedback-box feedback-${cert ? 'ok' : 'warn'} anim-pop" role="status" data-testid="exam-result">
+              <span class="feedback-icon" aria-hidden="true">${cert ? '✓' : '!'}</span>
               <div class="feedback-body">
-                <strong>${passed ? `Geslaagd met ${pct}% — Oefencertificaat ontgrendeld!` : `Score ${pct}% — Minimaal 80% nodig voor het oefencertificaat`}</strong>
-                <p>${passed
+                <strong>${cert
+                  ? `Geslaagd met ${pct}% — Oefencertificaat ontgrendeld!`
+                  : (pct >= 80 && placementFailed
+                      ? `Score ${pct}%, maar geen certificaat — passende plaatsing op het bord (Stap 1) ontbreekt`
+                      : `Score ${pct}% — Minimaal 80% en passende plaatsing nodig voor het oefencertificaat`)}</strong>
+                <p>${cert
                   ? 'Vul hieronder je naam in en gebruik “Printen / Opslaan als PDF” om je oefencertificaat in te leveren in Canvas.'
-                  : 'Bekijk hieronder per gemist werkproces de kernregel en klik op “Opnieuw proberen” om opnieuw te starten.'}</p>
+                  : 'Bekijk hieronder per gemist werkproces de kernregel en start opnieuw (of probeer de andere eindcasus).'}</p>
               </div>
             </div>
 
             <div class="summary-list">
-              ${STEPS.map(s => {
-                const a = state.answers[s.id];
+              ${[1, 2, 3, 4, 5].map(n => {
+                const r = state.results[n];
                 return `<div class="summary-item">
-                  <span>${a && a.ok ? '✓' : '✕'}</span>
-                  <span><strong>${s.short} (${s.code}):</strong> ${a && a.ok ? 'Behaald (20%)' : s.errFeedback}</span>
+                  <span>${r && r.ok ? '✓' : '✕'}</span>
+                  <span><strong>${escHtml(c['step' + n].title)}:</strong> ${r && r.ok ? 'Behaald (20%)' : escHtml(r ? r.fb : '')}</span>
                 </div>`;
               }).join('')}
             </div>
 
-            ${!passed ? `
+            ${!cert ? `
               <div class="action-row">
-                <span></span>
+                <button type="button" class="btn-secondary" data-action="other-case">Probeer andere eindcasus</button>
                 <button type="button" class="btn-primary" data-action="retry-bottom">${ICONS.reset} Opnieuw proberen</button>
               </div>
             ` : ''}
           `}
         </div>
 
-        ${state.finished && passed ? `
+        ${state.finished && cert ? `
           <section class="cert-shell anim-pop" aria-label="Oefencertificaat Praktijkopleider" data-testid="certificate">
             <div class="cert-inner">
               <div class="cert-accent"></div>
@@ -1702,16 +2296,16 @@ function mountExercise5(root, opts) {
                 <div class="cert-name-print" data-cert-name-print>${escHtml(state.studentName || '..............................................')}</div>
               </div>
               ${state.nameWarn ? `
-                <div class="cert-name-warn no-print anim-fade" role="status" data-testid="name-warn">
+                <div class="cert-name-warn no-print" role="status" data-testid="name-warn">
                   <span>Tip: vul eerst je naam in zodat deze op je PDF-certificaat voor Canvas staat.</span>
                   <button type="button" class="btn-ghost" style="min-height:34px;padding:4px 10px;" data-action="force-print">Toch printen</button>
                 </div>
               ` : ''}
 
               <div class="cert-meta-grid">
-                <div><span>Opdracht</span><strong>Afsluitende praktijkopdracht — Woonzorgcentrum De Linde</strong></div>
+                <div><span>Opdracht</span><strong>Afsluitende praktijkopdracht — ${escHtml(c.label)}</strong></div>
                 <div><span>Werkprocessen</span><strong>B1-K2-W1, W2, W4/W5 · B1-K3-W3 · B1-K4-W3</strong></div>
-                <div><span>Behaalde score</span><strong>${pct}% (norm: ≥ 80%)</strong></div>
+                <div><span>Behaalde score</span><strong>${pct}% (norm: ≥ 80% + plaatsing)</strong></div>
                 <div><span>Datum</span><strong>${todayStr}</strong></div>
               </div>
 
@@ -1745,26 +2339,57 @@ function mountExercise5(root, opts) {
     const nextScoreW = Math.round(460 * pct / 100);
     animateSvgWidth(root, '[data-score-bar]', prevScoreW, nextScoreW);
     prevScoreW = nextScoreW;
+    if (!state.finished && state.step === 3) {
+      const nextDeg = state.s3Verdict === 'geldig' ? -9 : (state.s3Verdict === 'ongeldig' ? 9 : 0);
+      animateSvgScale(root, prevDeg, nextDeg);
+      prevDeg = nextDeg;
+    }
 
     root.querySelector('[data-open-reg]').addEventListener('click', e => openReglementModal(e.currentTarget));
     const spReg = root.querySelector('[data-open-reg-spiek]');
     if (spReg) spReg.addEventListener('click', e => openReglementModal(e.currentTarget));
-    root.querySelector('[data-action="reset"]').addEventListener('click', () => reset('[data-pick="a"]'));
+    root.querySelector('[data-toggle-hint]').addEventListener('click', () => { state.showHint = !state.showHint; render('[data-toggle-hint]'); });
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => loadCase(state.caseIdx, '[data-focus-first]'));
+    root.querySelectorAll('[data-switch-case]').forEach(b => b.addEventListener('click', () => loadCase(Number(b.getAttribute('data-switch-case')), '[data-focus-first]')));
 
-    root.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
-      const v = b.getAttribute('data-pick');
-      state.selected = v;
+    // Stap 1 handlers (SVG + kaarten)
+    root.querySelectorAll('[data-s1-slot]').forEach(el => {
+      const act = () => { state.s1Slot = el.getAttribute('data-s1-slot'); state.stepAnim = false; render(`button[data-s1-slot="${state.s1Slot}"]`); };
+      el.addEventListener('click', act);
+      if (el.tagName !== 'BUTTON') el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+    root.querySelectorAll('[data-s1-coord]').forEach(b => b.addEventListener('click', () => { state.s1Coord = b.getAttribute('data-s1-coord'); state.stepAnim = false; render(`[data-s1-coord="${state.s1Coord}"]`); }));
+
+    // Stap 2 handlers
+    root.querySelectorAll('[data-s2]').forEach(sel => sel.addEventListener('change', e => {
+      state[sel.getAttribute('data-s2')] = e.target.value;
       state.stepAnim = false;
-      render(`[data-pick="${v}"]`);
+      render('#' + sel.id);
     }));
+
+    // Stap 3 handlers
+    root.querySelectorAll('[data-s3-type]').forEach(b => b.addEventListener('click', () => { state.s3Type = b.getAttribute('data-s3-type'); state.stepAnim = false; render(`[data-s3-type="${state.s3Type}"]`); }));
+    root.querySelectorAll('[data-s3-verdict]').forEach(b => b.addEventListener('click', () => { state.s3Verdict = b.getAttribute('data-s3-verdict'); state.stepAnim = false; render(`[data-s3-verdict="${state.s3Verdict}"]`); }));
+    root.querySelectorAll('[data-s3-reason]').forEach(b => b.addEventListener('click', () => { state.s3Reason = b.getAttribute('data-s3-reason'); state.stepAnim = false; render(`[data-s3-reason="${state.s3Reason}"]`); }));
+
+    // Stap 4 handlers
+    root.querySelectorAll('[data-s4-react]').forEach(b => b.addEventListener('click', () => { state.s4React = b.getAttribute('data-s4-react'); state.stepAnim = false; render(`[data-s4-react="${state.s4React}"]`); }));
+    root.querySelectorAll('[data-s4-agree]').forEach(b => b.addEventListener('click', () => { state.s4Agree = b.getAttribute('data-s4-agree'); state.stepAnim = false; render(`[data-s4-agree="${state.s4Agree}"]`); }));
+
+    // Stap 5 handlers
+    root.querySelectorAll('[data-s5-opt]').forEach(b => b.addEventListener('click', () => { state.s5Opt = b.getAttribute('data-s5-opt'); state.stepAnim = false; render(`[data-s5-opt="${state.s5Opt}"]`); }));
+
     const sub = root.querySelector('[data-action="submit"]');
-    if (sub) sub.addEventListener('click', () => { state.stepAnim = false; submitStep(); });
+    if (sub) sub.addEventListener('click', submitStep);
     const nxt = root.querySelector('[data-action="next"]');
-    if (nxt) nxt.addEventListener('click', () => { state.stepAnim = true; nextOrFinish(); });
+    if (nxt) nxt.addEventListener('click', nextOrFinish);
     const rb = root.querySelector('[data-action="retry-bottom"]');
-    if (rb) rb.addEventListener('click', () => reset('[data-pick="a"]'));
+    if (rb) rb.addEventListener('click', () => loadCase(state.caseIdx, '[data-focus-first]'));
     const rc = root.querySelector('[data-action="retry-cert"]');
-    if (rc) rc.addEventListener('click', () => reset('[data-pick="a"]'));
+    if (rc) rc.addEventListener('click', () => loadCase(state.caseIdx, '[data-focus-first]'));
+    const oc = root.querySelector('[data-action="other-case"]');
+    if (oc) oc.addEventListener('click', () => loadCase((state.caseIdx + 1) % EXAM_CASES.length, '[data-focus-first]'));
+
     const nameInput = root.querySelector('#cert-name-field');
     if (nameInput) {
       nameInput.addEventListener('input', e => {
@@ -1794,7 +2419,7 @@ function mountExercise5(root, opts) {
     restoreFocus(root, focusSel);
   }
 
-  reset();
+  loadCase(0);
 }
 
 

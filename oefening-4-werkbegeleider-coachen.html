@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 4 · Werkbegeleider coachen — MBO College West</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  
+  
   <style>
 :root {
   --text: #36404D;
@@ -1066,6 +1066,183 @@ body.is-embed .evidence-quote { font-size: 0.88rem; }
 body.is-embed .action-row { margin-top: 4px; }
 body.is-embed .action-row button { min-height: 40px; padding: 6px 13px; }
 
+
+/* ===== H33: Compacte bouwstenen, rooster-stepper, hint-box, casus-switcher ===== */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.case-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.case-btn:hover { background: var(--bg); }
+.case-btn.is-active {
+  background: var(--text);
+  color: #FFFFFF;
+  border-color: var(--text);
+}
+.hint-box {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid var(--text-muted);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.shift-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border-strong);
+}
+.shift-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-mini-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+.step-mini-btn:hover:not(:disabled) { background: var(--bg); border-color: var(--text); }
+.shift-readout {
+  min-width: 118px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.builder-field {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+}
+.builder-field label, .builder-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.builder-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.builder-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.goal-preview {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w4);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.92rem;
+}
+.goal-preview.needs-adjust {
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+.goal-preview.is-valid {
+  border-left-color: var(--ok);
+  background: var(--ok-bg);
+}
+.objection-banner {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.compact-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.compact-slot-btn {
+  min-height: 78px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  font-size: 0.84rem;
+}
+.compact-slot-btn:hover:not(:disabled) { border-color: var(--w5); background: #F6F9FF; }
+.compact-slot-btn.selected {
+  border-color: var(--w5);
+  background: var(--w5-bg);
+  box-shadow: inset 0 0 0 1px var(--w5);
+}
+.compact-slot-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.compact-slot-btn.is-wrong { border-color: var(--err); background: var(--err-bg); }
+
+@media (max-width: 720px) {
+  .builder-grid, .compact-slot-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .case-bar { margin-bottom: 6px; }
+body.is-embed .shift-control { padding: 7px 10px; }
+body.is-embed .builder-field { padding: 8px 9px; }
+body.is-embed .builder-select { min-height: 36px; font-size: 0.83rem; }
+body.is-embed .hint-box { padding: 7px 10px; font-size: 0.82rem; }
+@media print {
+  .cert-shell, .anim-pop, .anim-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
 /* Print styles for certificate */
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
@@ -1395,66 +1572,311 @@ function bindArrowKeys(root) {
    ========================================================================= */
 function mountExercise4(root, opts) {
   activeExerciseContext = 4;
-  const PHASES = [
+
+  // In elke meerkeuzefase (1, 2, 3) is de LANGSTE optie bewust FOUT (anti-gok!).
+  const CASES = [
     {
-      id: 'p1',
-      step: 'Fase 1 · Opening & zienswijze verkennen',
-      nadiaSays: '“Eerlijk gezegd kost een stagiair me nu vooral extra tijd. Als het druk is neem ik het liever zelf even over.”',
-      nonverbal: 'Nadia zit met gekruiste armen, schouders opgetrokken en blik richting de klok.',
-      agreement: 'Verkenning: Nadia’s knelpunt (tijdsdruk bij piekmomenten) is serieus gehoord.',
-      options: [
-        { id: 'a', text: '“Nadia, het hoort bij jouw taak als werkbegeleider om ruimte te geven; als je taken blijft overnemen leert de stagiair onvoldoende.”', ok: false,
-          err: 'Gevolg: een corrigerend oordeel aan het begin roept weerstand op — Nadia klapt dicht en deelt haar echte knelpunt niet. Herstel: verken eerst open haar ervaring en verwachtingen.' },
-        { id: 'b', text: '“Ik hoor dat begeleiden tijdens drukke diensten veel van je vraagt. Hoe ervaar jij het tot nu toe en waar loop je het meest tegenaan?”', ok: true,
-          okMsg: 'Goed geopend! Door open en zonder oordeel te vragen nodig je Nadia uit om haar eigen zienswijze en werkdruk te delen.' },
-        { id: 'c', text: '“Dat herken ik goed uit het begin van mijn eigen begeleiding; geef het een paar weken, dan raak je vanzelf aan het tempo gewend.”', ok: false,
-          err: 'Gevolg: je sust het probleem weg zonder door te vragen, waardoor het knelpunt op de werkvloer blijft bestaan. Herstel: neem haar signaal serieus en vraag gericht door.' }
-      ]
+      id: 'nadia',
+      label: 'Casus A · Nadia (neemt over)',
+      mentorName: 'Nadia Bakker',
+      mentorRole: 'Werkbegeleider · Afd. Esdoorn',
+      jacketColor: '#0F766E',
+      hairColor: '#5C3D2E',
+      skinColor: '#F1C29B',
+      introDesc: 'Nadia neemt tijdens drukke ochtenden zorgtaken over van haar stagiair.',
+      hintByPhase: [
+        'Begin met een open, nieuwsgierige vraag naar Nadia’s ervaring voordat je adviseert of corrigeert.',
+        'Erken het bezwaar dat Nadia net inbracht en zoek samen naar een haalbaar moment zonder het weg te wuiven.',
+        'Gebruik constructieve feedback: benoem één concreet waargenomen moment, het effect op de student en stel een vraag.',
+        'Rond de werkafspraak zelf af met een haalbaar moment, duidelijke rol, kort nagesprek en een opvolgcheck.'
+      ],
+      phase1: {
+        step: 'Fase 1 · Opening',
+        says: '“Eerlijk gezegd kost een stagiair me vooral extra tijd. Als het druk is neem ik het liever zelf even over.”',
+        nonverbal: 'Nadia zit met gekruiste armen en kijkt gespannen richting de wandklok.',
+        options: [
+          {
+            id: 'a', route: 'weerstand', ok: false,
+            // LANGSTE optie -> FOUT!
+            text: '“Nadia, volgens het begeleidingsbeleid van De Linde is het echt jouw verantwoordelijkheid om taken los te laten, want door overnemen leert je stagiair onvoldoende zelfstandig werken.”',
+            fb: 'Directief oordeel: Nadia schiet in de verdediging en brengt nu een stevig weerstandsbezwaar in. Je kunt herstellen óf haar bezwaar in Fase 2 eerst goed opvangen.'
+          },
+          {
+            id: 'b', route: 'praktijk', ok: true,
+            // KORTSTE/Middellange optie -> GOED!
+            text: '“Ik merk dat drukke diensten veel vragen. Hoe ervaar jij het begeleiden tot nu toe?”',
+            fb: 'Open geopend! Nadia ontspant iets en deelt haar achterliggende praktijkbezwaar.'
+          },
+          {
+            id: 'c', route: 'urgentie', ok: false,
+            text: '“Dat herken ik uit drukke weken; geef het wat tijd, meestal went het tempo vanzelf wel.”',
+            fb: 'Te sussend: Nadia voelt zich niet gehoord en komt met een scherp urgentiebezwaar.'
+          }
+        ]
+      },
+      objections: {
+        weerstand: {
+          says: '“Je legt het nu helemaal bij mij neer. Wie vangt dan die drie bellen tegelijk op als ik rustig blijf staan coachen?”',
+          nonverbal: 'Nadia leunt achterover, wenkbrauwen gefronst en armen strak over elkaar.',
+          options: [
+            {
+              id: 'a', addresses: false,
+              // LANGSTE optie -> FOUT (negeert bezwaar)!
+              text: '“Ik stuur je vanmiddag het volledige opleidingshandboek van Woonzorgcentrum De Linde met alle richtlijnen voor werkplekleren, zodat je rustig kunt nalezen hoe andere afdelingen dit oplossen.”',
+              fb: 'Bezwaar genegeerd: Nadia’s zorg over de drie bellen blijft onbesproken. De gespreksmeter kan hierdoor niet volledig herstellen.'
+            },
+            {
+              id: 'b', addresses: true,
+              text: '“Terechte zorg: drie bellen tegelijk vraagt veiligheid. Welke rustige taak kan wél zonder tijdsdruk geoefend worden?”',
+              fb: 'Bezwaar erkend! Je haalt de spanning weg door haar werkdruk bij piekmomenten serieus te nemen.'
+            },
+            {
+              id: 'c', addresses: false,
+              text: '“Laten we de stagiair dan deze week even niet op jouw diensten inplannen.”',
+              fb: 'Bezwaar ontweken: je lost het knelpunt in de begeleiding niet op.'
+            }
+          ]
+        },
+        urgentie: {
+          says: '“‘Het went vanzelf’ helpt vandaag niet; gisteren wachtte mevrouw Jansen twintig minuten omdat ik bleef uitleggen.”',
+          nonverbal: 'Nadia tikt onrustig met haar vingers op tafel en kijkt zorgelijk.',
+          options: [
+            {
+              id: 'a', addresses: true,
+              text: '“Dat is inderdaad te lang voor mevrouw Jansen. Hoe kiezen we momenten waarop wél ruimte is voor uitleg?”',
+              fb: 'Bezwaar erkend! Je sluit direct aan bij haar zorg voor de bewoner.'
+            },
+            {
+              id: 'b', addresses: false,
+              // LANGSTE optie -> FOUT (negeert bezwaar)!
+              text: '“Ik mail je straks het uitgebreide beleidsdocument en de landelijke opleidingsrichtlijnen van de school, dan kun je thuis op een rustig moment bekijken hoe de begeleidingstijd officieel bedoeld is.”',
+              fb: 'Bezwaar genegeerd: haar concrete voorbeeld met mevrouw Jansen blijft liggen. De meter blijft begrensd.'
+            },
+            {
+              id: 'c', addresses: false,
+              text: '“Ach, bewoners begrijpen meestal best dat een leerling wat langzamer werkt.”',
+              fb: 'Bezwaar weggewuifd: Nadia voelt zich niet serieus genomen.'
+            }
+          ]
+        },
+        praktijk: {
+          says: '“Fijn dat je het vraagt, maar eerlijk gezegd: hoe geef ik ruimte zonder dat mijn hele ochtendroute uitloopt?”',
+          nonverbal: 'Nadia laat haar schouders iets zakken en kijkt afwachtend.',
+          options: [
+            {
+              id: 'a', addresses: false,
+              text: '“Spreek met jezelf af dat je even niets overneemt; dan merk je vanzelf hoe snel ze wordt.”',
+              fb: 'Bezwaar genegeerd: geeft geen antwoord op het uitlopen van de ochtendroute.'
+            },
+            {
+              id: 'b', addresses: false,
+              // LANGSTE optie -> FOUT (negeert bezwaar)!
+              text: '“Ik stuur je vanmiddag het volledige begeleidingshandboek van Woonzorgcentrum De Linde met alle theorie over werkplekleren en leerstijlen, zodat je rustig kunt nalezen wat er van begeleiders verwacht wordt.”',
+              fb: 'Bezwaar genegeerd: een algemeen handboek beantwoordt Nadia’s tijdsdruk tijdens de ochtendroute niet. De meter kan niet volledig herstellen.'
+            },
+            {
+              id: 'c', addresses: true,
+              text: '“Goed punt: een strakke ochtendroute geeft druk. Welk deel van de dienst biedt wél ruimte voor één oefentaak?”',
+              fb: 'Bezwaar direct opgepakt! Nadia denkt nu actief mee over een haalbare leersituatie.'
+            }
+          ]
+        }
+      },
+      phase3: {
+        step: 'Fase 3 · Constructieve feedback',
+        says: '“Gisteren tijdens de ochtendzorg liep het uit en heb ik het wassen maar snel zelf afgemaakt.”',
+        nonverbal: 'Nadia kijkt je aan en staat open voor een concrete spiegel.',
+        options: [
+          {
+            id: 'a', ok: true,
+            text: '“Ik zag dat je gisteren het wassen overnam toen de bel ging, waardoor ze het niet kon afmaken. Hoe kijk je daarop terug?”',
+            fb: 'Zuivere gedragsfeedback: concreet moment, helder effect en een open reflectievraag.'
+          },
+          {
+            id: 'b', ok: false,
+            // LANGSTE optie -> FOUT!
+            text: '“Het valt mij op dat je tijdens drukke diensten steeds te ongeduldig reageert, taken direct uit handen trekt en daardoor eigenlijk geen vertrouwen uitstraalt richting een beginnende mbo-student.”',
+            fb: 'Verwijtende generalisatie (“steeds”, “geen vertrouwen”) schendt de feedbackregels.'
+          },
+          {
+            id: 'c', ok: false,
+            text: '“Geen probleem hoor, als de bewoners maar op tijd geholpen zijn is dat het belangrijkste.”',
+            fb: 'Te vrijblijvend: je laat het leerbelang van de student liggen.'
+          }
+        ]
+      },
+      agreementFields: {
+        moment: [
+          { id: 'piek', label: 'Midden in de drukste ochtendpiek zonder afbakening', ok: false },
+          { id: 'rustig', label: '1 rustig zorgmoment na de piek op één leerpunt', ok: true },
+          { id: 'uitval', label: 'Alleen als er toevallig een collega extra aanwezig is', ok: false }
+        ],
+        role: [
+          { id: 'overnemen', label: 'Direct overnemen zodra een handeling iets langer duurt', ok: false },
+          { id: 'observeren', label: 'Observeren en alleen ingrijpen bij cliëntrisico', ok: true },
+          { id: 'afstand', label: 'Geheel op afstand blijven zonder tussentijdse sturing', ok: false }
+        ],
+        eval: [
+          { id: 'eind', label: 'Pas bespreken bij het eindgesprek in week 20', ok: false },
+          { id: 'kort', label: '5 minuten nabespreken direct na het oefenmoment', ok: true },
+          { id: 'geen', label: 'Geen nagesprek zodat er tijd bespaard blijft', ok: false }
+        ],
+        followup: [
+          { id: 'check2w', label: 'Korte evaluatie met praktijkopleider over 2 weken', ok: true },
+          { id: 'geen', label: 'Geen opvolging; werkbegeleider zoekt het zelf uit', ok: false }
+        ]
+      }
     },
     {
-      id: 'p2',
-      step: 'Fase 2 · Aansluiten op non-verbaal signaal & leerbehoefte',
-      nadiaSays: '“Ik ben bang dat bewoners te lang wachten als ik alles moet uitleggen… Ik weet niet goed hoe ik dat aanpak.”',
-      nonverbal: 'Nadia zucht hoorbaar, laat haar schouders zakken maar kijkt onzeker naar tafel.',
-      agreement: 'Leerbehoefte: praktische handvatten voor coachen tijdens korte zorgmomenten.',
-      options: [
-        { id: 'a', text: '“Ik mail je vanmiddag het volledige begeleidingshandboek van De Linde met alle methodieken, dan kun je dat deze week doornemen.”', ok: false,
-          err: 'Gevolg: een dik handboek sluit niet aan bij Nadia’s praktijkgerichte leervoorkeur en huidige tijdsdruk (B1-K3-W3). Herstel: erken haar spanning en sluit aan op haar concrete vraag.' },
-        { id: 'b', text: '“Laten we dan de komende twee weken de stagiair op andere diensten inplannen zodat jij eerst weer rust in je eigen werk krijgt.”', ok: false,
-          err: 'Gevolg: je ontwijkt het coachen van Nadia als werkbegeleider en onderbreekt het leertraject van de student. Herstel: help Nadia een haalbare aanpak vinden.' },
-        { id: 'c', text: '“Ik zie dat die spagaat tussen goede zorg en opleiden spanning geeft. Wat voor ondersteuning zou jou op de vloer het meest helpen?”', ok: true,
-          okMsg: 'Sterk gereageerd op inhoud én non-verbaal signaal! Nadia voelt erkenning en denkt nu actief mee over haar eigen leerbehoefte.' }
-      ]
-    },
-    {
-      id: 'p3',
-      step: 'Fase 3 · Constructieve feedback & reflectie stimuleren',
-      nadiaSays: '“Gisteren tijdens de ochtendzorg liep het uit en heb ik het wassen maar snel zelf afgemaakt.”',
-      nonverbal: 'Nadia maakt oogcontact, opent haar houding en luistert aandachtig.',
-      agreement: 'Reflectie: Nadia herkent het effect van overnemen op het zelfvertrouwen van de student.',
-      options: [
-        { id: 'a', text: '“Ik zag gisteren dat je het wassen overnam toen de bel ging, waardoor de stagiair de handeling niet kon afmaken. Hoe kijk jij daarop terug?”', ok: true,
-          okMsg: 'Zuivere constructieve feedback! Concreet gedrag, helder effect en een uitnodigende reflectievraag.' },
-        { id: 'b', text: '“Je schiet tijdens drukke diensten steeds te snel in de overnamestand en geeft de stagiair daardoor bijna geen echte leerkans.”', ok: false,
-          err: 'Gevolg: een generaliserend verwijt (“steeds”) schendt de feedbackregels en ondermijnt het opgebouwde vertrouwen. Herstel: benoem concreet waargenomen gedrag, effect en stel een reflectievraag.' },
-        { id: 'c', text: '“Begrijpelijk op zo’n drukke ochtend; cliëntenzorg gaat altijd voor, dus dat hoef je je richting de stagiair niet aan te trekken.”', ok: false,
-          err: 'Gevolg: je bewaakt het opleidingsbelang in het leerbedrijf onvoldoende (KD p. 7) en stimuleert geen reflectie. Herstel: bespreek het effect op de student constructief.' }
-      ]
-    },
-    {
-      id: 'p4',
-      step: 'Fase 4 · Passende leersituatie kiezen & werkafspraak maken',
-      nadiaSays: '“Ik wil haar wel ruimte geven om zelf te oefenen, maar niet onvoorbereid midden in de drukste piek.”',
-      nonverbal: 'Nadia slaat haar notitieboekje open, pakt een pen en knikt betrokken.',
-      agreement: 'Werkafspraak: 1 rustig zorgmoment met 1 helder leerpunt + 5 min. nabespreken.',
-      options: [
-        { id: 'a', text: '“Spreek dan met jezelf af dat je vanaf morgen tijdens geen enkele dienst meer mag ingrijpen, zodat de stagiair alles zelf oplost.”', ok: false,
-          err: 'Gevolg: een starre regel zonder maatwerk vergroot stress en brengt zorgkwaliteit in gevaar. Herstel: kies samen een geschikte, haalbare leersituatie.' },
-        { id: 'b', text: '“Laten we 1 rustig zorgmoment per dienst kiezen waarop zij oefent op 1 leerpunt, met daarna 5 minuten nabespreken. Past dat bij jou?”', ok: true,
-          okMsg: 'Prachtig afgerond! Samen een passende leersituatie gekozen die zowel cliëntveiligheid, het leren van de student als Nadia’s draagkracht respecteert.' },
-        { id: 'c', text: '“Kijk de komende maand zelf maar op welke momenten het rustig genoeg voelt; we evalueren het weer bij het eindgesprek.”', ok: false,
-          err: 'Gevolg: te vrijblijvend zonder concrete werkafspraak of tijdige opvolging. Herstel: leg een heldere, haalbare tussenafspraak vast.' }
-      ]
+      id: 'bram',
+      label: 'Casus B · Bram (laat te veel los)',
+      mentorName: 'Bram van Leeuwen',
+      mentorRole: 'Werkbegeleider · Afd. Wilg',
+      jacketColor: '#1E40AF',
+      hairColor: '#475569',
+      skinColor: '#F3CFAF',
+      introDesc: 'Bram geeft zijn eerstejaars stagiair alle vrijheid maar geeft nauwelijks tussentijdse feedback.',
+      hintByPhase: [
+        'Vraag open naar Bram’s visie op zelfstandigheid in plaats van direct te oordelen.',
+        'Reageer direct op Bram’s specifieke bezwaar (te bemoeizuchtig zijn of tijdgebrek) voordat je verdergaat.',
+        'Koppel concreet gedrag (niet nabespreken) aan het effect op de eerstejaars student en stel een vraag.',
+        'Stel een werkafspraak samen met vaste observatie, directe feedback, kort nagesprek en opvolging.'
+      ],
+      phase1: {
+        step: 'Fase 1 · Opening',
+        says: '“Ik vind dat studenten het best leren door gewoon zelf fouten te maken. Ik blijf bewust op de achtergrond.”',
+        nonverbal: 'Bram leunt achterover en oogt nonchalant.',
+        options: [
+          {
+            id: 'a', route: 'weerstand', ok: false,
+            // LANGSTE optie -> FOUT!
+            text: '“Bram, een eerstejaars student aan haar lot overlaten past totaal niet bij ons bpv-beleid; je bent verplicht om veel strakker bovenop elke activiteit te zitten en fouten voor te zijn.”',
+            fb: 'Te veroordelend: Bram voelt zich aangesproken en werpt een weerstandsbezwaar op.'
+          },
+          {
+            id: 'b', route: 'urgentie', ok: false,
+            text: '“Mooi dat je vertrouwen geeft; we kijken over een paar weken wel of het werkt.”',
+            fb: 'Te afwachtend: de student mist nu al structuur en Bram ziet geen reden om iets te veranderen.'
+          },
+          {
+            id: 'c', route: 'praktijk', ok: true,
+            text: '“Je gunt haar veel eigen ruimte. Hoe merk jij nu of zij op koers ligt?”',
+            fb: 'Sterke open vraag! Bram denkt na en brengt zijn echte bezwaar in.'
+          }
+        ]
+      },
+      objections: {
+        weerstand: {
+          says: '“Als ik overal bovenop ga zitten voelt ze zich gecontroleerd en durft ze niets meer zelf te doen.”',
+          nonverbal: 'Bram kruist zijn armen en schudt het hoofd.',
+          options: [
+            {
+              id: 'a', addresses: true,
+              text: '“Ruimte houden is belangrijk. Hoe geef je houvast zonder haar het gevoel van controle te geven?”',
+              fb: 'Bezwaar erkend! Je verbindt zijn waarde (vertrouwen) met gerichte begeleiding.'
+            },
+            {
+              id: 'b', addresses: false,
+              // LANGSTE optie -> FOUT!
+              text: '“Ik stuur je vandaag nog alle officiële beleidsdocumenten en het landelijke kwalificatiedossier toe, zodat je precies kunt nalezen welke begeleidingsuren de onderwijsinstelling verplicht stelt.”',
+              fb: 'Bezwaar genegeerd: zijn zorg over te strak controleren is niet besproken. De meter blijft begrensd.'
+            },
+            {
+              id: 'c', addresses: false,
+              text: '“Regels zijn nu eenmaal regels bij een eerstejaars student.”',
+              fb: 'Bezwaar afgewezen: verhoogt de weerstand.'
+            }
+          ]
+        },
+        urgentie: {
+          says: '“Maar als zij nergens over klaagt, waarom zou ik dan extra feedbackmomenten inplannen?”',
+          nonverbal: 'Bram haalt zijn schouders op.',
+          options: [
+            {
+              id: 'a', addresses: false,
+              // LANGSTE optie -> FOUT!
+              text: '“Omdat ons kwaliteitsprotocol van Woonzorgcentrum De Linde voorschrijft dat iedere werkbegeleider maandelijks een volledig schriftelijk verslag inlevert voor het archief van de afdeling.”',
+              fb: 'Bezwaar genegeerd: een bureaucratisch argument overtuigt Bram niet; meter blijft begrensd.'
+            },
+            {
+              id: 'b', addresses: true,
+              text: '“Eerstejaars durven vaak niet zelf om sturing te vragen. Wat zou een korte check haar opleveren?”',
+              fb: 'Bezwaar direct opgepakt! Bram ziet waarom stilte niet automatisch betekent dat het goed gaat.'
+            },
+            {
+              id: 'c', addresses: false,
+              text: '“Laat het dan maar even zo totdat ze zelf aan de bel trekt.”',
+              fb: 'Bezwaar niet opgelost: de begeleiding blijft ontbreken.'
+            }
+          ]
+        },
+        praktijk: {
+          says: '“Eerlijk gezegd weet ik niet goed hoe ik feedback geef zonder bemoeizuchtig over te komen.”',
+          nonverbal: 'Bram leunt naar voren en kijkt vragend.',
+          options: [
+            {
+              id: 'a', addresses: false,
+              // LANGSTE optie -> FOUT!
+              text: '“Ik mail je straks een uitgebreide literatuurlijst over begeleidingsstijlen en motivatietheorieën uit het mbo, dan kun je zelf een model uitkiezen dat bij jouw persoonlijkheid past.”',
+              fb: 'Bezwaar genegeerd: te theoretisch zonder praktisch houvast; meter blijft begrensd.'
+            },
+            {
+              id: 'b', addresses: true,
+              text: '“Begrijpelijk. Als je vooraf één kijkpunt afspreekt, voelt korte feedback juist helpend in plaats van controlerend.”',
+              fb: 'Bezwaar erkend en omgezet in een praktisch perspectief!'
+            },
+            {
+              id: 'c', addresses: false,
+              text: '“Geef dan alleen aan het eind van de maand één kort cijfer.”',
+              fb: 'Bezwaar niet constructief opgelost.'
+            }
+          ]
+        }
+      },
+      phase3: {
+        step: 'Fase 3 · Constructieve feedback',
+        says: '“Vorige week begeleidde zij een spelgroep alleen; ik ben niet gaan kijken en heb het niet nabesproken.”',
+        nonverbal: 'Bram kijkt nadenkend.',
+        options: [
+          {
+            id: 'a', ok: false,
+            // LANGSTE optie -> FOUT!
+            text: '“Dat laat precies zien dat je veel te laks omgaat met jouw verantwoordelijkheid als werkbegeleider en helemaal geen zicht hebt op wat er op jouw eigen afdeling gebeurt.”',
+            fb: 'Persoonlijk oordeel (“laks”) blokkeert reflectie.'
+          },
+          {
+            id: 'b', ok: true,
+            text: '“Doordat er geen kijk- of nagesprek was, weet zij nu niet wat goed ging en wat beter kan. Hoe zie jij dat?”',
+            fb: 'Heldere gedragsfeedback zonder verwijt, met een uitnodigende vraag.'
+          },
+          {
+            id: 'c', ok: false,
+            text: '“Fijn dat het zonder incidenten verliep, dan heeft ze het vast prima gedaan.”',
+            fb: 'Geen onderbouwde feedback of kwaliteitsbewaking.'
+          }
+        ]
+      },
+      agreementFields: {
+        moment: [
+          { id: 'vaste2', label: '2 vooraf geplande activiteiten per week kort observeren', ok: true },
+          { id: 'nooit', label: 'Alleen meekijken als een bewoner een klacht indient', ok: false },
+          { id: 'alles', label: 'Elke minuut van de hele werkweek naast haar blijven staan', ok: false }
+        ],
+        role: [
+          { id: 'feedback', label: '1 kijkpunt afspreken en direct concrete gedragsfeedback geven', ok: true },
+          { id: 'zwijgen', label: 'Stilzwijgend aantekeningen maken zonder deze te delen', ok: false },
+          { id: 'overnemen', label: 'De spelgroep meteen overnemen bij de eerste hapering', ok: false }
+        ],
+        eval: [
+          { id: 'kort', label: '5 minuten nabespreken direct na de activiteit', ok: true },
+          { id: 'eind', label: 'Pas bespreken bij het eindverslag van de stage', ok: false },
+          { id: 'geen', label: 'Alleen een vinkje zetten zonder gesprek', ok: false }
+        ],
+        followup: [
+          { id: 'check2w', label: 'Korte evaluatie met praktijkopleider over 2 weken', ok: true },
+          { id: 'geen', label: 'Geen vervolgafspraak met de praktijkopleider', ok: false }
+        ]
+      }
     }
   ];
 
@@ -1462,220 +1884,437 @@ function mountExercise4(root, opts) {
   let prevPct = 0;
   let prevTrust = 25;
 
-  function reset(focusSel) {
+  function loadCase(caseIdx, focusSel) {
     prevPct = 0;
     prevTrust = 25;
-    state = { idx: 0, trust: 25, mood: 'closed', agreements: [], errors: 0, feedback: null, wrongId: null, phaseDone: false, stepAnim: true, completed: false };
+    state = {
+      caseIdx,
+      phase: 1, // 1, 2, 3, 4 (werkafspraak), 5 (klaar)
+      route: null, // weerstand | urgentie | praktijk
+      phase1Done: false,
+      phase2Answered: false,
+      objectionAddressed: false,
+      phase3Done: false,
+      trust: 25,
+      mood: 'closed',
+      ag: { moment: '', role: '', eval: '', followup: '' },
+      errors: 0,
+      wrongId: null,
+      showHint: false,
+      stepAnim: true,
+      feedback: null,
+      completed: false
+    };
     render(focusSel);
   }
 
+  function currentCase() { return CASES[state.caseIdx]; }
+
+  function capTrust(val) {
+    // HERTEST-GARANTIE: zonder op het bezwaar te reageren (in fase >=2) mag de meter NOOIT boven 60% herstellen!
+    if (state.phase >= 2 && !state.objectionAddressed) {
+      return Math.min(60, Math.max(12, val));
+    }
+    return Math.min(100, Math.max(12, val));
+  }
+
+  function pickPhase1(optId) {
+    const c = currentCase();
+    const opt = c.phase1.options.find(o => o.id === optId);
+    state.stepAnim = false;
+    state.route = opt.route;
+    if (opt.ok) {
+      state.phase1Done = true;
+      state.wrongId = null;
+      state.trust = 46;
+      state.mood = 'warm';
+      state.feedback = { type: 'ok', title: 'Sterke open opening', text: opt.fb };
+      SoundFX.ok();
+    } else {
+      state.errors++;
+      state.phase1Done = true; // Mag herstellen OF ervaren welk bezwaar dit oproept!
+      state.wrongId = optId;
+      state.trust = opt.route === 'weerstand' ? 15 : 22;
+      state.mood = 'tense';
+      state.feedback = { type: 'err', title: 'Weerstand of gemiste kans', text: opt.fb };
+      SoundFX.err();
+    }
+    render('[data-action="next"], [data-action="retry-phase"]');
+  }
+
+  function pickPhase2(optId) {
+    const c = currentCase();
+    const obj = c.objections[state.route || 'praktijk'];
+    const opt = obj.options.find(o => o.id === optId);
+    state.stepAnim = false;
+    state.phase2Answered = true;
+    if (opt.addresses) {
+      state.objectionAddressed = true;
+      state.wrongId = null;
+      state.trust = Math.min(72, Math.max(66, state.trust + 24));
+      state.mood = 'warm';
+      state.feedback = { type: 'ok', title: 'Bezwaar serieus opgepakt!', text: opt.fb };
+      SoundFX.ok();
+    } else {
+      state.errors++;
+      state.objectionAddressed = false;
+      state.wrongId = optId;
+      state.trust = capTrust(Math.min(state.trust, 32));
+      state.mood = 'tense';
+      state.feedback = { type: 'err', title: 'Bezwaar nog niet opgelost (meter begrensd)', text: opt.fb };
+      SoundFX.err();
+    }
+    render('[data-action="next"], [data-action="retry-phase"]');
+  }
+
+  function pickPhase3(optId) {
+    const c = currentCase();
+    const opt = c.phase3.options.find(o => o.id === optId);
+    state.stepAnim = false;
+    if (opt.ok) {
+      state.phase3Done = true;
+      state.wrongId = null;
+      state.trust = capTrust(state.objectionAddressed ? 84 : 52);
+      state.mood = state.objectionAddressed ? 'open' : 'closed';
+      state.feedback = {
+        type: state.objectionAddressed ? 'ok' : 'warn',
+        title: state.objectionAddressed ? 'Constructieve feedback landt goed' : 'Goede feedback, maar het bezwaar uit Fase 2 blijft hangen',
+        text: state.objectionAddressed ? opt.fb : (opt.fb + ' Let op: omdat het bezwaar uit Fase 2 niet is besproken, herstelt het gespreksklimaat nog niet volledig (max. 60%).')
+      };
+      SoundFX.ok();
+    } else {
+      state.errors++;
+      state.wrongId = optId;
+      state.trust = capTrust(state.trust - 10);
+      state.mood = 'tense';
+      state.feedback = { type: 'err', title: 'Feedback werkt averechts', text: opt.fb };
+      SoundFX.err();
+    }
+    render(state.phase3Done ? '[data-action="next"]' : `[data-pick="${optId}"]`);
+  }
+
+  function submitAgreement() {
+    const c = currentCase();
+    const f = c.agreementFields;
+    const { moment, role, eval: ev, followup } = state.ag;
+    state.stepAnim = false;
+    if (!moment || !role || !ev || !followup) {
+      state.feedback = { type: 'warn', title: 'Vul alle 4 onderdelen van de werkafspraak in', text: 'Kies moment, rol werkbegeleider, evaluatie én opvolging voordat je de afspraak afrondt.' };
+      render('[data-action="submit-ag"]');
+      return;
+    }
+    const errs = [];
+    if (!f.moment.find(x => x.id === moment).ok) errs.push('Moment: kies een haalbare, afgebakende leersituatie.');
+    if (!f.role.find(x => x.id === role).ok) errs.push('Rol begeleider: geef ruimte met duidelijke observatie/feedback i.p.v. overnemen of loslaten.');
+    if (!f.eval.find(x => x.id === ev).ok) errs.push('Evaluatie: plan een kort nagesprek direct na het oefenmoment.');
+    if (!f.followup.find(x => x.id === followup).ok) errs.push('Opvolging: borg het resultaat met een korte tussen-check als praktijkopleider.');
+
+    if (errs.length > 0) {
+      state.errors++;
+      state.feedback = { type: 'err', title: 'Werkafspraak is nog niet haalbaar/compleet', text: errs.join(' ') };
+      SoundFX.err();
+      render('[data-action="submit-ag"]');
+      return;
+    }
+
+    // Werkafspraak klopt — controleer nu of het bezwaar uit Fase 2 daadwerkelijk is geadresseerd!
+    if (!state.objectionAddressed) {
+      state.trust = capTrust(58);
+      state.mood = 'closed';
+      state.feedback = {
+        type: 'warn',
+        title: `Werkafspraak ingevuld, maar ${c.mentorName.split(' ')[0]}’s bezwaar staat nog open (klimaat max. 58%)`,
+        text: `${c.mentorName.split(' ')[0]} zegt: “Die afspraak klinkt netjes, maar we hebben nog steeds niets gedaan met mijn bezwaar van eerder.” Ga terug naar Fase 2 om het bezwaar wél te bespreken zodat het vertrouwen volledig kan herstellen.`
+      };
+      SoundFX.err();
+      render('[data-action="fix-objection"]');
+      return;
+    }
+
+    state.trust = 100;
+    state.mood = 'open';
+    state.completed = true;
+    state.phase = 5;
+    state.feedback = {
+      type: 'ok',
+      title: `Oefening 4 voltooid — Werkafspraak met ${c.mentorName} afgerond!`,
+      text: `Je hebt het afhankelijke bezwaar serieus opgepakt, constructieve feedback gegeven en zelf een haalbare werkafspraak vastgelegd. Aantal fouten: ${state.errors}.`
+    };
+    SoundFX.win();
+    if (opts && opts.onComplete) opts.onComplete(4, { errors: state.errors, caseId: c.id });
+    render('[data-action="other-case"]');
+  }
+
   function svgRoom() {
-    const mood = state.mood; // closed | tense | warm | open
+    const c = currentCase();
+    const mood = state.mood;
     const meterColor = state.trust >= 75 ? '#146C43' : (state.trust >= 45 ? '#0F766E' : '#B45309');
     const meterH = Math.round(92 * state.trust / 100);
     const meterY = 92 + (92 - meterH);
-    const nadiaStatus = mood === 'tense' ? 'Weerstand' : (mood === 'closed' ? 'Gesloten' : (mood === 'warm' ? 'Ontspant' : 'Open dialoog'));
+    const statusTxt = !state.objectionAddressed && state.phase >= 2
+      ? 'Bezwaar nog open!'
+      : (mood === 'tense' ? 'Weerstand' : (mood === 'closed' ? 'Gesloten' : (mood === 'warm' ? 'Ontspant' : 'Open dialoog')));
 
-    // Volwassen flat-vector lichaamstaal Nadia
-    const nadiaEyebrows = mood === 'tense'
+    const brows = mood === 'tense'
       ? '<path d="M320 90 l8 3 M342 90 l-8 3" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>'
       : '<path d="M320 89 q4-2 8 0 M334 89 q4-2 8 0" stroke="#36404D" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
-    const nadiaMouth = mood === 'tense'
+    const mouth = mood === 'tense'
       ? '<path d="M325 107 q6-4 12 0" stroke="#36404D" stroke-width="2" fill="none" stroke-linecap="round"/>'
       : (mood === 'closed'
         ? '<line x1="325" y1="106" x2="337" y2="106" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>'
         : '<path d="M324 104 q7 6 14 0" stroke="#36404D" stroke-width="2" fill="none" stroke-linecap="round"/>');
-    const nadiaArms = (mood === 'closed' || mood === 'tense')
-      ? `<path d="M300 156 q31 -12 62 0" stroke="#0B5C56" stroke-width="11" stroke-linecap="round" fill="none"/>
-         <path d="M304 164 q27 -8 54 0" stroke="#0F766E" stroke-width="10" stroke-linecap="round" fill="none"/>`
-      : `<path d="M298 148 L286 172 M364 148 L374 172" stroke="#0F766E" stroke-width="11" stroke-linecap="round"/>
-         <!-- Open notitieboekje op tafel -->
-         <rect x="274" y="164" width="32" height="12" rx="2" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
-         <line x1="290" y1="164" x2="290" y2="176" stroke="#94A3B8" stroke-width="1.2"/>`;
+    const arms = (mood === 'closed' || mood === 'tense')
+      ? `<path d="M300 156 q31 -12 62 0" stroke="#36404D" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.35"/>
+         <path d="M304 164 q27 -8 54 0" stroke="${c.jacketColor}" stroke-width="10" stroke-linecap="round" fill="none"/>`
+      : `<path d="M298 148 L286 172 M364 148 L374 172" stroke="${c.jacketColor}" stroke-width="10" stroke-linecap="round"/>
+         <rect x="272" y="162" width="34" height="13" rx="2" fill="#FFFFFF" stroke="${c.jacketColor}" stroke-width="1.5"/>
+         <line x1="289" y1="162" x2="289" y2="175" stroke="#94A3B8" stroke-width="1.2"/>`;
+
+    const objBadge = state.phase >= 2
+      ? (state.objectionAddressed
+          ? `<rect x="276" y="48" width="134" height="20" rx="10" fill="#EAF6EF" stroke="#76BE97"/><text x="343" y="61" text-anchor="middle" fill="#146C43" font-size="9.8" font-weight="700">✓ Bezwaar besproken</text>`
+          : `<rect x="276" y="48" width="134" height="20" rx="10" fill="#FEF6E5" stroke="#E2B354"/><text x="343" y="61" text-anchor="middle" fill="#8F4F00" font-size="9.8" font-weight="700">▲ Bezwaar nog open</text>`)
+      : '';
 
     return `
-    <svg viewBox="0 0 540 248" role="img" aria-label="Spreekkamer Woonzorgcentrum De Linde tijdens coachingsgesprek met Nadia Bakker">
+    <svg viewBox="0 0 540 248" role="img" aria-label="Spreekkamer Woonzorgcentrum De Linde tijdens gesprek met ${escHtml(c.mentorName)}">
       <rect x="4" y="4" width="532" height="240" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
       <rect x="4" y="4" width="532" height="36" rx="12" fill="#36404D"/>
       <rect x="4" y="28" width="532" height="12" fill="#36404D"/>
-      <text x="18" y="27" fill="#FFFFFF" font-size="12.5" font-weight="700">SPREEKKAMER DE LINDE · COACHING NADIA BAKKER</text>
+      <text x="18" y="27" fill="#FFFFFF" font-size="12.2" font-weight="700">SPREEKKAMER DE LINDE · ${escHtml(c.mentorName.toUpperCase())}</text>
 
-      <!-- Achterwand + raam met lindeboom -->
-      <rect x="14" y="48" width="402" height="148" rx="8" fill="#F1F5F9"/>
-      <rect x="24" y="56" width="92" height="72" rx="6" fill="#E0F2FE" stroke="#94A3B8" stroke-width="1.8"/>
-      <circle cx="70" cy="86" r="21" fill="#86EFAC"/>
-      <circle cx="58" cy="92" r="14" fill="#4ADE80" opacity="0.8"/>
-      <rect x="66" y="102" width="8" height="26" fill="#92400E"/>
-      <line x1="70" y1="56" x2="70" y2="128" stroke="#FFFFFF" stroke-width="2"/>
-      <!-- Prikbord + Wandklok (sluit aan op non-verbaal signaal Fase 1) -->
-      <rect x="130" y="60" width="56" height="36" rx="4" fill="#FEF3C7" stroke="#D9CFAF"/>
-      <rect x="136" y="66" width="19" height="13" rx="2" fill="#FFFFFF"/>
-      <rect x="159" y="69" width="21" height="17" rx="2" fill="#EEF4FF"/>
-      <g transform="translate(244, 74)">
-        <circle cx="0" cy="0" r="16" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
-        <line x1="0" y1="0" x2="0" y2="-9" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>
-        <line x1="0" y1="0" x2="7" y2="3" stroke="#E4002B" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="14" y="46" width="402" height="150" rx="8" fill="#F1F5F9"/>
+      <rect x="24" y="56" width="88" height="70" rx="6" fill="#E0F2FE" stroke="#94A3B8" stroke-width="1.8"/>
+      <circle cx="68" cy="84" r="20" fill="#86EFAC"/>
+      <rect x="64" y="100" width="8" height="26" fill="#92400E"/>
+      <line x1="68" y1="56" x2="68" y2="126" stroke="#FFFFFF" stroke-width="2"/>
+      <!-- Prikbord + wandklok -->
+      <rect x="124" y="58" width="52" height="34" rx="4" fill="#FEF3C7" stroke="#D9CFAF"/>
+      <rect x="130" y="64" width="18" height="12" rx="2" fill="#FFFFFF"/>
+      <rect x="152" y="67" width="18" height="15" rx="2" fill="#EEF4FF"/>
+      <g transform="translate(230, 74)">
+        <circle cx="0" cy="0" r="15" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+        <line x1="0" y1="0" x2="0" y2="-8" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="6" y2="3" stroke="#E4002B" stroke-width="1.6" stroke-linecap="round"/>
         <circle cx="0" cy="0" r="2" fill="#36404D"/>
       </g>
+      ${objBadge}
 
-      <!-- Praktijkopleider (links, volwassen flat-vector) -->
-      <g transform="translate(150, 0)">
-        <!-- Haar & hoofd -->
+      <!-- Praktijkopleider -->
+      <g transform="translate(148, 0)">
         <path d="M-19 88 c0-16 38-16 38 0 v6 c0 12-8 20-19 20 s-19-8-19-20 z" fill="#F5D0B5" stroke="#36404D" stroke-width="1.6"/>
         <path d="M-20 88 c1-15 39-16 40 0 c-6-8-15-9-21-9 c-7 0-14 2-19 9 z" fill="#475569"/>
         <circle cx="-6" cy="95" r="2.1" fill="#36404D"/>
         <circle cx="6" cy="95" r="2.1" fill="#36404D"/>
         <path d="M-5 104 q5 4 10 0" stroke="#36404D" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <!-- Hals & blazer -->
         <rect x="-5" y="113" width="10" height="9" fill="#E8BE9E"/>
-        <path d="M-34 176 c2-34 14-54 34-54 s32 20 34 54 z" fill="#1E40AF"/>
+        <path d="M-34 176 c2-34 14-54 34-54 s32 20 34 54 z" fill="#36404D"/>
         <path d="M-7 122 L0 140 L7 122 Z" fill="#FFFFFF"/>
-        <!-- Naambadge -->
         <rect x="10" y="142" width="14" height="9" rx="2" fill="#FFFFFF" opacity="0.9"/>
       </g>
 
-      <!-- Nadia Bakker (rechts, zorgjas + live lichaamstaal) -->
+      <!-- Werkbegeleider -->
       <g>
-        <!-- Kapsel achter + hoofd -->
-        <circle cx="331" cy="88" r="23" fill="#5C3D2E"/>
-        <path d="M312 90 c0-14 38-14 38 0 v6 c0 12-8 20-19 20 s-19-8-19-20 z" fill="#F1C29B" stroke="#36404D" stroke-width="1.6"/>
-        <path d="M311 88 c4-11 32-12 39 0 c-10-4-24-4-39 0 z" fill="#5C3D2E"/>
+        <circle cx="331" cy="88" r="23" fill="${c.hairColor}"/>
+        <path d="M312 90 c0-14 38-14 38 0 v6 c0 12-8 20-19 20 s-19-8-19-20 z" fill="${c.skinColor}" stroke="#36404D" stroke-width="1.6"/>
+        <path d="M311 88 c4-11 32-12 39 0 c-10-4-24-4-39 0 z" fill="${c.hairColor}"/>
         <circle cx="324" cy="96" r="2.1" fill="#36404D"/>
         <circle cx="338" cy="96" r="2.1" fill="#36404D"/>
-        ${nadiaEyebrows}
-        ${nadiaMouth}
-        <!-- Hals & zorgjas De Linde -->
-        <rect x="326" y="114" width="10" height="9" fill="#E2B088"/>
-        <path d="M297 176 c2-34 14-53 34-53 s32 19 34 53 z" fill="#0F766E"/>
+        ${brows}
+        ${mouth}
+        <rect x="326" y="114" width="10" height="9" fill="${c.skinColor}"/>
+        <path d="M297 176 c2-34 14-53 34-53 s32 19 34 53 z" fill="${c.jacketColor}"/>
         <path d="M324 123 L331 138 L338 123 Z" fill="#ECFDF8"/>
         <rect x="342" y="142" width="14" height="9" rx="2" fill="#FFFFFF" opacity="0.9"/>
-        ${nadiaArms}
+        ${arms}
       </g>
 
-      <!-- Houten spreektafel + kopjes -->
+      <!-- Tafel + kopjes -->
       <rect x="104" y="172" width="290" height="14" rx="5" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
       <rect x="206" y="159" width="13" height="13" rx="2" fill="#FFFFFF" stroke="#64748B"/>
-      <path d="M219 162 q4 0 4 3.5 q0 3.5 -4 3.5" fill="none" stroke="#64748B" stroke-width="1.3"/>
       <path d="M210 155 q-2-4 1-7 M215 155 q-2-4 1-7" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round"/>
       <rect x="242" y="159" width="13" height="13" rx="2" fill="#FFFFFF" stroke="#64748B"/>
-      <path d="M255 162 q4 0 4 3.5 q0 3.5 -4 3.5" fill="none" stroke="#64748B" stroke-width="1.3"/>
 
-      <!-- Labels onder tafel -->
-      <text x="150" y="214" text-anchor="middle" fill="#36404D" font-size="11.5" font-weight="700">Jij (Praktijkopleider)</text>
-      <text x="331" y="214" text-anchor="middle" fill="#36404D" font-size="11.5" font-weight="700">Nadia Bakker (Werkbegeleider)</text>
-      <text x="331" y="230" text-anchor="middle" fill="${meterColor}" font-size="10.8" font-weight="700">Houding: ${nadiaStatus}</text>
+      <text x="148" y="214" text-anchor="middle" fill="#36404D" font-size="11.2" font-weight="700">Jij (Praktijkopleider)</text>
+      <text x="331" y="214" text-anchor="middle" fill="#36404D" font-size="11.2" font-weight="700">${escHtml(c.mentorName)}</text>
+      <text x="331" y="230" text-anchor="middle" fill="${!state.objectionAddressed && state.phase >= 2 ? '#8F4F00' : meterColor}" font-size="10.5" font-weight="700">${statusTxt}</text>
 
-      <!-- Gespreksklimaatmeter (rechts) -->
+      <!-- Gespreksklimaatmeter -->
       <rect x="426" y="52" width="100" height="178" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
       <text x="476" y="72" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="700">KLIMAAT</text>
       <rect x="461" y="92" width="30" height="92" rx="8" fill="#E2E8F0"/>
       <rect data-climate-bar x="461" y="${meterY}" width="30" height="${meterH}" rx="8" fill="${meterColor}"/>
-      <text x="476" y="206" text-anchor="middle" fill="${meterColor}" font-size="12.5" font-weight="700">${state.trust}%</text>
-      <text x="476" y="220" text-anchor="middle" fill="#526071" font-size="10">openheid</text>
+      ${!state.objectionAddressed && state.phase >= 2 ? `<line x1="454" y1="${92 + Math.round(92 * 0.4)}" x2="498" y2="${92 + Math.round(92 * 0.4)}" stroke="#8F4F00" stroke-width="2" stroke-dasharray="3 2"/>` : ''}
+      <text x="476" y="206" text-anchor="middle" fill="${meterColor}" font-size="12.5" font-weight="700" data-testid="trust-val">${state.trust}%</text>
+      <text x="476" y="220" text-anchor="middle" fill="#526071" font-size="9.8">${!state.objectionAddressed && state.phase >= 2 ? 'max 60%!' : 'openheid'}</text>
     </svg>`;
   }
 
-  function pick(optId) {
-    state.stepAnim = false;
-    const ph = PHASES[state.idx];
-    const opt = ph.options.find(o => o.id === optId);
-    if (opt.ok) {
-      state.wrongId = null;
-      state.phaseDone = true;
-      state.trust = state.idx === PHASES.length - 1 ? 100 : Math.min(95, 25 + (state.idx + 1) * 19);
-      state.mood = state.idx >= 2 ? 'open' : 'warm';
-      state.agreements.push(ph.agreement);
-      state.feedback = { type: 'ok', title: 'Coachende reactie werkt!', text: opt.okMsg };
-      SoundFX.ok();
-      if (state.idx === PHASES.length - 1) {
-        state.completed = true;
-        SoundFX.win();
-        if (opts && opts.onComplete) opts.onComplete(4, { errors: state.errors });
-        render('[data-action="reset"]');
-        return;
-      }
-      render('[data-action="next"]');
-    } else {
-      state.errors++;
-      state.wrongId = optId;
-      state.mood = 'tense';
-      state.trust = Math.max(12, state.trust - 10);
-      state.feedback = { type: 'err', title: 'Weerstand neemt toe', text: opt.err };
-      SoundFX.err();
-      render(`[data-pick="${optId}"]`);
-    }
-  }
-
-  function nextPhase() {
-    if (state.idx < PHASES.length - 1) {
-      state.idx++;
-      state.phaseDone = false;
-      state.wrongId = null;
-      state.feedback = null;
-      state.stepAnim = true;
-      render('[data-pick="a"]');
-    }
-  }
-
   function render(focusSel) {
-    const doneCount = state.agreements.length;
-    const pct = Math.round((doneCount / PHASES.length) * 100);
-    const ph = PHASES[state.idx];
+    const c = currentCase();
+    const progStep = state.completed ? 4 : Math.max(0, state.phase - 1);
+    const pct = Math.round((progStep / 4) * 100);
+    const hintText = c.hintByPhase[Math.min(state.phase - 1, 3)];
+
+    let leftQuote = '';
+    let rightPanel = '';
+
+    if (state.phase === 1) {
+      leftQuote = `
+        <div class="evidence-paper tone-w4 ${state.stepAnim ? 'anim-fade' : ''}">
+          <div class="evidence-paper-meta"><span class="badge badge-w4">${c.phase1.step}</span></div>
+          <p class="evidence-quote"><strong>${c.mentorName.split(' ')[0]}:</strong> ${c.phase1.says}</p>
+          <p class="nonverbal-line">${ICONS.eye} <span>${c.phase1.nonverbal}</span></p>
+        </div>`;
+      rightPanel = `
+        <div class="step-section">
+          <h3 class="step-section-title">Hoe open jij het coachingsgesprek?</h3>
+          <div class="choice-list">
+            ${c.phase1.options.map((o, i) => `
+              <button type="button" class="choice-btn ${state.phase1Done && o.ok && !state.wrongId ? 'is-correct' : ''} ${state.wrongId === o.id ? 'is-wrong' : ''}"
+                data-p1="${o.id}" ${state.phase1Done ? 'disabled' : ''}>
+                <span class="choice-key">${String.fromCharCode(65 + i)}</span>
+                <span>${o.text}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    } else if (state.phase === 2) {
+      const obj = c.objections[state.route || 'praktijk'];
+      const routeTag = state.route === 'weerstand' ? 'Bezwaar na directieve opening' : (state.route === 'urgentie' ? 'Bezwaar na sussende opening' : 'Praktijkbezwaar');
+      leftQuote = `
+        <div class="evidence-paper tone-w4 ${state.stepAnim ? 'anim-fade' : ''}">
+          <div class="evidence-paper-meta">
+            <span class="badge badge-warn">Fase 2 · ${routeTag}</span>
+          </div>
+          <p class="evidence-quote" data-testid="objection-quote"><strong>${c.mentorName.split(' ')[0]}:</strong> ${obj.says}</p>
+          <p class="nonverbal-line">${ICONS.eye} <span>${obj.nonverbal}</span></p>
+        </div>`;
+      rightPanel = `
+        <div class="step-section">
+          <h3 class="step-section-title">Hoe reageer je op dit bezwaar?</h3>
+          <div class="choice-list">
+            ${obj.options.map((o, i) => `
+              <button type="button" class="choice-btn ${state.phase2Answered && o.addresses && state.objectionAddressed ? 'is-correct' : ''} ${state.wrongId === o.id ? 'is-wrong' : ''}"
+                data-p2="${o.id}" ${state.phase2Answered ? 'disabled' : ''}>
+                <span class="choice-key">${String.fromCharCode(65 + i)}</span>
+                <span>${o.text}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    } else if (state.phase === 3) {
+      leftQuote = `
+        <div class="evidence-paper tone-w4 ${state.stepAnim ? 'anim-fade' : ''}">
+          <div class="evidence-paper-meta"><span class="badge badge-w4">${c.phase3.step}</span></div>
+          <p class="evidence-quote"><strong>${c.mentorName.split(' ')[0]}:</strong> ${c.phase3.says}</p>
+          <p class="nonverbal-line">${ICONS.eye} <span>${c.phase3.nonverbal}</span></p>
+        </div>
+        ${!state.objectionAddressed ? `<div class="objection-banner">▲ Bezwaar uit Fase 2 nog niet besproken — het gespreksklimaat blijft begrensd tot max. 60%.</div>` : ''}`;
+      rightPanel = `
+        <div class="step-section">
+          <h3 class="step-section-title">Welke feedback helpt ${c.mentorName.split(' ')[0]} reflecteren?</h3>
+          <div class="choice-list">
+            ${c.phase3.options.map((o, i) => `
+              <button type="button" class="choice-btn ${state.phase3Done && o.ok ? 'is-correct' : ''} ${state.wrongId === o.id ? 'is-wrong' : ''}"
+                data-p3="${o.id}" ${state.phase3Done ? 'disabled' : ''}>
+                <span class="choice-key">${String.fromCharCode(65 + i)}</span>
+                <span>${o.text}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    } else if (state.phase === 4) {
+      const f = c.agreementFields;
+      leftQuote = `
+        <div class="evidence-paper tone-w4 ${state.stepAnim ? 'anim-fade' : ''}">
+          <div class="evidence-paper-meta"><span class="badge badge-w4">Fase 4 · Werkafspraak zelf afronden</span></div>
+          <p class="evidence-quote"><strong>${c.mentorName.split(' ')[0]}:</strong> “Oké, laten we het concreet op papier zetten zodat we allebei weten waar we aan toe zijn.”</p>
+        </div>
+        ${!state.objectionAddressed ? `<div class="objection-banner">▲ Let op: het bezwaar uit Fase 2 is nog niet opgelost. Zonder dat gesprek kan het klimaat niet volledig herstellen.</div>` : ''}`;
+      rightPanel = `
+        <div class="step-section">
+          <h3 class="step-section-title">Stel zelf de werkafsprakenkaart samen:</h3>
+          <div class="builder-grid">
+            <div class="builder-field">
+              <label for="ag-moment">1. Leersituatie / moment</label>
+              <select id="ag-moment" class="builder-select" data-ag="moment">
+                <option value="">— Kies moment —</option>
+                ${f.moment.map(o => `<option value="${o.id}" ${state.ag.moment === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="ag-role">2. Rol werkbegeleider</label>
+              <select id="ag-role" class="builder-select" data-ag="role">
+                <option value="">— Kies rol —</option>
+                ${f.role.map(o => `<option value="${o.id}" ${state.ag.role === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="ag-eval">3. Evaluatie met student</label>
+              <select id="ag-eval" class="builder-select" data-ag="eval">
+                <option value="">— Kies evaluatie —</option>
+                ${f.eval.map(o => `<option value="${o.id}" ${state.ag.eval === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="ag-followup">4. Opvolging praktijkopleider</label>
+              <select id="ag-followup" class="builder-select" data-ag="followup">
+                <option value="">— Kies opvolging —</option>
+                ${f.followup.map(o => `<option value="${o.id}" ${state.ag.followup === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>`;
+    }
 
     root.innerHTML = `
       <div class="status-bar" role="region" aria-label="Voortgang oefening 4">
         <div class="progress-wrap">
           <div class="progress-label">
-            <span>Voortgang: ${doneCount} van ${PHASES.length} gespreksfasen</span>
+            <span>Voortgang: ${progStep} van 4 gespreksfasen</span>
             <span>${pct}%</span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${prevPct}%"></div></div>
         </div>
         <div class="status-pills">
+          <button type="button" class="btn-ghost" data-toggle-hint aria-expanded="${state.showHint}">Hint</button>
           <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
           <button type="button" class="btn-secondary" data-action="reset">${ICONS.reset} Opnieuw</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div>
-            <span class="badge badge-w4">B1-K3-W3 (p. 15–16) · Coacht werkbegeleiders</span>
-            <h2 class="card-title" style="margin-top:5px;">Oefening 4 · Werkbegeleider coachen</h2>
-            <p class="card-desc">Voer een coachingsgesprek met <strong>Nadia Bakker</strong> (<em>Woonzorgcentrum De Linde</em>). Reageer op non-verbale signalen, pas feedbackregels toe en maak een haalbare werkafspraak.</p>
+        <div class="case-bar">
+          <div><span class="badge badge-w4">B1-K3-W3 (p. 15–16) · Coacht werkbegeleiders</span></div>
+          <div class="case-pills" role="group" aria-label="Kies oefencasus">
+            ${CASES.map((cs, i) => `
+              <button type="button" class="case-btn ${i === state.caseIdx ? 'is-active' : ''}" data-switch-case="${i}" aria-pressed="${i === state.caseIdx}">${cs.label}</button>
+            `).join('')}
           </div>
         </div>
 
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Oefening 4 · Werkbegeleider coachen</h2>
+            <p class="card-desc">Voer het gesprek met <strong>${c.mentorName}</strong> (${c.mentorRole}). ${c.introDesc}</p>
+          </div>
+        </div>
+
+        ${state.showHint ? `<div class="hint-box" role="note"><strong>Hint:</strong> ${escHtml(hintText)}</div>` : ''}
+
         ${!state.completed ? `
-          <div class="workspace-split">
+          <div class="workspace-split" style="margin-top:10px;">
             <div class="workspace-left">
               <div class="svg-stage">${svgRoom()}</div>
-              <div class="evidence-paper tone-w4 ${state.stepAnim ? 'anim-fade' : ''}">
-                <div class="evidence-paper-meta">
-                  <span class="badge badge-w4">${ph.step}</span>
-                </div>
-                <p class="evidence-quote"><strong>Nadia:</strong> ${ph.nadiaSays}</p>
-                <p class="nonverbal-line">${ICONS.eye} <span>${ph.nonverbal}</span></p>
-              </div>
+              ${leftQuote}
             </div>
-
             <div class="workspace-right">
-              <div class="step-section">
-                <h3 class="step-section-title">Hoe reageer jij als praktijkopleider?</h3>
-                <div class="choice-list">
-                  ${ph.options.map((o, idx) => `
-                    <button type="button" class="choice-btn ${state.phaseDone && o.ok ? 'is-correct' : ''} ${state.wrongId === o.id ? 'is-wrong anim-shake' : ''}"
-                      data-pick="${o.id}" ${state.phaseDone ? 'disabled' : ''}>
-                      <span class="choice-key">${String.fromCharCode(65 + idx)}</span>
-                      <span>${o.text}</span>
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
+              ${rightPanel}
 
               ${state.feedback ? `
-                <div class="feedback-box feedback-${state.feedback.type} ${state.feedback.type === 'err' ? 'anim-shake' : 'anim-fade'}" role="status" aria-live="polite">
-                  <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : '✕'}</span>
+                <div class="feedback-box feedback-${state.feedback.type} ${state.feedback.type === 'err' ? 'anim-shake' : ''}" role="status" aria-live="polite">
+                  <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : (state.feedback.type === 'err' ? '✕' : '!')}</span>
                   <div class="feedback-body">
                     <strong>${escHtml(state.feedback.title)}</strong>
                     <p>${escHtml(state.feedback.text)}</p>
@@ -1683,23 +2322,42 @@ function mountExercise4(root, opts) {
                 </div>
               ` : ''}
 
-              ${state.phaseDone && state.idx < PHASES.length - 1 ? `
-                <div class="action-row">
-                  <span></span>
-                  <button type="button" class="btn-primary" data-action="next">Volgende gespreksfase →</button>
-                </div>
-              ` : ''}
+              <div class="action-row">
+                ${(state.phase === 1 && state.phase1Done && state.wrongId) || (state.phase === 2 && state.phase2Answered && !state.objectionAddressed)
+                  ? `<button type="button" class="btn-secondary" data-action="retry-phase">Herstel reactie</button>`
+                  : (state.phase === 4 && !state.objectionAddressed
+                      ? `<button type="button" class="btn-secondary" data-action="fix-objection">← Terug naar bezwaar (Fase 2)</button>`
+                      : '<span></span>')
+                }
+                ${state.phase === 1 && state.phase1Done
+                  ? `<button type="button" class="btn-primary" data-action="next">Hoor reactie ${c.mentorName.split(' ')[0]} →</button>`
+                  : (state.phase === 2 && state.phase2Answered
+                      ? `<button type="button" class="btn-primary" data-action="next">${state.objectionAddressed ? (state.phase3Done ? 'Terug naar werkafspraak (Fase 4) →' : 'Door naar feedback (Fase 3) →') : 'Ga toch door (bezwaar blijft open) →'}</button>`
+                      : (state.phase === 3 && state.phase3Done
+                          ? `<button type="button" class="btn-primary" data-action="next">Naar werkafspraak (Fase 4) →</button>`
+                          : (state.phase === 4
+                              ? `<button type="button" class="btn-primary" data-action="submit-ag">Leg werkafspraak vast</button>`
+                              : '')))
+                }
+              </div>
             </div>
           </div>
         ` : `
-          <div class="svg-stage" style="max-width:560px;margin:0 auto 14px;">${svgRoom()}</div>
+          <div class="svg-stage" style="max-width:560px;margin:10px auto 14px;">${svgRoom()}</div>
           <div class="feedback-box feedback-ok anim-pop" role="status">
             <span class="feedback-icon" aria-hidden="true">✓</span>
             <div class="feedback-body">
-              <strong>Oefening 4 voltooid — Coachingsafsprakenkaart Nadia Bakker gereed!</strong>
-              <p>Je hebt het gesprek op maat gevoerd en samen een haalbare werkafspraak gemaakt. Aantal fouten: ${state.errors}.</p>
+              <strong>${escHtml(state.feedback.title)}</strong>
+              <p>${escHtml(state.feedback.text)}</p>
               <div class="summary-list">
-                ${state.agreements.map(a => `<div class="summary-item"><span>✓</span><span>${a}</span></div>`).join('')}
+                <div class="summary-item"><span>✓</span><span><strong>Moment:</strong> ${escHtml(c.agreementFields.moment.find(x => x.id === state.ag.moment).label)}</span></div>
+                <div class="summary-item"><span>✓</span><span><strong>Rol begeleider:</strong> ${escHtml(c.agreementFields.role.find(x => x.id === state.ag.role).label)}</span></div>
+                <div class="summary-item"><span>✓</span><span><strong>Evaluatie:</strong> ${escHtml(c.agreementFields.eval.find(x => x.id === state.ag.eval).label)}</span></div>
+                <div class="summary-item"><span>✓</span><span><strong>Opvolging:</strong> ${escHtml(c.agreementFields.followup.find(x => x.id === state.ag.followup).label)}</span></div>
+              </div>
+              <div class="action-row">
+                <span></span>
+                <button type="button" class="btn-primary" data-action="other-case">Oefen andere casus →</button>
               </div>
             </div>
           </div>
@@ -1712,21 +2370,60 @@ function mountExercise4(root, opts) {
     animateSvgClimate(root, prevTrust, state.trust);
     prevTrust = state.trust;
 
-    root.querySelector('[data-action="reset"]').addEventListener('click', () => reset('[data-pick="a"]'));
-    root.querySelectorAll('[data-pick]').forEach(btn => btn.addEventListener('click', () => pick(btn.getAttribute('data-pick'))));
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => loadCase(state.caseIdx, '[data-p1="a"]'));
+    root.querySelector('[data-toggle-hint]').addEventListener('click', () => { state.showHint = !state.showHint; render('[data-toggle-hint]'); });
+    root.querySelectorAll('[data-switch-case]').forEach(b => b.addEventListener('click', () => loadCase(Number(b.getAttribute('data-switch-case')), '[data-p1="a"]')));
+
+    root.querySelectorAll('[data-p1]').forEach(b => b.addEventListener('click', () => pickPhase1(b.getAttribute('data-p1'))));
+    root.querySelectorAll('[data-p2]').forEach(b => b.addEventListener('click', () => pickPhase2(b.getAttribute('data-p2'))));
+    root.querySelectorAll('[data-p3]').forEach(b => b.addEventListener('click', () => pickPhase3(b.getAttribute('data-p3'))));
+    root.querySelectorAll('[data-ag]').forEach(sel => sel.addEventListener('change', e => {
+      state.ag[sel.getAttribute('data-ag')] = e.target.value;
+      render('#' + sel.id);
+    }));
+
+    const retry = root.querySelector('[data-action="retry-phase"]');
+    if (retry) retry.addEventListener('click', () => {
+      state.wrongId = null;
+      state.feedback = null;
+      if (state.phase === 1) state.phase1Done = false;
+      if (state.phase === 2) state.phase2Answered = false;
+      render(state.phase === 1 ? '[data-p1="a"]' : '[data-p2="a"]');
+    });
+    const fixObj = root.querySelector('[data-action="fix-objection"]');
+    if (fixObj) fixObj.addEventListener('click', () => {
+      state.phase = 2;
+      state.phase2Answered = false;
+      state.wrongId = null;
+      state.feedback = null;
+      state.stepAnim = true;
+      render('[data-p2="a"]');
+    });
     const nxt = root.querySelector('[data-action="next"]');
-    if (nxt) nxt.addEventListener('click', nextPhase);
+    if (nxt) nxt.addEventListener('click', () => {
+      if (state.phase === 2 && state.objectionAddressed && state.phase3Done) {
+        state.phase = 4;
+        state.trust = Math.max(state.trust, 84);
+        state.mood = 'open';
+      } else {
+        state.phase++;
+      }
+      state.wrongId = null;
+      state.feedback = null;
+      state.stepAnim = true;
+      render(state.phase === 2 ? '[data-p2="a"]' : (state.phase === 3 ? '[data-p3="a"]' : '#ag-moment'));
+    });
+    const subAg = root.querySelector('[data-action="submit-ag"]');
+    if (subAg) subAg.addEventListener('click', submitAgreement);
+    const oc = root.querySelector('[data-action="other-case"]');
+    if (oc) oc.addEventListener('click', () => loadCase((state.caseIdx + 1) % CASES.length, '[data-p1="a"]'));
 
     bindArrowKeys(root);
     restoreFocus(root, focusSel);
   }
 
-  reset();
+  loadCase(0);
 }
-
-/* =========================================================================
-   OEFENING 5 — Afsluitende praktijkopdracht (integraal, certificaat >= 80%)
-   ========================================================================= */
 
 
     document.addEventListener('DOMContentLoaded', () => {

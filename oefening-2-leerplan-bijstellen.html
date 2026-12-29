@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 2 · Individueel leerplan bijstellen — MBO College West</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  
+  
   <style>
 :root {
   --text: #36404D;
@@ -1066,6 +1066,183 @@ body.is-embed .evidence-quote { font-size: 0.88rem; }
 body.is-embed .action-row { margin-top: 4px; }
 body.is-embed .action-row button { min-height: 40px; padding: 6px 13px; }
 
+
+/* ===== H33: Compacte bouwstenen, rooster-stepper, hint-box, casus-switcher ===== */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.case-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.case-btn:hover { background: var(--bg); }
+.case-btn.is-active {
+  background: var(--text);
+  color: #FFFFFF;
+  border-color: var(--text);
+}
+.hint-box {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid var(--text-muted);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.shift-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border-strong);
+}
+.shift-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-mini-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+.step-mini-btn:hover:not(:disabled) { background: var(--bg); border-color: var(--text); }
+.shift-readout {
+  min-width: 118px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.builder-field {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+}
+.builder-field label, .builder-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.builder-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.builder-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.goal-preview {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w4);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.92rem;
+}
+.goal-preview.needs-adjust {
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+.goal-preview.is-valid {
+  border-left-color: var(--ok);
+  background: var(--ok-bg);
+}
+.objection-banner {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.compact-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.compact-slot-btn {
+  min-height: 78px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  font-size: 0.84rem;
+}
+.compact-slot-btn:hover:not(:disabled) { border-color: var(--w5); background: #F6F9FF; }
+.compact-slot-btn.selected {
+  border-color: var(--w5);
+  background: var(--w5-bg);
+  box-shadow: inset 0 0 0 1px var(--w5);
+}
+.compact-slot-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.compact-slot-btn.is-wrong { border-color: var(--err); background: var(--err-bg); }
+
+@media (max-width: 720px) {
+  .builder-grid, .compact-slot-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .case-bar { margin-bottom: 6px; }
+body.is-embed .shift-control { padding: 7px 10px; }
+body.is-embed .builder-field { padding: 8px 9px; }
+body.is-embed .builder-select { min-height: 36px; font-size: 0.83rem; }
+body.is-embed .hint-box { padding: 7px 10px; font-size: 0.82rem; }
+@media print {
+  .cert-shell, .anim-pop, .anim-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
 /* Print styles for certificate */
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
@@ -1395,81 +1572,77 @@ function bindArrowKeys(root) {
    ========================================================================= */
 function mountExercise2(root, opts) {
   activeExerciseContext = 2;
-  const DIAG_OPTS = [
-    { id: 'meetbaar', label: 'Niet meetbaar (SMART)' },
-    { id: 'uitvoerbaar', label: 'Niet uitvoerbaar in De Linde' },
-    { id: 'veilig', label: 'Onveilig / nog niet haalbaar' },
-    { id: 'voortgang', label: 'Geen voortgangs- & reflectieborging' }
-  ];
-
-  // Alle opties bewust gelijkwaardig in lengte en serieuze toon (geen lengte-bias!)
-  const ITEMS = [
+  const CASES = [
     {
-      id: 'comm',
-      area: '1. Communicatie met bewoners',
-      current: '“Ik wil tijdens mijn stage op afdeling Wilg gewoon beter communiceren met alle bewoners.”',
-      highlight: 'gewoon beter communiceren',
-      signal: 'Signaal werkbegeleider Roos: het doel is te algemeen geformuleerd om objectief te kunnen bepalen wanneer Samira het beheerst.',
-      correctDiag: 'meetbaar',
-      diagHint: 'Let op het knelpunt: het doel is wel haalbaar en veilig, maar “beter communiceren” maakt niet meetbaar welk gedrag getoetst wordt.',
-      options: [
-        { id: 'a', text: 'Samira spreekt elke dienst minstens een kwartier op een vriendelijke, rustige en geduldige toon met de bewoners op afdeling Wilg.', ok: false,
-          err: 'Gevolg: “vriendelijk en rustig” blijft een subjectieve indruk zonder objectief meetinstrument. Herstel: benoem concreet gesprekgedrag, aantal momenten en observatie.' },
-        { id: 'b', text: 'In week 8 voert Samira 3 geplande bewoner-gesprekken met luistertechnieken (LSD), geobserveerd door Roos met het observatieformulier.', ok: true,
-          okMsg: 'Sterk SMART bijgesteld: het gedrag, het aantal momenten, de week én het meetinstrument zijn scherp vastgelegd.' },
-        { id: 'c', text: 'Samira rondt communicatie versneld af op basis van de positieve eerste indruk van het team, zodat zij meer tijd overhoudt voor verzorging.', ok: false,
-          err: 'Gevolg: je slaat een verplichte opleidingseis over zonder onderbouwde praktijktoetsing. Herstel: behoud de opleidingseis en maak deze meetbaar.' }
+      id: 'samira',
+      label: 'Casus A · Samira (Wilg)',
+      student: 'Samira El-Haddad',
+      level: 'BOL niv. 3 · Afdeling Wilg (Dagbesteding & Welzijn)',
+      intake: 'Conceptnotitie Samira: “Ik wil deze periode groeien in het contact met bewoners op Wilg.” Roosterregel De Linde: per 2 praktijkdiensten is er ruimte voor 1 begeleide oefenkans.',
+      startShifts: 3,
+      reducedShifts: 1,
+      minCount: 2,
+      hint: 'Een toetsbaar en haalbaar leerdoel bevat concreet gedrag dat past bij afdeling Wilg, een haalbaar aantal binnen het beschikbare dienstenrooster, een vaste termijn en een ondertekend bewijsstuk.',
+      actions: [
+        { id: 'vriendelijk', label: 'Vriendelijk en betrokken contact onderhouden met bewoners', valid: false, reason: 'Handeling: “vriendelijk contact” is te algemeen en niet objectief observeerbaar.' },
+        { id: 'lsd', label: 'Gepland bewoner-gesprek voeren met luistertechnieken (LSD)', valid: true },
+        { id: 'medicatie', label: 'Zelfstandig hoog-risicomedicatie aanpassen in de avonddienst', valid: false, reason: 'Handeling: past niet bij niveau/bevoegdheid en wijkt af van het leerplaatsprofiel van Wilg.' },
+        { id: 'overdracht', label: 'Verpleegkundige dienstoverdracht voorzitten op een PG-unit', valid: false, reason: 'Handeling: deze taak hoort bij een complexe PG-afdeling, niet bij Samira’s leerplaats op Wilg.' }
+      ],
+      counts: [
+        { id: 'vaag', label: 'Regelmatig', num: null },
+        { id: '1', label: '1 keer', num: 1 },
+        { id: '2', label: '2 keer', num: 2 },
+        { id: '4', label: '4 keer', num: 4 },
+        { id: '8', label: '8 keer', num: 8 }
+      ],
+      terms: [
+        { id: 'vaag', label: 'Ergens tijdens de stage', weeks: null },
+        { id: '2w', label: 'Binnen 2 weken', weeks: 2 },
+        { id: '4w', label: 'Binnen 4 weken', weeks: 4 },
+        { id: '8w', label: 'Binnen 8 weken', weeks: 8 }
+      ],
+      evidences: [
+        { id: 'indruk', label: 'Algemene mondelinge indruk van collega’s achteraf', valid: false, reason: 'Bewijs: een algemene mondelinge indruk is subjectief en niet herleidbaar vastgelegd.' },
+        { id: 'obs', label: 'Observatieformulier met feedback en paraaf begeleider', valid: true },
+        { id: 'log', label: 'Korte eigen aantekening zonder datum of paraaf', valid: false, reason: 'Bewijs: zonder datum en paraaf van de werkbegeleider mist de authenticiteit.' },
+        { id: 'uren', label: 'Alleen aanwezigheidsuren op de dienstenlijst', valid: false, reason: 'Bewijs: aanwezigheid toont niet aan dat het leerdoel inhoudelijk is behaald.' }
       ]
     },
     {
-      id: 'groep',
-      area: '2. Groepsactiviteiten (verbouwing Wilg)',
-      current: '“Wekelijks een grote zaalactiviteit voor 30 bewoners organiseren en begeleiden op afdeling Wilg.”',
-      highlight: 'grote zaalactiviteit voor 30 bewoners',
-      signal: 'Signaal De Linde: door een geplande verbouwing is de grote recreatiezaal van Wilg de komende 8 weken buiten gebruik.',
-      correctDiag: 'uitvoerbaar',
-      diagHint: 'Het doel is op zich concreet en veilig, maar kan door de verbouwing binnen De Linde tijdelijk niet worden uitgevoerd.',
-      options: [
-        { id: 'a', text: 'Het oorspronkelijke doel blijft staan tot na de verbouwing; Samira werkt intussen alleen aan schriftelijke theorieopdrachten uit school.', ok: false,
-          err: 'Gevolg: Samira kan de praktijkopdracht niet binnen haar stageperiode uitvoeren en loopt vertraging op. Herstel: zoek een uitvoerbaar alternatief op een andere afdeling.' },
-        { id: 'b', text: 'De opleidingseis groepsbegeleiding wordt voor deze stageperiode geschrapt en vervangen door twee extra individuele bewoner-gesprekken.', ok: false,
-          err: 'Gevolg: individuele gesprekken dekken de opleidingseis voor groepsbegeleiding niet. Herstel: behoud de opleidingseis maar schaal de leersituatie passend aan.' },
-        { id: 'c', text: 'In overleg met afdeling Esdoorn bereidt Samira 2 kleinschalige huiskameractiviteiten (6–8 bewoners) voor en voert deze uit in week 6 en 9.', ok: true,
-          okMsg: 'Goed afgestemd! De leeractiviteit is direct uitvoerbaar binnen De Linde én dekt de opleidingseis volledig.' }
-      ]
-    },
-    {
-      id: 'med',
-      area: '3. Medicatieveiligheid',
-      current: '“In week 4 zelfstandig complexe medicatie uitzetten en toedienen op de avonddienst zonder toezicht.”',
-      highlight: 'zelfstandig complexe medicatie uitzetten en toedienen op de avonddienst zonder toezicht',
-      signal: 'Signaal protocol De Linde: beginnende stagiairs mogen pas zelfstandig medicatie toedienen na getoetste bekwaamheid onder toezicht.',
-      correctDiag: 'veilig',
-      diagHint: 'Zelfstandig zonder toezicht in week 4 botst met het bekwaamheidsprotocol en brengt de cliëntveiligheid in gevaar.',
-      options: [
-        { id: 'a', text: 'Samira oefent eerst dubbele controle onder direct toezicht van een bevoegde begeleider en tekent het protocol af vóór zelfstandige uitvoering.', ok: true,
-          okMsg: 'Veilig en realistisch: de opbouw respecteert bekwaamheid, protocol en cliëntveiligheid.' },
-        { id: 'b', text: 'Samira deelt tijdens een rustige avonddienst alvast zelfstandig de medicatie uit op één gang, terwijl de werkbegeleider achteraf controleert.', ok: false,
-          err: 'Gevolg: controle achteraf voorkomt geen toedieningsfouten en is strijdig met het veiligheidsprotocol. Herstel: start altijd onder direct toezicht.' },
-        { id: 'c', text: 'Samira laat het onderwerp medicatie de volledige stageperiode rusten en bekijkt alleen de digitale e-learningmodules vanuit huis.', ok: false,
-          err: 'Gevolg: te passief — Samira doet geen begeleide praktijkervaring op met het protocol. Herstel: bouw veilige, begeleide oefenstappen in.' }
-      ]
-    },
-    {
-      id: 'refl',
-      area: '4. Voortgang & reflectie (B1-K2-W3)',
-      current: '“Aan het einde van mijn stage kijk ik in één kort eindgesprek terug op hoe het is gegaan.”',
-      highlight: 'één kort eindgesprek',
-      signal: 'Signaal opleiding: tijdens het leertraject zijn periodieke reflecties, voortgangsgesprekken en objectieve dossierregistratie vereist.',
-      correctDiag: 'voortgang',
-      diagHint: 'Pas aan het eind terugkijken geeft geen zicht op tussentijdse ontwikkeling, reflectie en tijdige bijsturing (B1-K2-W3).',
-      options: [
-        { id: 'a', text: 'De werkbegeleider noteert wekelijks zelf een kort cijfer in het eigen logboek en deelt de samenvatting pas bij het eindgesprek met Samira.', ok: false,
-          err: 'Gevolg: Samira wordt niet uitgenodigd tot zelfreflectie en hoort te laat waar bijsturing nodig is. Herstel: plan periodieke gesprekken met reflectie.' },
-        { id: 'b', text: 'Elke 3 weken bereidt Samira een korte STARR-reflectie voor, bespreekt die in het voortgangsgesprek en legt afspraken vast in het dossier.', ok: true,
-          okMsg: 'Volledig conform B1-K2-W2 en W3: gerichte reflectie, tijdige bijsturing en zorgvuldige registratie.' },
-        { id: 'c', text: 'Samira en haar werkbegeleider praten elke week informeel na op de gang zonder verslaglegging, zodat het gesprek laagdrempelig blijft.', ok: false,
-          err: 'Gevolg: bevindingen en leerplanwijzigingen zijn niet herleidbaar vastgelegd volgens procedure (B1-K2-W3). Herstel: leg kernafspraken bondig vast.' }
+      id: 'noah',
+      label: 'Casus B · Noah (Esdoorn)',
+      student: 'Noah Koster',
+      level: 'BBL niv. 4 · Afdeling Esdoorn (Somatiek & Huiskamer)',
+      intake: 'Conceptnotitie Noah: “Ik wil sterker worden in het begeleiden van groepsmomenten op Esdoorn.” Roosterregel De Linde: per 2 praktijkdiensten is er ruimte voor 1 begeleide groepsactiviteit.',
+      startShifts: 4,
+      reducedShifts: 1,
+      minCount: 2,
+      hint: 'Stem de handeling af op afdeling Esdoorn (kleinschalige huiskameractiviteit), reken uit hoeveel begeleide kansen er passen in het huidige rooster en kies een objectief, ondertekend bewijsstuk.',
+      actions: [
+        { id: 'zaal', label: 'Grote zaalactiviteit voor 35 bewoners leiden in dichte zaal', valid: false, reason: 'Handeling: niet uitvoerbaar op Esdoorn omdat grote zaalactiviteiten buiten de afdelingsmogelijkheden vallen.' },
+        { id: 'sfeer', label: 'Een gezellige en positieve sfeer bevorderen in de huiskamer', valid: false, reason: 'Handeling: “gezellige sfeer” is niet concreet en niet objectief toetsbaar.' },
+        { id: 'huiskamer', label: 'Huiskameractiviteit voor 6–8 bewoners voorbereiden en leiden', valid: true },
+        { id: 'rooster', label: 'Volledig afdelingsrooster voor alle vaste medewerkers opstellen', valid: false, reason: 'Handeling: valt buiten Noah’s leerdoel rond groepsbegeleiding en buiten zijn rol als stagiair.' }
+      ],
+      counts: [
+        { id: 'vaag', label: 'Zo vaak als lukt', num: null },
+        { id: '1', label: '1 keer', num: 1 },
+        { id: '2', label: '2 keer', num: 2 },
+        { id: '5', label: '5 keer', num: 5 },
+        { id: '8', label: '8 keer', num: 8 }
+      ],
+      terms: [
+        { id: 'vaag', label: 'Voor het einde van het jaar', weeks: null },
+        { id: '2w', label: 'Binnen 2 weken', weeks: 2 },
+        { id: '4w', label: 'Binnen 4 weken', weeks: 4 },
+        { id: '8w', label: 'Binnen 8 weken', weeks: 8 }
+      ],
+      evidences: [
+        { id: 'app', label: 'Informeel bedankberichtje in de afdelingsapp', valid: false, reason: 'Bewijs: een los appbericht voldoet niet aan de dossier- en beoordelingseisen.' },
+        { id: 'starr_paraaf', label: 'STARR-verslag met ondertekende observatie werkbegeleider', valid: true },
+        { id: 'foto', label: 'Sfeerfoto van de huiskamer zonder evaluatieverslag', valid: false, reason: 'Bewijs: een foto laat geen beroepshandelen of leerontwikkeling zien.' },
+        { id: 'mondeling', label: 'Kort nagesprek op de gang zonder schriftelijke registratie', valid: false, reason: 'Bewijs: zonder registratie is de voortgang niet betrouwbaar te bewaken (B1-K2-W3).' }
       ]
     }
   ];
@@ -1477,243 +1650,397 @@ function mountExercise2(root, opts) {
   let state = {};
   let prevPct = 0;
 
-  function reset(focusSel) {
+  function loadCase(caseIdx, focusSel) {
+    const c = CASES[caseIdx];
     prevPct = 0;
-    state = { idx: 0, diagnosed: {}, solved: {}, errors: 0, feedback: null, wrongDiag: null, wrongOpt: null, stepAnim: true, completed: false };
+    state = {
+      caseIdx,
+      shiftsPerWeek: c.startShifts,
+      actionId: '',
+      countId: '',
+      termId: '',
+      evidenceId: '',
+      savedGoal: null,       // { actionId, countId, termId, evidenceId, shiftsAtSave }
+      needsRebalance: false, // true zodra opgeslagen doel door dienstenkrimp onhaalbaar werd
+      rebalancedOnce: false, // true nadat een verlaagd rooster opnieuw haalbaar is bijgesteld
+      showHint: false,
+      errors: 0,
+      feedback: null,
+      lastCheckOk: false,
+      completed: false
+    };
     render(focusSel);
   }
 
-  function progressPct() {
-    const diagN = Object.keys(state.diagnosed).length;
-    const solN = Object.keys(state.solved).length;
-    return Math.round(((diagN + solN) / (ITEMS.length * 2)) * 100);
+  function currentCase() { return CASES[state.caseIdx]; }
+
+  function calcMaxChances(shiftsPerWeek, weeks) {
+    if (!weeks) return 0;
+    return Math.floor((shiftsPerWeek * weeks) / 2);
   }
 
-  function svgPlan() {
-    const labels = ['Communicatie', 'Groepsactiviteit', 'Medicatieveilig', 'Reflectie & W3'];
-    const crits = ['Meetbaar', 'Uitvoerbaar', 'Veilig/haalbaar', 'Voortgang W3'];
-    const solvedCount = Object.keys(state.solved).length;
+  function evaluateGoal(c, aId, cntId, tId, eId, shiftsPerWeek) {
+    const issues = [];
+    const a = c.actions.find(x => x.id === aId);
+    const cnt = c.counts.find(x => x.id === cntId);
+    const t = c.terms.find(x => x.id === tId);
+    const e = c.evidences.find(x => x.id === eId);
+
+    if (!a || !cnt || !t || !e) {
+      return { ok: false, incomplete: true, issues: ['Kies alle 4 bouwstenen (handeling, aantal, termijn en bewijs) voordat je toetst.'] };
+    }
+    if (!a.valid) issues.push(a.reason);
+    if (cnt.num === null) {
+      issues.push('Aantal: “' + cnt.label + '” is niet meetbaar. Kies een concreet aantal.');
+    } else if (cnt.num < c.minCount) {
+      issues.push('Aantal: 1 keer is te weinig om consistente beheersing aan te tonen (minimaal ' + c.minCount + ' keer).');
+    }
+    if (t.weeks === null) {
+      issues.push('Termijn: “' + t.label + '” is niet tijdgebonden. Kies een concrete termijn in weken.');
+    }
+    if (!e.valid) issues.push(e.reason);
+
+    const maxChances = calcMaxChances(shiftsPerWeek, t.weeks);
+    let feasible = true;
+    if (cnt.num !== null && t.weeks !== null && cnt.num > maxChances) {
+      feasible = false;
+      issues.push(`Haalbaarheid (${shiftsPerWeek} diensten/wk × ${t.weeks} wk = ${shiftsPerWeek * t.weeks} diensten): er zijn maximaal ${maxChances} begeleide oefenkansen, terwijl je doel ${cnt.num} keer vraagt. Verlaag het aantal of verruim de termijn.`);
+    }
+
+    return {
+      ok: issues.length === 0,
+      incomplete: false,
+      feasible,
+      maxChances,
+      issues,
+      a, cnt, t, e
+    };
+  }
+
+  function changeShifts(delta) {
+    const c = currentCase();
+    const next = Math.max(1, Math.min(5, state.shiftsPerWeek + delta));
+    if (next === state.shiftsPerWeek) return;
+    state.shiftsPerWeek = next;
+
+    // Hertest-kern: als er al een goedgekeurd leerdoel lag, toets dit DIRECT opnieuw tegen de nieuwe diensten!
+    if (state.savedGoal) {
+      const recheck = evaluateGoal(
+        c,
+        state.savedGoal.actionId,
+        state.savedGoal.countId,
+        state.savedGoal.termId,
+        state.savedGoal.evidenceId,
+        state.shiftsPerWeek
+      );
+      if (!recheck.ok) {
+        state.needsRebalance = true;
+        state.lastCheckOk = false;
+        state.completed = false;
+        state.feedback = {
+          type: 'warn',
+          title: `Rooster gewijzigd naar ${state.shiftsPerWeek} dienst(en)/wk — bijstelling vereist!`,
+          text: recheck.issues.join(' ')
+        };
+        SoundFX.err();
+      } else if (state.needsRebalance) {
+        state.needsRebalance = false;
+        state.feedback = {
+          type: 'ok',
+          title: `Bij ${state.shiftsPerWeek} diensten/wk past het leerdoel weer in het rooster`,
+          text: 'Controleer en leg het doel vast of test een krappere bezetting.'
+        };
+      }
+    }
+    render(delta < 0 ? '[data-shift-dec]' : '[data-shift-inc]');
+  }
+
+  function triggerRoosterKrimp() {
+    const c = currentCase();
+    if (state.shiftsPerWeek > c.reducedShifts) {
+      changeShifts(c.reducedShifts - state.shiftsPerWeek);
+    }
+  }
+
+  function submitGoal() {
+    const c = currentCase();
+    const res = evaluateGoal(c, state.actionId, state.countId, state.termId, state.evidenceId, state.shiftsPerWeek);
+    if (res.incomplete) {
+      state.feedback = { type: 'warn', title: 'Stel eerst alle 4 bouwstenen samen', text: res.issues[0] };
+      render('[data-action="submit"]');
+      return;
+    }
+    if (res.ok) {
+      const wasRebalancing = state.needsRebalance || (state.savedGoal && state.shiftsPerWeek < c.startShifts);
+      state.savedGoal = {
+        actionId: state.actionId,
+        countId: state.countId,
+        termId: state.termId,
+        evidenceId: state.evidenceId,
+        shiftsAtSave: state.shiftsPerWeek
+      };
+      state.lastCheckOk = true;
+      state.needsRebalance = false;
+      if (wasRebalancing) {
+        state.rebalancedOnce = true;
+        state.completed = true;
+        state.feedback = {
+          type: 'ok',
+          title: 'Leerdoel opnieuw haalbaar bijgesteld en vastgelegd!',
+          text: `Ook bij ${state.shiftsPerWeek} dienst(en)/week blijft het leerdoel SMART, uitvoerbaar (${res.cnt.num}× binnen max. ${res.maxChances} kansen) en objectief toetsbaar.`
+        };
+        SoundFX.win();
+        if (opts && opts.onComplete) opts.onComplete(2, { errors: state.errors, caseId: c.id });
+      } else {
+        state.feedback = {
+          type: 'ok',
+          title: 'Meetbaar leerdoel vastgelegd! Test nu een roosterwijziging.',
+          text: `Bij ${state.shiftsPerWeek} diensten/week zijn er maximaal ${res.maxChances} begeleide kansen (${res.cnt.num}× past). Verlaag nu de beschikbare diensten op het roosterbord (of klik “Simuleer dienstenkrimp”) om het doel bij te stellen.`
+        };
+        SoundFX.ok();
+      }
+      render('[data-action="simulate-drop"], [data-action="reset"]');
+    } else {
+      state.errors++;
+      state.lastCheckOk = false;
+      state.feedback = {
+        type: 'err',
+        title: 'Leerdoel voldoet nog niet — herstel de bouwstenen',
+        text: res.issues.join(' ')
+      };
+      SoundFX.err();
+      render('[data-action="submit"]');
+    }
+  }
+
+  function svgBoard() {
+    const c = currentCase();
+    const tObj = c.terms.find(x => x.id === state.termId);
+    const cntObj = c.counts.find(x => x.id === state.countId);
+    const weeks = tObj && tObj.weeks ? tObj.weeks : 4;
+    const totalShifts = state.shiftsPerWeek * weeks;
+    const maxChances = calcMaxChances(state.shiftsPerWeek, weeks);
+    const reqNum = cntObj && cntObj.num ? cntObj.num : 0;
+    const barMax = Math.max(8, maxChances, reqNum);
+    const capW = Math.round((maxChances / barMax) * 210);
+    const reqW = Math.round((reqNum / barMax) * 210);
+    const overCap = reqNum > 0 && reqNum > maxChances;
+
+    const statusFill = state.needsRebalance ? '#FEF6E5' : (state.completed ? '#EAF6EF' : (state.lastCheckOk ? '#EAF6EF' : '#FFFFFF'));
+    const statusStroke = state.needsRebalance ? '#E2B354' : (state.completed || state.lastCheckOk ? '#146C43' : '#CBD5E1');
+    const statusLabel = state.needsRebalance
+      ? '▲ BIJSTELLING VEREIST (ROOSTER TE KRAP)'
+      : (state.completed ? '✓ BIJGESTELD & HAALBAAR NA KRIMP' : (state.lastCheckOk ? '✓ VASTGELEGD (TEST NU DIENSTENKRIMP)' : 'CONCEPT — STEL 4 BOUWSTENEN SAMEN'));
+    const statusColor = state.needsRebalance ? '#8F4F00' : (state.completed || state.lastCheckOk ? '#146C43' : '#526071');
+
     return `
-    <svg viewBox="0 0 540 245" role="img" aria-label="Individueel leerplanbord van Samira El-Haddad">
-      <rect x="4" y="4" width="532" height="237" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <svg viewBox="0 0 540 232" role="img" aria-label="Leerplan- en dienstenbord Woonzorgcentrum De Linde">
+      <rect x="4" y="4" width="532" height="224" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
       <rect x="4" y="4" width="532" height="36" rx="12" fill="#36404D"/>
       <rect x="4" y="28" width="532" height="12" fill="#36404D"/>
-      <text x="18" y="27" fill="#FFFFFF" font-size="12.5" font-weight="700">LEERPLAN · SAMIRA EL-HADDAD (DE LINDE)</text>
-      <text x="522" y="27" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-weight="600">${solvedCount}/4 SMART</text>
+      <text x="18" y="27" fill="#FFFFFF" font-size="12.2" font-weight="700">LEERPLAN &amp; DIENSTENROOSTER · ${escHtml(c.student.toUpperCase())}</text>
+      <text x="522" y="27" text-anchor="end" fill="#E2E8F0" font-size="11.2" font-weight="600">${state.shiftsPerWeek} ${state.shiftsPerWeek === 1 ? 'dienst' : 'diensten'}/wk</text>
 
-      ${ITEMS.map((it, i) => {
-        const col = i % 2;
-        const row = Math.floor(i / 2);
-        const x = 16 + col * 258;
-        const y = 52 + row * 72;
-        const ok = !!state.solved[it.id];
-        const diag = !!state.diagnosed[it.id];
-        const act = !state.completed && state.idx === i;
-        const statusTxt = ok ? '✓ SMART bijgesteld' : (diag ? '● Knelpunt herkend — stel bij' : (act ? '1. Inspecteer knelpunt' : '▲ Nog te controleren'));
-        const badgeBg = ok ? '#146C43' : (diag ? '#0F766E' : (act ? '#1E40AF' : '#FEF6E5'));
-        const badgeFg = (ok || diag || act) ? '#FFFFFF' : '#8F4F00';
+      <!-- Linker paneel: Roostercapaciteit -->
+      <rect x="16" y="50" width="244" height="114" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="28" y="70" fill="#36404D" font-size="11.5" font-weight="700">BESCHIKBARE DIENSTEN (DE LINDE)</text>
+      <text x="28" y="88" fill="#526071" font-size="10.8">${state.shiftsPerWeek} ${state.shiftsPerWeek === 1 ? 'dienst' : 'diensten'}/wk × ${weeks} wk = ${totalShifts} diensten</text>
+      <text x="28" y="106" fill="#0F766E" font-size="11" font-weight="700">Max. begeleide kansen: ${maxChances} (1 per 2 diensten)</text>
+      <rect x="28" y="116" width="210" height="11" rx="5.5" fill="#E2E8F0"/>
+      <rect class="svg-smooth-bar" x="28" y="116" width="${capW}" height="11" rx="5.5" fill="#0F766E"/>
+      <text x="28" y="143" fill="${overCap ? '#7C2D12' : '#526071'}" font-size="10.5" font-weight="700">Gevraagd: ${reqNum ? reqNum + '×' : 'nog kiezen'}${overCap ? ' (past niet!)' : ''}</text>
+      <rect x="28" y="148" width="210" height="8" rx="4" fill="#E2E8F0"/>
+      <rect class="svg-smooth-bar" x="28" y="148" width="${reqW}" height="8" rx="4" fill="${overCap ? '#7C2D12' : '#1E40AF'}"/>
+
+      <!-- Rechter paneel: 4 bouwstenen status -->
+      <rect x="272" y="50" width="252" height="114" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="284" y="70" fill="#36404D" font-size="11.5" font-weight="700">4 BOUWSTENEN LEERDOEL</text>
+      ${[
+        { label: '1. Handeling', filled: !!state.actionId },
+        { label: '2. Aantal', filled: !!state.countId },
+        { label: '3. Termijn', filled: !!state.termId },
+        { label: '4. Bewijs', filled: !!state.evidenceId }
+      ].map((b, idx) => {
+        const y = 84 + idx * 19;
         return `
-          <g>
-            <rect x="${x}" y="${y}" width="246" height="62" rx="9" fill="${ok ? '#EAF6EF' : (act ? '#EEF4FF' : '#FFFFFF')}" stroke="${ok ? '#146C43' : (act ? '#1E40AF' : '#CBD5E1')}" stroke-width="${act ? 2.2 : 1.5}"/>
-            <text x="${x + 12}" y="${y + 22}" fill="#36404D" font-size="12.2" font-weight="700">${i + 1}. ${labels[i]}</text>
-            <rect x="${x + 12}" y="${y + 32}" width="222" height="22" rx="5" fill="${badgeBg}"/>
-            <text x="${x + 123}" y="${y + 47}" text-anchor="middle" fill="${badgeFg}" font-size="10.8" font-weight="700">${statusTxt}</text>
-          </g>`;
+          <rect x="284" y="${y}" width="228" height="15" rx="4" fill="${b.filled ? '#EEF4FF' : '#F1F5F9'}"/>
+          <text x="292" y="${y + 11}" fill="${b.filled ? '#1E40AF' : '#64748B'}" font-size="10.5" font-weight="700">${b.filled ? '● ' : '○ '}${b.label}</text>
+          <text x="504" y="${y + 11}" text-anchor="end" fill="${b.filled ? '#1E40AF' : '#94A3B8'}" font-size="10">${b.filled ? 'ingevuld' : 'open'}</text>
+        `;
       }).join('')}
 
-      <!-- Kwaliteitscheck onderaan -->
-      ${crits.map((c, i) => {
-        const ok = !!state.solved[ITEMS[i].id];
-        const x = 16 + i * 129;
-        return `
-          <rect x="${x}" y="202" width="121" height="26" rx="13" fill="${ok ? '#EAF6EF' : '#F1F5F9'}" stroke="${ok ? '#146C43' : '#CBD5E1'}"/>
-          <text x="${x + 60.5}" y="219" text-anchor="middle" fill="${ok ? '#146C43' : '#64748B'}" font-size="10.5" font-weight="700">${ok ? '✓ ' : '○ '}${c}</text>`;
-      }).join('')}
+      <!-- Statusbalk onderaan -->
+      <rect x="16" y="176" width="508" height="38" rx="8" fill="${statusFill}" stroke="${statusStroke}" stroke-width="1.8"/>
+      <text x="270" y="200" text-anchor="middle" fill="${statusColor}" font-size="11.5" font-weight="700">${statusLabel}</text>
     </svg>`;
   }
 
-  function pickDiag(diagId) {
-    state.stepAnim = false;
-    const item = ITEMS[state.idx];
-    if (state.diagnosed[item.id]) return;
-    if (diagId === item.correctDiag) {
-      state.diagnosed[item.id] = diagId;
-      state.wrongDiag = null;
-      state.feedback = { type: 'ok', title: 'Knelpunt juist herkend!', text: 'Kies nu hieronder de bijstelling die dit knelpunt oplost binnen de kaders van De Linde én de opleiding.' };
-      SoundFX.ok();
-      render('[data-pick="a"]');
-    } else {
-      state.errors++;
-      state.wrongDiag = diagId;
-      state.feedback = { type: 'err', title: 'Kijk nog eens scherp naar het knelpunt', text: item.diagHint };
-      SoundFX.err();
-      render(`[data-diag="${diagId}"]`);
-    }
-  }
-
-  function pickOpt(optId) {
-    state.stepAnim = false;
-    const item = ITEMS[state.idx];
-    const opt = item.options.find(o => o.id === optId);
-    if (opt.ok) {
-      state.solved[item.id] = opt.text;
-      state.wrongOpt = null;
-      state.feedback = { type: 'ok', title: 'Leerdoel succesvol bijgesteld', text: opt.okMsg };
-      SoundFX.ok();
-      if (Object.keys(state.solved).length === ITEMS.length) {
-        state.completed = true;
-        SoundFX.win();
-        if (opts && opts.onComplete) opts.onComplete(2, { errors: state.errors });
-        render('[data-action="reset"]');
-        return;
-      }
-      render('[data-action="next"]');
-    } else {
-      state.errors++;
-      state.wrongOpt = optId;
-      state.feedback = { type: 'err', title: 'Nog niet geschikt voor het leerplan', text: opt.err };
-      SoundFX.err();
-      render(`[data-pick="${optId}"]`);
-    }
-  }
-
-  function nextItem() {
-    if (state.idx < ITEMS.length - 1) {
-      state.idx++;
-      state.feedback = null;
-      state.wrongDiag = null;
-      state.wrongOpt = null;
-      state.stepAnim = true;
-      render('[data-diag]');
-    }
+  function goalSentence() {
+    const c = currentCase();
+    const a = c.actions.find(x => x.id === state.actionId);
+    const cnt = c.counts.find(x => x.id === state.countId);
+    const t = c.terms.find(x => x.id === state.termId);
+    const e = c.evidences.find(x => x.id === state.evidenceId);
+    return `${c.student.split(' ')[0]} gaat <strong>${a ? escHtml(a.label.toLowerCase()) : '[kies handeling]'}</strong>, in totaal <strong>${cnt ? escHtml(cnt.label.toLowerCase()) : '[kies aantal]'}</strong>, <strong>${t ? escHtml(t.label.toLowerCase()) : '[kies termijn]'}</strong>, aangetoond met <strong>${e ? escHtml(e.label.toLowerCase()) : '[kies bewijs]'}</strong>.`;
   }
 
   function render(focusSel) {
-    const solvedCount = Object.keys(state.solved).length;
-    const pct = progressPct();
-    const item = ITEMS[state.idx];
-    const isDiag = !!state.diagnosed[item.id];
-    const isSolved = !!state.solved[item.id];
+    const c = currentCase();
+    const pct = state.completed ? 100 : (state.savedGoal && !state.needsRebalance ? 50 : (state.needsRebalance ? 50 : 0));
+    const canSimulateDrop = state.savedGoal && !state.needsRebalance && !state.completed && state.shiftsPerWeek > c.reducedShifts;
 
     root.innerHTML = `
       <div class="status-bar" role="region" aria-label="Voortgang oefening 2">
         <div class="progress-wrap">
           <div class="progress-label">
-            <span>Voortgang: ${solvedCount} van ${ITEMS.length} leerplanonderdelen bijgesteld</span>
+            <span>Voortgang: ${state.completed ? 'Doel opgesteld én bijgesteld na dienstenkrimp' : (state.savedGoal ? 'Fase 2: stel bij na roosterwijziging' : 'Fase 1: stel een meetbaar leerdoel samen')}</span>
             <span>${pct}%</span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${prevPct}%"></div></div>
         </div>
         <div class="status-pills">
+          <button type="button" class="btn-ghost" data-toggle-hint aria-expanded="${state.showHint}">Hint</button>
           <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
           <button type="button" class="btn-secondary" data-action="reset">${ICONS.reset} Opnieuw</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
+        <div class="case-bar">
           <div>
             <span class="badge badge-w4">B1-K2-W2 (p. 11) · bijstelling B1-K2-W3 (p. 12)</span>
-            <h2 class="card-title" style="margin-top:5px;">Oefening 2 · Individueel leerplan bijstellen</h2>
-            <p class="card-desc">Inspecteer per onderdeel eerst welk leerplancriterium ontbreekt bij stagiair <strong>Samira El-Haddad</strong> (<em>De Linde</em>) en stel daarna het leerdoel SMART bij.</p>
+          </div>
+          <div class="case-pills" role="group" aria-label="Kies oefencasus">
+            ${CASES.map((cs, i) => `
+              <button type="button" class="case-btn ${i === state.caseIdx ? 'is-active' : ''}" data-switch-case="${i}" aria-pressed="${i === state.caseIdx}">${cs.label}</button>
+            `).join('')}
           </div>
         </div>
 
-        ${!state.completed ? `
-          <div class="workspace-split">
-            <div class="workspace-left">
-              <div class="svg-stage">${svgPlan()}</div>
-              <div class="evidence-paper tone-w4 ${state.stepAnim ? 'anim-fade' : ''}">
-                <div class="evidence-paper-meta">
-                  <span class="badge badge-warn">Onderdeel ${state.idx + 1} van 4</span>
-                  <span><strong>${item.area}</strong></span>
-                </div>
-                <p class="evidence-quote"><strong>Huidig leerdoel:</strong> ${isDiag && item.highlight ? item.current.replace(item.highlight, `<mark class="goal-mark">${item.highlight}</mark>`) : item.current}</p>
-                <p style="margin:6px 0 0;font-size:0.87rem;color:var(--text-muted);">${item.signal}</p>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Oefening 2 · Individueel leerplan samenstellen &amp; bijstellen</h2>
+            <p class="card-desc">Stel voor <strong>${c.student}</strong> (${c.level}) een meetbaar en haalbaar leerdoel samen uit 4 bouwstenen. Controleer daarna wat er gebeurt als het aantal beschikbare diensten verandert.</p>
+          </div>
+        </div>
+
+        ${state.showHint ? `<div class="hint-box" role="note"><strong>Hint:</strong> ${escHtml(c.hint)}</div>` : ''}
+
+        <div class="workspace-split" style="margin-top:10px;">
+          <div class="workspace-left">
+            <div class="svg-stage">${svgBoard()}</div>
+
+            <div class="shift-control" role="region" aria-label="Beschikbare diensten per week aanpassen">
+              <div>
+                <strong style="font-size:0.88rem;display:block;">Beschikbare diensten op afdeling</strong>
+                <span style="font-size:0.8rem;color:var(--text-muted);">Pas aan om haalbaarheid bij roosterwijziging te toetsen</span>
+              </div>
+              <div class="shift-stepper">
+                <button type="button" class="step-mini-btn" data-shift-dec aria-label="Minder diensten per week" ${state.shiftsPerWeek <= 1 ? 'disabled' : ''}>−</button>
+                <span class="shift-readout" data-testid="shift-count">${state.shiftsPerWeek} ${state.shiftsPerWeek === 1 ? 'dienst' : 'diensten'}/wk</span>
+                <button type="button" class="step-mini-btn" data-shift-inc aria-label="Meer diensten per week" ${state.shiftsPerWeek >= 5 ? 'disabled' : ''}>+</button>
               </div>
             </div>
 
-            <div class="workspace-right">
-              <div class="step-section">
-                <h3 class="step-section-title">Stap 1 · Welk leerplancriterium ontbreekt hier? ${isDiag ? '<span class="badge badge-ok">✓ Herkend</span>' : ''}</h3>
-                <div class="pill-row">
-                  ${DIAG_OPTS.map(d => `
-                    <button type="button" class="pill-choice ${isDiag && d.id === item.correctDiag ? 'is-ok' : ''} ${state.wrongDiag === d.id ? 'is-err anim-shake' : ''}"
-                      data-diag="${d.id}" ${isDiag ? 'disabled' : ''}>
-                      ${isDiag && d.id === item.correctDiag ? '✓ ' : ''}${d.label}
-                    </button>
-                  `).join('')}
-                </div>
+            <div class="evidence-paper tone-w4">
+              <div class="evidence-paper-meta">
+                <span class="badge badge-neutral">Praktijkcontext</span>
+                <span><strong>${c.student}</strong></span>
               </div>
-
-              ${isDiag ? `
-                <div class="step-section anim-fade">
-                  <h3 class="step-section-title">Stap 2 · Kies de beste bijstelling voor het leerplan:</h3>
-                  <div class="choice-list">
-                    ${item.options.map((o, idx) => `
-                      <button type="button" class="choice-btn ${isSolved && o.ok ? 'is-correct' : ''} ${state.wrongOpt === o.id ? 'is-wrong anim-shake' : ''}"
-                        data-pick="${o.id}" ${isSolved ? 'disabled' : ''}>
-                        <span class="choice-key">${String.fromCharCode(65 + idx)}</span>
-                        <span>${o.text}</span>
-                      </button>
-                    `).join('')}
-                  </div>
-                </div>
-              ` : ''}
-
-              ${state.feedback ? `
-                <div class="feedback-box feedback-${state.feedback.type} ${state.feedback.type === 'err' ? 'anim-shake' : 'anim-fade'}" role="status" aria-live="polite">
-                  <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : '✕'}</span>
-                  <div class="feedback-body">
-                    <strong>${escHtml(state.feedback.title)}</strong>
-                    <p>${escHtml(state.feedback.text)}</p>
-                  </div>
-                </div>
-              ` : ''}
-
-              ${isSolved && state.idx < ITEMS.length - 1 ? `
-                <div class="action-row">
-                  <span></span>
-                  <button type="button" class="btn-primary" data-action="next">Volgende leerplanonderdeel →</button>
-                </div>
-              ` : ''}
+              <p class="evidence-quote" style="font-size:0.89rem;">${c.intake}</p>
             </div>
           </div>
-        ` : `
-          <div class="svg-stage" style="max-width:560px;margin:0 auto 14px;">${svgPlan()}</div>
-          <div class="feedback-box feedback-ok anim-pop" role="status">
-            <span class="feedback-icon" aria-hidden="true">✓</span>
-            <div class="feedback-body">
-              <strong>Oefening 2 voltooid — Bijgesteld leerplan Samira goedgekeurd!</strong>
-              <p>Je hebt alle 4 knelpunten juist gediagnosticeerd en SMART bijgesteld binnen de kaders van Woonzorgcentrum De Linde. Aantal fouten: ${state.errors}.</p>
-              <div class="summary-list">
-                ${ITEMS.map(it => `<div class="summary-item"><span>✓</span><span><strong>${it.area}:</strong> ${state.solved[it.id]}</span></div>`).join('')}
+
+          <div class="workspace-right">
+            <div class="goal-preview ${state.needsRebalance ? 'needs-adjust' : (state.lastCheckOk ? 'is-valid' : '')}" data-testid="goal-preview">
+              <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:var(--text-muted);margin-bottom:4px;">Samengesteld leerdoel</div>
+              <div>${goalSentence()}</div>
+            </div>
+
+            <div class="builder-grid">
+              <div class="builder-field">
+                <label for="ex2-action">1. Handeling (concreet beroepsgedrag)</label>
+                <select id="ex2-action" class="builder-select" data-field="actionId">
+                  <option value="">— Kies een handeling —</option>
+                  ${c.actions.map(o => `<option value="${o.id}" ${state.actionId === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="builder-field">
+                <label for="ex2-count">2. Aantal (meetbare frequentie)</label>
+                <select id="ex2-count" class="builder-select" data-field="countId">
+                  <option value="">— Kies een aantal —</option>
+                  ${c.counts.map(o => `<option value="${o.id}" ${state.countId === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="builder-field">
+                <label for="ex2-term">3. Termijn (vaste deadline)</label>
+                <select id="ex2-term" class="builder-select" data-field="termId">
+                  <option value="">— Kies een termijn —</option>
+                  ${c.terms.map(o => `<option value="${o.id}" ${state.termId === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="builder-field">
+                <label for="ex2-evidence">4. Bewijs (toetsbare vastlegging)</label>
+                <select id="ex2-evidence" class="builder-select" data-field="evidenceId">
+                  <option value="">— Kies een bewijsvorm —</option>
+                  ${c.evidences.map(o => `<option value="${o.id}" ${state.evidenceId === o.id ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
+                </select>
               </div>
             </div>
+
+            ${state.feedback ? `
+              <div class="feedback-box feedback-${state.feedback.type} ${state.feedback.type === 'err' ? 'anim-shake' : ''}" role="status" aria-live="polite" data-testid="ex2-feedback">
+                <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : (state.feedback.type === 'err' ? '✕' : '!')}</span>
+                <div class="feedback-body">
+                  <strong>${escHtml(state.feedback.title)}</strong>
+                  <p>${escHtml(state.feedback.text)}</p>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="action-row">
+              ${canSimulateDrop
+                ? `<button type="button" class="btn-secondary" data-action="simulate-drop">Simuleer roosterwijziging (${c.reducedShifts} dienst/wk)</button>`
+                : (state.completed
+                    ? `<button type="button" class="btn-secondary" data-action="other-case">Oefen andere casus →</button>`
+                    : '<span></span>')
+              }
+              <button type="button" class="btn-primary" data-action="submit">${state.needsRebalance ? 'Stel leerdoel bij &amp; leg vast' : 'Toets &amp; leg vast'}</button>
+            </div>
           </div>
-        `}
+        </div>
       </div>
     `;
 
     animateProgress(root, prevPct, pct);
     prevPct = pct;
 
-    root.querySelector('[data-action="reset"]').addEventListener('click', () => reset('[data-diag]'));
-    root.querySelectorAll('[data-diag]').forEach(btn => btn.addEventListener('click', () => pickDiag(btn.getAttribute('data-diag'))));
-    root.querySelectorAll('[data-pick]').forEach(btn => btn.addEventListener('click', () => pickOpt(btn.getAttribute('data-pick'))));
-    const nextBtn = root.querySelector('[data-action="next"]');
-    if (nextBtn) nextBtn.addEventListener('click', nextItem);
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => loadCase(state.caseIdx, '#ex2-action'));
+    root.querySelector('[data-toggle-hint]').addEventListener('click', () => { state.showHint = !state.showHint; render('[data-toggle-hint]'); });
+    root.querySelectorAll('[data-switch-case]').forEach(b => b.addEventListener('click', () => loadCase(Number(b.getAttribute('data-switch-case')), '#ex2-action')));
+    root.querySelector('[data-shift-dec]').addEventListener('click', () => changeShifts(-1));
+    root.querySelector('[data-shift-inc]').addEventListener('click', () => changeShifts(1));
+    root.querySelectorAll('[data-field]').forEach(sel => {
+      sel.addEventListener('change', e => {
+        const fld = sel.getAttribute('data-field');
+        state[fld] = e.target.value;
+        render('#' + sel.id);
+      });
+    });
+    root.querySelector('[data-action="submit"]').addEventListener('click', submitGoal);
+    const sim = root.querySelector('[data-action="simulate-drop"]');
+    if (sim) sim.addEventListener('click', triggerRoosterKrimp);
+    const oc = root.querySelector('[data-action="other-case"]');
+    if (oc) oc.addEventListener('click', () => loadCase((state.caseIdx + 1) % CASES.length, '#ex2-action'));
 
-    bindArrowKeys(root);
     restoreFocus(root, focusSel);
   }
 
-  reset();
+  loadCase(0);
 }
-
-/* =========================================================================
-   OEFENING 3 — Bewijs wegen: W4 vs W5 + Fictief Reglement Modal + Stempel
-   ========================================================================= */
 
 
     document.addEventListener('DOMContentLoaded', () => {
