@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 4 · Werkbegeleider coachen — MBO College West</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
-  
-  
-  
   <style>
 :root {
   --text: #36404D;
@@ -1243,6 +1240,79 @@ body.is-embed .hint-box { padding: 7px 10px; font-size: 0.82rem; }
   .cert-shell, .anim-pop, .anim-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
+
+/* ===== H87: Lokale lettertypestapel + oefenwerkplaats-stijlen ===== */
+html, body {
+  font-family: 'Figtree', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.svg-beacon { animation: pulseBeacon 1.4s ease-in-out infinite; }
+.svg-slide { transition: transform 0.45s cubic-bezier(.22,.85,.32,1), opacity 0.3s ease; }
+.anim-stamp { transform-box: fill-box; transform-origin: center; }
+@keyframes stampCardDrop {
+  0% { opacity: 0; transform: scale(1.22) rotate(-5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+.anim-stamp-card { animation: stampCardDrop 0.28s cubic-bezier(.2,.85,.35,1.1) both; transform-box: fill-box; transform-origin: center; }
+
+.doc-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.doc-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-top: 4px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.83rem;
+}
+.doc-sheet.sheet-obs { border-top-color: var(--warn); background: #FFFCF4; }
+.doc-sheet.sheet-form { border-top-color: var(--w4); background: #FFFFFF; }
+.doc-sheet h4 { margin: 0 0 4px; font-size: 0.81rem; color: var(--text); text-transform: uppercase; letter-spacing: 0.02em; }
+.doc-sheet p { margin: 0; color: var(--text); line-height: 1.38; }
+.signal-pair { display: grid; gap: 5px; margin-top: 4px; }
+.signal-chip {
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.signal-chip.sig-a { border-left: 3px solid var(--w4); }
+.signal-chip.sig-b { border-left: 3px solid var(--err); background: var(--err-bg); }
+.struck-judgment { text-decoration: line-through; color: var(--err); opacity: 0.78; }
+.fixed-judgment { display: block; margin-top: 4px; font-weight: 700; color: var(--ok); }
+
+.dossier-link-box {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.dossier-link-row {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #E5DEC8;
+}
+.dossier-link-row:last-child { border-bottom: none; }
+
+@media (max-width: 780px) {
+  .doc-trio-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .doc-trio-grid { gap: 6px; }
+body.is-embed .doc-sheet { padding: 7px 7px; font-size: 0.78rem; }
+body.is-embed .doc-sheet h4 { font-size: 0.71rem; letter-spacing: 0; overflow-wrap: break-word; }
+body.is-embed .signal-chip { padding: 4px 6px; font-size: 0.76rem; }
+
 /* Print styles for certificate */
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
@@ -1493,11 +1563,12 @@ function animateSvgWidth(root, selector, prevW, nextW) {
   });
 }
 
-function animateSvgClimate(root, prevTrust, nextTrust) {
+function animateSvgClimate(root, prevTrust, nextTrust, baseY, maxH) {
   const el = root.querySelector('[data-climate-bar]');
   if (!el || prevTrust === nextTrust) return;
-  const toH = t => Math.round(92 * t / 100);
-  const toY = t => 92 + (92 - toH(t));
+  const bY = baseY || 92, mH = maxH || 92;
+  const toH = t => Math.round(mH * t / 100);
+  const toY = t => bY + (mH - toH(t));
   const start = performance.now();
   const dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 380;
   function tick(now) {
@@ -1901,6 +1972,9 @@ function mountExercise4(root, opts) {
       errors: 0,
       wrongId: null,
       showHint: false,
+      lastWords: '',
+      lastWordsTone: 'neutral',
+      lastReaction: '',
       stepAnim: true,
       feedback: null,
       completed: false
@@ -1923,6 +1997,9 @@ function mountExercise4(root, opts) {
     const opt = c.phase1.options.find(o => o.id === optId);
     state.stepAnim = false;
     state.route = opt.route;
+    state.lastWords = opt.ok ? '“Hoe ervaar jij het?”' : (opt.route === 'weerstand' ? '“Je moet loslaten…”' : '“Het went vanzelf…”');
+    state.lastWordsTone = opt.ok ? 'ok' : 'err';
+    state.lastReaction = opt.ok ? '“Fijn dat je het vraagt…”' : (opt.route === 'weerstand' ? '“Alles ligt bij mij?!”' : '“Helpt vandaag niet…”');
     if (opt.ok) {
       state.phase1Done = true;
       state.wrongId = null;
@@ -1948,6 +2025,9 @@ function mountExercise4(root, opts) {
     const opt = obj.options.find(o => o.id === optId);
     state.stepAnim = false;
     state.phase2Answered = true;
+    state.lastWords = opt.addresses ? '“Terechte zorg, samen!”' : '“Lees het handboek…”';
+    state.lastWordsTone = opt.addresses ? 'ok' : 'err';
+    state.lastReaction = opt.addresses ? '“Ja, zo kan het wél!”' : '“Mijn punt blijft liggen…”';
     if (opt.addresses) {
       state.objectionAddressed = true;
       state.wrongId = null;
@@ -1971,6 +2051,9 @@ function mountExercise4(root, opts) {
     const c = currentCase();
     const opt = c.phase3.options.find(o => o.id === optId);
     state.stepAnim = false;
+    state.lastWords = opt.ok ? '“Ik zag gedrag → effect?”' : '“Je bent steeds te…”';
+    state.lastWordsTone = opt.ok ? 'ok' : 'err';
+    state.lastReaction = opt.ok ? '“Goede spiegel, snap ik”' : '“Dat voelt als aanval”';
     if (opt.ok) {
       state.phase3Done = true;
       state.wrongId = null;
@@ -2049,104 +2132,138 @@ function mountExercise4(root, opts) {
     const c = currentCase();
     const mood = state.mood;
     const meterColor = state.trust >= 75 ? '#146C43' : (state.trust >= 45 ? '#0F766E' : '#B45309');
-    const meterH = Math.round(92 * state.trust / 100);
-    const meterY = 92 + (92 - meterH);
+    const meterH = Math.round(82 * state.trust / 100);
+    const meterY = 82 + (82 - meterH);
     const statusTxt = !state.objectionAddressed && state.phase >= 2
       ? 'Bezwaar nog open!'
       : (mood === 'tense' ? 'Weerstand' : (mood === 'closed' ? 'Gesloten' : (mood === 'warm' ? 'Ontspant' : 'Open dialoog')));
+    const changedOnFloor = state.completed && state.objectionAddressed;
+    const isNadia = c.id === 'nadia';
 
     const brows = mood === 'tense'
-      ? '<path d="M320 90 l8 3 M342 90 l-8 3" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>'
-      : '<path d="M320 89 q4-2 8 0 M334 89 q4-2 8 0" stroke="#36404D" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+      ? '<path d="M294 84 l7 3 M314 84 l-7 3" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>'
+      : '<path d="M294 83 q3-2 7 0 M307 83 q3-2 7 0" stroke="#36404D" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
     const mouth = mood === 'tense'
-      ? '<path d="M325 107 q6-4 12 0" stroke="#36404D" stroke-width="2" fill="none" stroke-linecap="round"/>'
+      ? '<path d="M299 100 q5-4 10 0" stroke="#36404D" stroke-width="2" fill="none" stroke-linecap="round"/>'
       : (mood === 'closed'
-        ? '<line x1="325" y1="106" x2="337" y2="106" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>'
-        : '<path d="M324 104 q7 6 14 0" stroke="#36404D" stroke-width="2" fill="none" stroke-linecap="round"/>');
+        ? '<line x1="299" y1="99" x2="309" y2="99" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>'
+        : '<path d="M298 97 q6 5 12 0" stroke="#36404D" stroke-width="2" fill="none" stroke-linecap="round"/>');
     const arms = (mood === 'closed' || mood === 'tense')
-      ? `<path d="M300 156 q31 -12 62 0" stroke="#36404D" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.35"/>
-         <path d="M304 164 q27 -8 54 0" stroke="${c.jacketColor}" stroke-width="10" stroke-linecap="round" fill="none"/>`
-      : `<path d="M298 148 L286 172 M364 148 L374 172" stroke="${c.jacketColor}" stroke-width="10" stroke-linecap="round"/>
-         <rect x="272" y="162" width="34" height="13" rx="2" fill="#FFFFFF" stroke="${c.jacketColor}" stroke-width="1.5"/>
-         <line x1="289" y1="162" x2="289" y2="175" stroke="#94A3B8" stroke-width="1.2"/>`;
+      ? `<path d="M276 144 q28 -10 56 0" stroke="#36404D" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.35"/>
+         <path d="M280 151 q24 -7 48 0" stroke="${c.jacketColor}" stroke-width="9" stroke-linecap="round" fill="none"/>`
+      : `<path d="M276 138 L266 158 M332 138 L340 158" stroke="${c.jacketColor}" stroke-width="9" stroke-linecap="round"/>
+         <rect x="252" y="150" width="28" height="10" rx="2" fill="#FFFFFF" stroke="${c.jacketColor}" stroke-width="1.4"/>`;
 
-    const objBadge = state.phase >= 2
-      ? (state.objectionAddressed
-          ? `<rect x="276" y="48" width="134" height="20" rx="10" fill="#EAF6EF" stroke="#76BE97"/><text x="343" y="61" text-anchor="middle" fill="#146C43" font-size="9.8" font-weight="700">✓ Bezwaar besproken</text>`
-          : `<rect x="276" y="48" width="134" height="20" rx="10" fill="#FEF6E5" stroke="#E2B354"/><text x="343" y="61" text-anchor="middle" fill="#8F4F00" font-size="9.8" font-weight="700">▲ Bezwaar nog open</text>`)
-      : '';
+    const wToneFill = state.lastWordsTone === 'ok' ? '#EAF6EF' : (state.lastWordsTone === 'err' ? '#FFF3ED' : '#FFFFFF');
+    const wToneStroke = state.lastWordsTone === 'ok' ? '#146C43' : (state.lastWordsTone === 'err' ? '#7C2D12' : '#CBD5E1');
+    const wToneText = state.lastWordsTone === 'ok' ? '#146C43' : (state.lastWordsTone === 'err' ? '#7C2D12' : '#526071');
+
+    // Werkvloervenster onderin: begeleider verplaatst fysiek op de afdeling na vervolgafspraak!
+    const mentorFloorX = changedOnFloor ? (isNadia ? 305 : 225) : (isNadia ? 198 : 372);
+    const floorTag = changedOnFloor
+      ? (isNadia ? '✓ Week later: Nadia observeert naast bed + 5 min. nabespreken' : '✓ Week later: Bram zit bij tafel met 1 kijkpunt + feedback')
+      : (isNadia ? '▲ Huidig gedrag op vloer: Nadia neemt zorgtaak over (stagiair kijkt toe)' : '▲ Huidig gedrag op vloer: Bram staat ver weg (stagiair zonder sturing)');
 
     return `
-    <svg viewBox="0 0 540 248" role="img" aria-label="Spreekkamer Woonzorgcentrum De Linde tijdens gesprek met ${escHtml(c.mentorName)}">
-      <rect x="4" y="4" width="532" height="240" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-      <rect x="4" y="4" width="532" height="36" rx="12" fill="#36404D"/>
-      <rect x="4" y="28" width="532" height="12" fill="#36404D"/>
-      <text x="18" y="27" fill="#FFFFFF" font-size="12.2" font-weight="700">SPREEKKAMER DE LINDE · ${escHtml(c.mentorName.toUpperCase())}</text>
+    <svg viewBox="0 0 540 288" role="img" aria-label="Spreekkamer met woordkeuze en live werkvloervenster van ${escHtml(c.mentorName)}">
+      <rect x="2" y="2" width="536" height="284" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="2" y="2" width="536" height="32" rx="12" fill="#36404D"/>
+      <rect x="2" y="22" width="536" height="12" fill="#36404D"/>
+      <text x="16" y="22" fill="#FFFFFF" font-size="11.8" font-weight="700">SPREEKKAMER &amp; WERKVLOER · ${escHtml(c.mentorName.toUpperCase())}</text>
 
-      <rect x="14" y="46" width="402" height="150" rx="8" fill="#F1F5F9"/>
-      <rect x="24" y="56" width="88" height="70" rx="6" fill="#E0F2FE" stroke="#94A3B8" stroke-width="1.8"/>
-      <circle cx="68" cy="84" r="20" fill="#86EFAC"/>
-      <rect x="64" y="100" width="8" height="26" fill="#92400E"/>
-      <line x1="68" y1="56" x2="68" y2="126" stroke="#FFFFFF" stroke-width="2"/>
-      <!-- Prikbord + wandklok -->
-      <rect x="124" y="58" width="52" height="34" rx="4" fill="#FEF3C7" stroke="#D9CFAF"/>
-      <rect x="130" y="64" width="18" height="12" rx="2" fill="#FFFFFF"/>
-      <rect x="152" y="67" width="18" height="15" rx="2" fill="#EEF4FF"/>
-      <g transform="translate(230, 74)">
-        <circle cx="0" cy="0" r="15" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
-        <line x1="0" y1="0" x2="0" y2="-8" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>
-        <line x1="0" y1="0" x2="6" y2="3" stroke="#E4002B" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="0" cy="0" r="2" fill="#36404D"/>
+      <!-- BOVEN: Spreekkamer -->
+      <rect x="12" y="42" width="414" height="132" rx="8" fill="#F1F5F9"/>
+      <!-- Raam + lindeboom + wandklok -->
+      <rect x="20" y="50" width="62" height="54" rx="5" fill="#E0F2FE" stroke="#94A3B8" stroke-width="1.5"/>
+      <circle cx="51" cy="72" r="15" fill="#86EFAC"/>
+      <rect x="48" y="84" width="6" height="20" fill="#92400E"/>
+      <g transform="translate(222, 62)">
+        <circle cx="0" cy="0" r="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+        <line x1="0" y1="0" x2="0" y2="-6" stroke="#36404D" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="5" y2="2" stroke="#E4002B" stroke-width="1.4" stroke-linecap="round"/>
       </g>
-      ${objBadge}
+
+      <!-- Live woordkeuze spreekwolkje (links) -->
+      ${state.lastWords ? `
+        <g>
+          <rect x="86" y="46" width="118" height="22" rx="6" fill="${wToneFill}" stroke="${wToneStroke}" stroke-width="1.5"/>
+          <text x="145" y="60" text-anchor="middle" fill="${wToneText}" font-size="8.4" font-weight="700">${escHtml(state.lastWords)}</text>
+        </g>
+      ` : ''}
+      <!-- Live reactie spreekwolkje (rechts) -->
+      ${state.lastReaction ? `
+        <g>
+          <rect x="292" y="46" width="128" height="22" rx="6" fill="#FFFFFF" stroke="${!state.objectionAddressed && state.phase >= 2 ? '#E2B354' : '#94A3B8'}" stroke-width="1.5"/>
+          <text x="356" y="60" text-anchor="middle" fill="#36404D" font-size="8.4" font-weight="700">${escHtml(state.lastReaction)}</text>
+        </g>
+      ` : ''}
 
       <!-- Praktijkopleider -->
-      <g transform="translate(148, 0)">
-        <path d="M-19 88 c0-16 38-16 38 0 v6 c0 12-8 20-19 20 s-19-8-19-20 z" fill="#F5D0B5" stroke="#36404D" stroke-width="1.6"/>
-        <path d="M-20 88 c1-15 39-16 40 0 c-6-8-15-9-21-9 c-7 0-14 2-19 9 z" fill="#475569"/>
-        <circle cx="-6" cy="95" r="2.1" fill="#36404D"/>
-        <circle cx="6" cy="95" r="2.1" fill="#36404D"/>
-        <path d="M-5 104 q5 4 10 0" stroke="#36404D" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <rect x="-5" y="113" width="10" height="9" fill="#E8BE9E"/>
-        <path d="M-34 176 c2-34 14-54 34-54 s32 20 34 54 z" fill="#36404D"/>
-        <path d="M-7 122 L0 140 L7 122 Z" fill="#FFFFFF"/>
-        <rect x="10" y="142" width="14" height="9" rx="2" fill="#FFFFFF" opacity="0.9"/>
+      <g transform="translate(132, -4)">
+        <path d="M-16 86 c0-13 32-13 32 0 v5 c0 10-7 17-16 17 s-16-7-16-17 z" fill="#F5D0B5" stroke="#36404D" stroke-width="1.5"/>
+        <path d="M-17 86 c1-13 33-14 34 0 c-5-7-13-8-18-8 c-6 0-12 2-16 8 z" fill="#475569"/>
+        <circle cx="-5" cy="92" r="1.9" fill="#36404D"/>
+        <circle cx="5" cy="92" r="1.9" fill="#36404D"/>
+        <path d="M-4 100 q4 3 8 0" stroke="#36404D" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M-28 164 c2-28 12-46 28-46 s26 18 28 46 z" fill="#36404D"/>
+        <rect x="8" y="136" width="12" height="7" rx="1.5" fill="#FFFFFF" opacity="0.9"/>
       </g>
 
       <!-- Werkbegeleider -->
       <g>
-        <circle cx="331" cy="88" r="23" fill="${c.hairColor}"/>
-        <path d="M312 90 c0-14 38-14 38 0 v6 c0 12-8 20-19 20 s-19-8-19-20 z" fill="${c.skinColor}" stroke="#36404D" stroke-width="1.6"/>
-        <path d="M311 88 c4-11 32-12 39 0 c-10-4-24-4-39 0 z" fill="${c.hairColor}"/>
-        <circle cx="324" cy="96" r="2.1" fill="#36404D"/>
-        <circle cx="338" cy="96" r="2.1" fill="#36404D"/>
+        <circle cx="304" cy="82" r="20" fill="${c.hairColor}"/>
+        <path d="M288 84 c0-12 32-12 32 0 v5 c0 10-7 17-16 17 s-16-7-16-17 z" fill="${c.skinColor}" stroke="#36404D" stroke-width="1.5"/>
+        <path d="M287 82 c3-9 27-10 33 0 c-8-3-20-3-33 0 z" fill="${c.hairColor}"/>
+        <circle cx="298" cy="89" r="1.9" fill="#36404D"/>
+        <circle cx="310" cy="89" r="1.9" fill="#36404D"/>
         ${brows}
         ${mouth}
-        <rect x="326" y="114" width="10" height="9" fill="${c.skinColor}"/>
-        <path d="M297 176 c2-34 14-53 34-53 s32 19 34 53 z" fill="${c.jacketColor}"/>
-        <path d="M324 123 L331 138 L338 123 Z" fill="#ECFDF8"/>
-        <rect x="342" y="142" width="14" height="9" rx="2" fill="#FFFFFF" opacity="0.9"/>
+        <path d="M276 160 c2-28 12-46 28-46 s26 18 28 46 z" fill="${c.jacketColor}"/>
+        <rect x="312" y="132" width="12" height="7" rx="1.5" fill="#FFFFFF" opacity="0.9"/>
         ${arms}
       </g>
 
-      <!-- Tafel + kopjes -->
-      <rect x="104" y="172" width="290" height="14" rx="5" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
-      <rect x="206" y="159" width="13" height="13" rx="2" fill="#FFFFFF" stroke="#64748B"/>
-      <path d="M210 155 q-2-4 1-7 M215 155 q-2-4 1-7" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round"/>
-      <rect x="242" y="159" width="13" height="13" rx="2" fill="#FFFFFF" stroke="#64748B"/>
+      <!-- Tafel + koffiekopjes -->
+      <rect x="92" y="158" width="268" height="12" rx="4" fill="#CBD5E1" stroke="#64748B" stroke-width="1.3"/>
+      <rect x="188" y="147" width="11" height="11" rx="2" fill="#FFFFFF" stroke="#64748B"/>
+      <rect x="220" y="147" width="11" height="11" rx="2" fill="#FFFFFF" stroke="#64748B"/>
 
-      <text x="148" y="214" text-anchor="middle" fill="#36404D" font-size="11.2" font-weight="700">Jij (Praktijkopleider)</text>
-      <text x="331" y="214" text-anchor="middle" fill="#36404D" font-size="11.2" font-weight="700">${escHtml(c.mentorName)}</text>
-      <text x="331" y="230" text-anchor="middle" fill="${!state.objectionAddressed && state.phase >= 2 ? '#8F4F00' : meterColor}" font-size="10.5" font-weight="700">${statusTxt}</text>
+      <!-- Klimaatmeter (rechtsboven) -->
+      <rect x="434" y="42" width="96" height="132" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="482" y="59" text-anchor="middle" fill="#36404D" font-size="9.8" font-weight="700">KLIMAAT</text>
+      <rect x="468" y="68" width="28" height="82" rx="7" fill="#E2E8F0"/>
+      <rect data-climate-bar x="468" y="${meterY}" width="28" height="${meterH}" rx="7" fill="${meterColor}"/>
+      ${!state.objectionAddressed && state.phase >= 2 ? `<line x1="460" y1="${68 + Math.round(82 * 0.4)}" x2="504" y2="${68 + Math.round(82 * 0.4)}" stroke="#8F4F00" stroke-width="2" stroke-dasharray="3 2"/>` : ''}
+      <text x="482" y="167" text-anchor="middle" fill="${meterColor}" font-size="11.5" font-weight="700" data-testid="trust-val">${state.trust}%</text>
 
-      <!-- Gespreksklimaatmeter -->
-      <rect x="426" y="52" width="100" height="178" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-      <text x="476" y="72" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="700">KLIMAAT</text>
-      <rect x="461" y="92" width="30" height="92" rx="8" fill="#E2E8F0"/>
-      <rect data-climate-bar x="461" y="${meterY}" width="30" height="${meterH}" rx="8" fill="${meterColor}"/>
-      ${!state.objectionAddressed && state.phase >= 2 ? `<line x1="454" y1="${92 + Math.round(92 * 0.4)}" x2="498" y2="${92 + Math.round(92 * 0.4)}" stroke="#8F4F00" stroke-width="2" stroke-dasharray="3 2"/>` : ''}
-      <text x="476" y="206" text-anchor="middle" fill="${meterColor}" font-size="12.5" font-weight="700" data-testid="trust-val">${state.trust}%</text>
-      <text x="476" y="220" text-anchor="middle" fill="#526071" font-size="9.8">${!state.objectionAddressed && state.phase >= 2 ? 'max 60%!' : 'openheid'}</text>
+      <!-- ONDER: LIVE WERKVLOERVENSTER (gedrag verandert zichtbaar na vervolgafspraak!) -->
+      <rect x="12" y="182" width="518" height="96" rx="8" fill="${changedOnFloor ? '#EAF6EF' : '#FFFDF7'}" stroke="${changedOnFloor ? '#146C43' : '#D9CFAF'}" stroke-width="1.6"/>
+      <text x="24" y="199" fill="${changedOnFloor ? '#146C43' : '#8F4F00'}" font-size="10.2" font-weight="700" data-testid="floor-behavior">${floorTag}</text>
+
+      <!-- Zorgbed / activiteitentafel op de afdeling -->
+      <rect x="26" y="218" width="118" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="34" y="226" width="32" height="28" rx="4" fill="#E0F2FE"/>
+      <text x="72" y="244" fill="#526071" font-size="9.5" font-weight="600">${isNadia ? 'Bewoner' : 'Activiteit'}</text>
+
+      <!-- Stagiair (schuift bij nieuw gedrag actief naar het werkvlak!) -->
+      <g class="svg-slide" transform="translate(${changedOnFloor ? 176 : (isNadia ? 258 : 176)}, 216)">
+        <circle cx="0" cy="10" r="10" fill="#FDE68A" stroke="#36404D" stroke-width="1.4"/>
+        <path d="M-14 44 c1-16 6-24 14-24 s13 8 14 24 z" fill="#3B82F6"/>
+        <text x="0" y="54" text-anchor="middle" fill="#36404D" font-size="8.8" font-weight="700">Stagiair</text>
+      </g>
+
+      <!-- Begeleider op de werkvloer (positie & attribuut veranderen zichtbaar!) -->
+      <g class="svg-slide" transform="translate(${mentorFloorX}, 216)">
+        <circle cx="0" cy="10" r="10" fill="${c.skinColor}" stroke="#36404D" stroke-width="1.4"/>
+        <path d="M-14 44 c1-16 6-24 14-24 s13 8 14 24 z" fill="${c.jacketColor}"/>
+        ${changedOnFloor ? '<rect x="12" y="18" width="14" height="18" rx="2" fill="#FFFFFF" stroke="#146C43" stroke-width="1.5"/><line x1="15" y1="24" x2="23" y2="24" stroke="#146C43" stroke-width="1.3"/><line x1="15" y1="29" x2="21" y2="29" stroke="#146C43" stroke-width="1.3"/>' : ''}
+        <text x="0" y="54" text-anchor="middle" fill="#36404D" font-size="8.8" font-weight="700">${escHtml(c.mentorName.split(' ')[0])}</text>
+      </g>
+
+      <!-- Statuslabel rechts in werkvloervenster -->
+      <rect x="404" y="214" width="114" height="48" rx="6" fill="#FFFFFF" stroke="${changedOnFloor ? '#76BE97' : '#CBD5E1'}"/>
+      <text x="461" y="233" text-anchor="middle" fill="${changedOnFloor ? '#146C43' : '#526071'}" font-size="9.5" font-weight="700">${changedOnFloor ? '✓ 5 min. check' : statusTxt}</text>
+      <text x="461" y="249" text-anchor="middle" fill="#526071" font-size="8.8">${changedOnFloor ? 'Gedrag geborgd' : (state.phase >= 2 && !state.objectionAddressed ? 'max. 60%' : 'Voor afspraak')}</text>
     </svg>`;
   }
 
@@ -2367,10 +2484,10 @@ function mountExercise4(root, opts) {
 
     animateProgress(root, prevPct, pct);
     prevPct = pct;
-    animateSvgClimate(root, prevTrust, state.trust);
+    animateSvgClimate(root, prevTrust, state.trust, 68, 82);
     prevTrust = state.trust;
 
-    root.querySelector('[data-action="reset"]').addEventListener('click', () => loadCase(state.caseIdx, '[data-p1="a"]'));
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => loadCase(state.completed ? (state.caseIdx + 1) % CASES.length : state.caseIdx, '[data-p1="a"]'));
     root.querySelector('[data-toggle-hint]').addEventListener('click', () => { state.showHint = !state.showHint; render('[data-toggle-hint]'); });
     root.querySelectorAll('[data-switch-case]').forEach(b => b.addEventListener('click', () => loadCase(Number(b.getAttribute('data-switch-case')), '[data-p1="a"]')));
 

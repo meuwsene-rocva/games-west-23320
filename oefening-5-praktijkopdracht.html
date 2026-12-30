@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 5 · Afsluitende praktijkopdracht — MBO College West</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
-  
-  
-  
   <style>
 :root {
   --text: #36404D;
@@ -1243,6 +1240,79 @@ body.is-embed .hint-box { padding: 7px 10px; font-size: 0.82rem; }
   .cert-shell, .anim-pop, .anim-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
+
+/* ===== H87: Lokale lettertypestapel + oefenwerkplaats-stijlen ===== */
+html, body {
+  font-family: 'Figtree', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.svg-beacon { animation: pulseBeacon 1.4s ease-in-out infinite; }
+.svg-slide { transition: transform 0.45s cubic-bezier(.22,.85,.32,1), opacity 0.3s ease; }
+.anim-stamp { transform-box: fill-box; transform-origin: center; }
+@keyframes stampCardDrop {
+  0% { opacity: 0; transform: scale(1.22) rotate(-5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+.anim-stamp-card { animation: stampCardDrop 0.28s cubic-bezier(.2,.85,.35,1.1) both; transform-box: fill-box; transform-origin: center; }
+
+.doc-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.doc-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-top: 4px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.83rem;
+}
+.doc-sheet.sheet-obs { border-top-color: var(--warn); background: #FFFCF4; }
+.doc-sheet.sheet-form { border-top-color: var(--w4); background: #FFFFFF; }
+.doc-sheet h4 { margin: 0 0 4px; font-size: 0.81rem; color: var(--text); text-transform: uppercase; letter-spacing: 0.02em; }
+.doc-sheet p { margin: 0; color: var(--text); line-height: 1.38; }
+.signal-pair { display: grid; gap: 5px; margin-top: 4px; }
+.signal-chip {
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.signal-chip.sig-a { border-left: 3px solid var(--w4); }
+.signal-chip.sig-b { border-left: 3px solid var(--err); background: var(--err-bg); }
+.struck-judgment { text-decoration: line-through; color: var(--err); opacity: 0.78; }
+.fixed-judgment { display: block; margin-top: 4px; font-weight: 700; color: var(--ok); }
+
+.dossier-link-box {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.dossier-link-row {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #E5DEC8;
+}
+.dossier-link-row:last-child { border-bottom: none; }
+
+@media (max-width: 780px) {
+  .doc-trio-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .doc-trio-grid { gap: 6px; }
+body.is-embed .doc-sheet { padding: 7px 7px; font-size: 0.78rem; }
+body.is-embed .doc-sheet h4 { font-size: 0.71rem; letter-spacing: 0; overflow-wrap: break-word; }
+body.is-embed .signal-chip { padding: 4px 6px; font-size: 0.76rem; }
+
 /* Print styles for certificate */
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
@@ -1493,11 +1563,12 @@ function animateSvgWidth(root, selector, prevW, nextW) {
   });
 }
 
-function animateSvgClimate(root, prevTrust, nextTrust) {
+function animateSvgClimate(root, prevTrust, nextTrust, baseY, maxH) {
   const el = root.querySelector('[data-climate-bar]');
   if (!el || prevTrust === nextTrust) return;
-  const toH = t => Math.round(92 * t / 100);
-  const toY = t => 92 + (92 - toH(t));
+  const bY = baseY || 92, mH = maxH || 92;
+  const toH = t => Math.round(mH * t / 100);
+  const toY = t => bY + (mH - toH(t));
   const start = performance.now();
   const dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 380;
   function tick(now) {
@@ -1657,11 +1728,16 @@ function mountExercise5(root, opts) {
         okFb: 'Sterk gecoacht! Je vangt Rik’s bezwaar op en maakt direct een realistische, begrensde werkafspraak.',
         errFb: 'Niet effectief gecoacht. Gevolg: weerstand en uitval van een ervaren begeleider. Juist: bezwaar erkennen + open vragen en 1 begeleid moment/dienst met 2-wekencheck.'
       },
-      // STAP 5: Kwaliteitszorg PDCA
+      // STAP 5: Eigen beoordeling gekoppeld aan gekozen leerdoel & bewijs + PDCA
       step5: {
-        title: 'Stap 5 · Kwaliteitsborging PDCA (B1-K4-W3)',
-        situation: 'Aan het eind van het semester evalueer je de bpv bij De Linde met input van studenten, werkbegeleiders en school.',
-        hint: 'Goede kwaliteitszorg toetst gegevens op betrouwbaarheid, trekt conclusies en bespreekt een concreet verbetervoorstel met betrokkenen.',
+        title: 'Stap 5 · Eigen beoordeling & PDCA (B1-K4-W3)',
+        situation: 'Koppel jouw gekozen leerplek (Stap 1), leerdoel (Stap 2) en bewijsweging (Stap 3) aan jouw eindbeoordeling voor Tessa én sluit af met een PDCA-verbetervoorstel.',
+        hint: 'Kijk naar je eigen bewijsweging in Stap 3 (ongeldig W5-examenbewijs): leg geen definitieve examenuitslag vast vóór schoolafstemming, en borg de uitval-les met PDCA.',
+        decisions: [
+          { id: 'd1', text: 'Definitieve examenuitslag direct goedkeuren op basis van Tessa’s positieve inzet en het bijgestelde leerdoel zonder de school te belasten.', ok: false },
+          { id: 'd2', text: 'Examenuitslag aanhouden tot overleg met school (W5); leerdoel intussen oefenen op Berk.', ok: true },
+          { id: 'd3', text: 'Het hele leertraject stopzetten tot volgend schooljaar.' , ok: false }
+        ],
         options: [
           { id: 'a', text: 'Alleen de positieve slagingspercentages bundelen in een uitgebreid managementoverzicht zodat de directie een geruststellend beeld krijgt zonder knelpunten te noemen.', ok: false }, // LANGST -> FOUT
           { id: 'b', text: 'Gegevens toetsen, conclusies trekken en achtervang-protocol bespreken met team en school.', ok: true },
@@ -1750,9 +1826,14 @@ function mountExercise5(root, opts) {
         errFb: 'Niet effectief gecoacht. Juist: tijdsdruk erkennen + 5 min. nabespreken op 1 leerpunt met 2-wekencheck.'
       },
       step5: {
-        title: 'Stap 5 · Kwaliteitsborging PDCA (B1-K4-W3)',
-        situation: 'Na de verbouwingsperiode evalueer je de tijdelijke herplaatsingen met studenten, werkbegeleiders en school.',
-        hint: 'Zet geanalyseerde evaluatiegegevens om in een gedragen verbeteractie.',
+        title: 'Stap 5 · Eigen beoordeling & PDCA (B1-K4-W3)',
+        situation: 'Koppel jouw gekozen leerplek (Stap 1), leerdoel (Stap 2) en bewijsweging (Stap 3) aan jouw voortgangsbeoordeling voor Milan én kies een PDCA-verbetervoorstel.',
+        hint: 'Milan’s bewijs in Stap 3 was tussentijdse voortgang (W4) met subjectieve tekst: stuur bij op concreet gedrag binnen zijn nieuwe leerdoel op Esdoorn en leg de verbeterles vast.',
+        decisions: [
+          { id: 'd1', text: 'Het voortgangsblad direct als definitief kwalificerend examenresultaat (W5) archiveren zodat Milan geen extra observatie meer hoeft te doen.', ok: false },
+          { id: 'd2', text: 'Voortgang (W4) bijsturen met concrete gedragsfeedback op Esdoorn en nieuw observatiemoment.', ok: true },
+          { id: 'd3', text: 'Geen feedback geven omdat Milan enthousiast is.' , ok: false }
+        ],
         options: [
           { id: 'a', text: 'Alleen noteren dat iedereen uiteindelijk geslaagd is in een samenvattend bericht zodat er geen extra verbeteracties voor het team ontstaan.', ok: false }, // LANGST -> FOUT
           { id: 'b', text: 'Evaluaties analyseren en draaiboek voor tijdelijke herplaatsing vaststellen met betrokkenen.', ok: true },
@@ -1791,6 +1872,7 @@ function mountExercise5(root, opts) {
       s4React: '',
       s4Agree: '',
       // Stap 5 input
+      s5Dec: '',
       s5Opt: '',
       results: {}, // 1..5 -> { ok, fb }
       errors: 0,
@@ -1821,7 +1903,7 @@ function mountExercise5(root, opts) {
     if (state.step === 2) return !!(state.s2Action && state.s2Target && state.s2Evidence);
     if (state.step === 3) return !!(state.s3Type && state.s3Verdict && state.s3Reason);
     if (state.step === 4) return !!(state.s4React && state.s4Agree);
-    if (state.step === 5) return !!state.s5Opt;
+    if (state.step === 5) return !!(state.s5Dec && state.s5Opt);
     return false;
   }
 
@@ -1851,8 +1933,9 @@ function mountExercise5(root, opts) {
       ok = !!(r && r.ok && a && a.ok);
       fb = ok ? c.step4.okFb : c.step4.errFb;
     } else if (state.step === 5) {
+      const d = c.step5.decisions.find(x => x.id === state.s5Dec);
       const o = c.step5.options.find(x => x.id === state.s5Opt);
-      ok = !!(o && o.ok);
+      ok = !!(d && d.ok && o && o.ok);
       fb = ok ? c.step5.okFb : c.step5.errFb;
     }
 
@@ -1888,7 +1971,7 @@ function mountExercise5(root, opts) {
       { n: 2, short: '2. Doel', code: 'B1-K2-W2' },
       { n: 3, short: '3. Bewijs', code: 'W4 / W5' },
       { n: 4, short: '4. Coach', code: 'B1-K3-W3' },
-      { n: 5, short: '5. PDCA', code: 'B1-K4-W3' }
+      { n: 5, short: '5. Oordeel', code: 'Koppel+PDCA' }
     ];
 
     // Op Stap 1 tonen we het hergebruikte interactieve plaatsingsbord!
@@ -2137,13 +2220,36 @@ function mountExercise5(root, opts) {
         </div>`;
     }
 
+    const chosenSlotObj = c.step1.slots.find(x => x.id === state.s1Slot);
+    const chosenActObj = c.step2.actions.find(x => x.id === state.s2Action);
+    const chosenTgtObj = c.step2.targets.find(x => x.id === state.s2Target);
+    const chosenEvObj = c.step2.evidences.find(x => x.id === state.s2Evidence);
+    const verdictTxt = state.s3Verdict === 'geldig' ? 'Geldig' : (state.s3Verdict === 'aanvullen' ? 'Aanvullen' : 'Ongeldig — melden school');
     return `
+      <div class="dossier-link-box" data-testid="linked-dossier">
+        <strong style="display:block;margin-bottom:4px;color:var(--w5);">Jouw opgebouwde dossier (koppeling naar eindbeoordeling):</strong>
+        <div class="dossier-link-row"><span><strong>1. Leerplek:</strong></span><span>${chosenSlotObj ? escHtml(chosenSlotObj.dept + ' · ' + chosenSlotObj.mentor) : '—'}</span></div>
+        <div class="dossier-link-row"><span><strong>2. Leerdoel:</strong></span><span>${chosenActObj ? escHtml(chosenActObj.label + ' (' + (chosenTgtObj ? chosenTgtObj.label : '') + ')') : '—'}</span></div>
+        <div class="dossier-link-row"><span><strong>3. Bewijs:</strong></span><span>${chosenEvObj ? escHtml(chosenEvObj.label) : '—'} · Weging: <strong>${escHtml(state.s3Type || '—')} / ${escHtml(verdictTxt)}</strong></span></div>
+      </div>
       <div class="step-section">
-        <h3 class="step-section-title">Hoe sluit je de kwaliteitscyclus (PDCA) af?</h3>
+        <h3 class="step-section-title">1. Eigen beoordelingsbesluit op basis van jouw leerdoel &amp; bewijsweging:</h3>
+        <div class="choice-list">
+          ${c.step5.decisions.map((d, i) => `
+            <button type="button" class="choice-btn ${state.s5Dec === d.id ? 'selected' : ''} ${ans ? (d.ok ? 'is-correct' : (state.s5Dec === d.id ? 'is-wrong' : '')) : ''}"
+              data-s5-dec="${d.id}" ${i === 0 ? 'data-focus-first' : ''} ${dis}>
+              <span class="choice-key">${i + 1}</span>
+              <span>${escHtml(d.text)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="step-section">
+        <h3 class="step-section-title">2. Welk PDCA-verbetervoorstel leg je vast?</h3>
         <div class="choice-list">
           ${c.step5.options.map((o, i) => `
             <button type="button" class="choice-btn ${state.s5Opt === o.id ? 'selected' : ''} ${ans ? (o.ok ? 'is-correct' : (state.s5Opt === o.id ? 'is-wrong' : '')) : ''}"
-              data-s5-opt="${o.id}" ${i === 0 ? 'data-focus-first' : ''} ${dis}>
+              data-s5-opt="${o.id}" ${dis}>
               <span class="choice-key">${String.fromCharCode(65 + i)}</span>
               <span>${escHtml(o.text)}</span>
             </button>
@@ -2377,6 +2483,7 @@ function mountExercise5(root, opts) {
     root.querySelectorAll('[data-s4-agree]').forEach(b => b.addEventListener('click', () => { state.s4Agree = b.getAttribute('data-s4-agree'); state.stepAnim = false; render(`[data-s4-agree="${state.s4Agree}"]`); }));
 
     // Stap 5 handlers
+    root.querySelectorAll('[data-s5-dec]').forEach(b => b.addEventListener('click', () => { state.s5Dec = b.getAttribute('data-s5-dec'); state.stepAnim = false; render(`[data-s5-dec="${state.s5Dec}"]`); }));
     root.querySelectorAll('[data-s5-opt]').forEach(b => b.addEventListener('click', () => { state.s5Opt = b.getAttribute('data-s5-opt'); state.stepAnim = false; render(`[data-s5-opt="${state.s5Opt}"]`); }));
 
     const sub = root.querySelector('[data-action="submit"]');
@@ -2386,7 +2493,7 @@ function mountExercise5(root, opts) {
     const rb = root.querySelector('[data-action="retry-bottom"]');
     if (rb) rb.addEventListener('click', () => loadCase(state.caseIdx, '[data-focus-first]'));
     const rc = root.querySelector('[data-action="retry-cert"]');
-    if (rc) rc.addEventListener('click', () => loadCase(state.caseIdx, '[data-focus-first]'));
+    if (rc) rc.addEventListener('click', () => loadCase((state.caseIdx + 1) % EXAM_CASES.length, '[data-focus-first]'));
     const oc = root.querySelector('[data-action="other-case"]');
     if (oc) oc.addEventListener('click', () => loadCase((state.caseIdx + 1) % EXAM_CASES.length, '[data-focus-first]'));
 

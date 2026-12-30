@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 3 · Bewijs wegen en onderbouwen — MBO College West</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
 :root {
   --text: #36404D;
@@ -1066,6 +1063,256 @@ body.is-embed .evidence-quote { font-size: 0.88rem; }
 body.is-embed .action-row { margin-top: 4px; }
 body.is-embed .action-row button { min-height: 40px; padding: 6px 13px; }
 
+
+/* ===== H33: Compacte bouwstenen, rooster-stepper, hint-box, casus-switcher ===== */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.case-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.case-btn:hover { background: var(--bg); }
+.case-btn.is-active {
+  background: var(--text);
+  color: #FFFFFF;
+  border-color: var(--text);
+}
+.hint-box {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid var(--text-muted);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.shift-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border-strong);
+}
+.shift-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-mini-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+.step-mini-btn:hover:not(:disabled) { background: var(--bg); border-color: var(--text); }
+.shift-readout {
+  min-width: 118px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.builder-field {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+}
+.builder-field label, .builder-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.builder-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.builder-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.goal-preview {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w4);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.92rem;
+}
+.goal-preview.needs-adjust {
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+.goal-preview.is-valid {
+  border-left-color: var(--ok);
+  background: var(--ok-bg);
+}
+.objection-banner {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.compact-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.compact-slot-btn {
+  min-height: 78px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  font-size: 0.84rem;
+}
+.compact-slot-btn:hover:not(:disabled) { border-color: var(--w5); background: #F6F9FF; }
+.compact-slot-btn.selected {
+  border-color: var(--w5);
+  background: var(--w5-bg);
+  box-shadow: inset 0 0 0 1px var(--w5);
+}
+.compact-slot-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.compact-slot-btn.is-wrong { border-color: var(--err); background: var(--err-bg); }
+
+@media (max-width: 720px) {
+  .builder-grid, .compact-slot-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .case-bar { margin-bottom: 6px; }
+body.is-embed .shift-control { padding: 7px 10px; }
+body.is-embed .builder-field { padding: 8px 9px; }
+body.is-embed .builder-select { min-height: 36px; font-size: 0.83rem; }
+body.is-embed .hint-box { padding: 7px 10px; font-size: 0.82rem; }
+@media print {
+  .cert-shell, .anim-pop, .anim-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+
+/* ===== H87: Lokale lettertypestapel + oefenwerkplaats-stijlen ===== */
+html, body {
+  font-family: 'Figtree', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.svg-beacon { animation: pulseBeacon 1.4s ease-in-out infinite; }
+.svg-slide { transition: transform 0.45s cubic-bezier(.22,.85,.32,1), opacity 0.3s ease; }
+.anim-stamp { transform-box: fill-box; transform-origin: center; }
+@keyframes stampCardDrop {
+  0% { opacity: 0; transform: scale(1.22) rotate(-5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+.anim-stamp-card { animation: stampCardDrop 0.28s cubic-bezier(.2,.85,.35,1.1) both; transform-box: fill-box; transform-origin: center; }
+
+.doc-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.doc-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-top: 4px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.83rem;
+}
+.doc-sheet.sheet-obs { border-top-color: var(--warn); background: #FFFCF4; }
+.doc-sheet.sheet-form { border-top-color: var(--w4); background: #FFFFFF; }
+.doc-sheet h4 { margin: 0 0 4px; font-size: 0.81rem; color: var(--text); text-transform: uppercase; letter-spacing: 0.02em; }
+.doc-sheet p { margin: 0; color: var(--text); line-height: 1.38; }
+.signal-pair { display: grid; gap: 5px; margin-top: 4px; }
+.signal-chip {
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.signal-chip.sig-a { border-left: 3px solid var(--w4); }
+.signal-chip.sig-b { border-left: 3px solid var(--err); background: var(--err-bg); }
+.struck-judgment { text-decoration: line-through; color: var(--err); opacity: 0.78; }
+.fixed-judgment { display: block; margin-top: 4px; font-weight: 700; color: var(--ok); }
+
+.dossier-link-box {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.dossier-link-row {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #E5DEC8;
+}
+.dossier-link-row:last-child { border-bottom: none; }
+
+@media (max-width: 780px) {
+  .doc-trio-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .doc-trio-grid { gap: 6px; }
+body.is-embed .doc-sheet { padding: 7px 7px; font-size: 0.78rem; }
+body.is-embed .doc-sheet h4 { font-size: 0.71rem; letter-spacing: 0; overflow-wrap: break-word; }
+body.is-embed .signal-chip { padding: 4px 6px; font-size: 0.76rem; }
+
 /* Print styles for certificate */
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
@@ -1316,11 +1563,12 @@ function animateSvgWidth(root, selector, prevW, nextW) {
   });
 }
 
-function animateSvgClimate(root, prevTrust, nextTrust) {
+function animateSvgClimate(root, prevTrust, nextTrust, baseY, maxH) {
   const el = root.querySelector('[data-climate-bar]');
   if (!el || prevTrust === nextTrust) return;
-  const toH = t => Math.round(92 * t / 100);
-  const toY = t => 92 + (92 - toH(t));
+  const bY = baseY || 92, mH = maxH || 92;
+  const toH = t => Math.round(mH * t / 100);
+  const toY = t => bY + (mH - toH(t));
   const start = performance.now();
   const dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 380;
   function tick(now) {
@@ -1395,87 +1643,168 @@ function bindArrowKeys(root) {
    ========================================================================= */
 function mountExercise3(root, opts) {
   activeExerciseContext = 3;
-  // Gelijkwaardige lengte en toon voor alle 3 onderbouwingsopties!
-  const CASES = [
+
+  // In elke casus is de LANGSTE onderbouwingsoptie bewust FOUT!
+  const SETS = [
     {
-      id: 'c1',
-      shortDoc: 'Observatie wk 7',
-      title: 'Bewijsstuk 1 · Tussentijdse observatie (week 7)',
-      meta: 'Student: Joris van Dijk · Ingevuld door werkbegeleider · Doel: tussentijdse voortgang meten',
-      quote: '“Joris is een hele aardige, hardwerkende jongen die prettig in het team ligt. Wat mij betreft op koers.”',
-      correctType: 'W4',
-      correctVerdict: 'aanvullen',
-      correctReason: 'art2',
-      reasons: [
-        { id: 'art2', text: 'Art. 2 (Objectiviteit): het stuk bevat waardeoordelen i.p.v. concrete gedragswaarnemingen; vraag de begeleider om feitelijke praktijkvoorbeelden.' },
-        { id: 'art4', text: 'Art. 4 (Examinering): het stuk wijkt af van de formele examenprocedure; meld dit direct bij de onderwijsinstelling voor herafname.' },
-        { id: 'valid', text: 'Art. 2 & 3 (Geldig): het stuk geeft een helder beeld van het functioneren in het team en kan direct worden geregistreerd als voortgangsbewijs.' }
-      ],
-      okMsg: 'Juist gewogen! Bij ontwikkelgerichte feedback (B1-K2-W4) bewaak je objectiviteit: concreet gedrag geeft Joris richting om te groeien.'
+      id: 'joris',
+      label: 'Set A · Joris van Dijk',
+      student: 'Joris van Dijk',
+      hint: 'Vergelijk eerst de beroepstaak met beide signalen. Een feitelijke waarneming of procedurefout weegt zwaarder dan een algemene mening. Gebruik de spiekkaart voor het verschil tussen W4 (voortgang) en W5 (examinering).',
+      cases: [
+        {
+          id: 'j1',
+          shortDoc: 'Voortgang wk 7',
+          task: 'Beroepstaak: Voert zorgplan uit en past dubbele medicatiecontrole toe (voortgangsmeting week 7).',
+          sigA: 'Signaal 1 (collega): “Joris is aardig, vlot en ligt heel goed in het team.”',
+          sigB: 'Signaal 2 (observatie): “Tijdens ochtendronde sloeg Joris de dubbele controle op medicatie tweemaal over.”',
+          draftJudgment: 'Voorlopig oordeel op blad: “Voldoende — prettige collega op koers.”',
+          fixedJudgment: 'Hersteld oordeel (W4): Aanvullen — concrete gedragswaarneming + leerafspraak dubbele controle.',
+          correctType: 'W4',
+          correctVerdict: 'aanvullen',
+          correctReason: 'r2',
+          reasons: [
+            { id: 'r1', text: 'Art. 4 (Examinering): verklaar de hele stage direct ongeldig en laat de examencommissie onmiddellijk een formeel herexamen uitschrijven wegens onvoldoende werkhouding.' },
+            { id: 'r2', text: 'Art. 2 (Objectiviteit): feitelijke waarneming weegt zwaarder dan aardige indruk; vul aan met concreet gedrag.' },
+            { id: 'r3', text: 'Art. 1 & 3: laat het positieve oordeel staan omdat het team tevreden is.' }
+          ],
+          okMsg: 'Scherp afgewogen! In een ontwikkelgerichte beoordeling (W4) weegt de concrete veiligheidswaarneming zwaarder dan een algemene mening.'
+        },
+        {
+          id: 'j2',
+          shortDoc: 'Examen 2019-form.',
+          task: 'Beroepstaak: Kwalificerend praktijkexamen begeleiden van bewoners (summatief, week 18).',
+          sigA: 'Signaal 1 (beoordelaar): “Joris voerde alle opdrachten rustig en netjes uit; voldoende.”',
+          sigB: 'Signaal 2 (dossiercheck): “Gebruikt examendocument is de verouderde versie uit 2019 i.p.v. het actuele instrument.”',
+          draftJudgment: 'Voorlopig oordeel op blad: “Geslaagd — oude formulier lijkt sterk op het nieuwe.”',
+          fixedJudgment: 'Hersteld oordeel (W5): Ongeldig — afwijking direct melden bij onderwijsinstelling.',
+          correctType: 'W5',
+          correctVerdict: 'ongeldig',
+          correctReason: 'r3',
+          reasons: [
+            { id: 'r1', text: 'Art. 2 & 3 (Voldoende): zolang de inhoudelijke observatie positief is mag de praktijkopleider de scores zelfstandig overnemen op een nieuw blanco formulier.' },
+            { id: 'r2', text: 'Art. 1: behandel dit examenformulier gewoon als tussentijdse voortgang (W4).' },
+            { id: 'r3', text: 'Art. 4 (Instrument & school): verouderd exameninstrument is ongeldig; school bepaalt de oplossing.' }
+          ],
+          okMsg: 'Exact hersteld! Bij bpv-examinering (W5) is de onderwijsinstelling eindverantwoordelijk; verouderde instrumenten meld je direct.'
+        },
+        {
+          id: 'j3',
+          shortDoc: 'Zorgplan wk 9',
+          task: 'Beroepstaak: Stelt individueel zorgplan op voor voortgangsmap (week 9).',
+          sigA: 'Signaal 1 (inhoud): “Zorgdoelen zijn concreet, logisch en afgestemd op de bewoner.”',
+          sigB: 'Signaal 2 (authenticiteit): “Datum, afdelingscontext en parafen van student én begeleider ontbreken.”',
+          draftJudgment: 'Voorlopig oordeel op blad: “Goedgekeurd — tekst is duidelijk genoeg.”',
+          fixedJudgment: 'Hersteld oordeel (W4): Aanvullen — eerst dateren en aftekenen vóór dossieropname.',
+          correctType: 'W4',
+          correctVerdict: 'aanvullen',
+          correctReason: 'r1',
+          reasons: [
+            { id: 'r1', text: 'Art. 3 (Authenticiteit): laat datum, context en parafen toevoegen vóór opname.' },
+            { id: 'r2', text: 'Art. 4 (Examinering): meld het zorgplan direct als ongeldig examenproduct bij de examencommissie zodat het hele examen over moet worden gedaan.' },
+            { id: 'r3', text: 'Art. 2: omdat de tekst netjes is zijn handtekeningen overbodig.' }
+          ],
+          okMsg: 'Goed hersteld! Zonder datum en parafen mist een voortgangsbewijs (W4) de vereiste authenticiteit.'
+        },
+        {
+          id: 'j4',
+          shortDoc: 'Examen + CGI wk 19',
+          task: 'Beroepstaak: Summatief praktijkexamen + criteriumgericht interview (week 19).',
+          sigA: 'Signaal 1 (beoordelaars): “Actueel instrument, concrete gedragswaarnemingen, door twee bevoegde beoordelaars en student getekend.”',
+          sigB: 'Signaal 2 (collega): “Een collega die niet bij de afname was twijfelt of Joris niet te zenuwachtig leek.”',
+          draftJudgment: 'Voorlopig oordeel op blad: “Aanhouden — collega vond Joris zenuwachtig ogen.”',
+          fixedJudgment: 'Hersteld oordeel (W5): Geldig bewijs — voldoet aan alle objectieve examen- en procedure-eisen.',
+          correctType: 'W5',
+          correctVerdict: 'geldig',
+          correctReason: 'r2',
+          reasons: [
+            { id: 'r1', text: 'Art. 2 (Subjectief): houd de examenuitslag tegen totdat iedere collega op de afdeling een persoonlijke indruk over de zenuwen heeft kunnen invullen.' },
+            { id: 'r2', text: 'Art. 2, 3 & 4: onderbouwde, getekende afname op actueel instrument weegt zwaarder dan losse mening.' },
+            { id: 'r3', text: 'Art. 4: een combinatie van observatie en interview is niet toegestaan.' }
+          ],
+          okMsg: 'Uitstekend gewogen! Objectief, volledig en bevoegd vastgelegd examenbewijs (W5) laat je niet ondermijnen door een losse indruk.'
+        }
+      ]
     },
     {
-      id: 'c2',
-      shortDoc: 'Examen 2019-form.',
-      title: 'Bewijsstuk 2 · Kwalificerend praktijkexamen (week 18)',
-      meta: 'Student: Joris van Dijk · Context: summatieve bpv-examinering · Gebruikt formulier: versie 2019 (verouderd)',
-      quote: '“Praktijkexamen uitgevoerd en gescoord op het oude 2019-formulier dat nog in de map lag. Beoordelaar noteerde: voldoende.”',
-      correctType: 'W5',
-      correctVerdict: 'ongeldig',
-      correctReason: 'art4',
-      reasons: [
-        { id: 'art2', text: 'Art. 2 (Objectiviteit): het beoordelingsformulier is bruikbaar als de werkbegeleider op de achterkant extra gedragsvoorbeelden aanvult.' },
-        { id: 'art4', text: 'Art. 4 (Instrument & escalatie): er is een verouderd exameninstrument gebruikt; de onderwijsinstelling is eindverantwoordelijk en bepaalt de oplossing.' },
-        { id: 'art3', text: 'Art. 3 (Authenticiteit): zolang datum, studentnaam en handtekeningen aanwezig zijn mag de praktijkopleider het resultaat zelfstandig overzetten.' }
-      ],
-      okMsg: 'Scherp bewaakt! Bij bpv-examinering (B1-K2-W5) maakt een verouderd instrument de afname ongeldig; overleg direct met de onderwijsinstelling.'
-    },
-    {
-      id: 'c3',
-      shortDoc: 'Zorgplan wk 9',
-      title: 'Bewijsstuk 3 · Productbewijs zorgplan (week 9)',
-      meta: 'Student: Joris van Dijk · Context: voortgangsmap leertraject · Handtekening & datum ontbreken',
-      quote: '“Inhoudelijk netjes uitgewerkt zorgplan met concrete doelen. Onderaan ontbreken datum, afdelingscontext en paraaf van begeleider en student.”',
-      correctType: 'W4',
-      correctVerdict: 'aanvullen',
-      correctReason: 'art3',
-      reasons: [
-        { id: 'valid', text: 'Art. 2 (Objectiviteit): omdat de zorgdoelen inhoudelijk objectief zijn geformuleerd kan het stuk direct als volledig bewijs worden gearchiveerd.' },
-        { id: 'art4', text: 'Art. 4 (Examinering): het productbewijs is ongeldig als examenresultaat en moet direct als examenafwijking worden gemeld bij school.' },
-        { id: 'art3', text: 'Art. 3 (Authenticiteit & volledigheid): datum, context en parafen ontbreken; laat deze eerst aanvullen vóór opname in het voortgangsdossier.' }
-      ],
-      okMsg: 'Goed gezien! In een ontwikkelgericht dossier (B1-K2-W4) laat je ontbrekende datum en parafen aanvullen zodat voortgang betrouwbaar blijft.'
-    },
-    {
-      id: 'c4',
-      shortDoc: 'Examen + CGI wk 19',
-      title: 'Bewijsstuk 4 · Observatie + interview praktijkexamen (week 19)',
-      meta: 'Student: Joris van Dijk · Context: summatief bpv-examen · Actueel instrument · Getekend door bevoegde beoordelaars & student',
-      quote: '“Per examencriterium zijn concrete gedragswaarnemingen vastgelegd, aangevuld met antwoorden uit het criteriumgericht interview. Volledig gedateerd en getekend.”',
-      correctType: 'W5',
-      correctVerdict: 'geldig',
-      correctReason: 'all',
-      reasons: [
-        { id: 'art2', text: 'Art. 2 (Objectiviteit): het verslag moet nog worden aangevuld met een algemeen eindoordeel van het afdelingsteam over Joris zijn werkhouding.' },
-        { id: 'all', text: 'Art. 2, 3 & 4 (Volledig conform): objectieve waarnemingen, authentiek getekend en afgenomen met het actuele exameninstrument; gereed voor registratie.' },
-        { id: 'art4', text: 'Art. 4 (Procedure): omdat observatie en interview gecombineerd zijn op één formulier moet de onderwijsinstelling eerst een afwijking toetsen.' }
-      ],
-      okMsg: 'Uitstekend gewogen! Dit examenbewijs (B1-K2-W5) voldoet aan alle kwaliteitseisen uit het fictieve reglement van De Linde.'
-    },
-    {
-      id: 'c5',
-      shortDoc: 'Invaller-examen',
-      title: 'Bewijsstuk 5 · Afgetekend bpv-examen door onbevoegde invaller (week 19)',
-      meta: 'Student: Joris van Dijk · Context: summatief bpv-examen · Afgenomen zonder aangewezen beoordelaar/assessor',
-      quote: '“Omdat de aangewezen beoordelaar ziek was, heeft een invalcollega zonder beoordelaarstraining het praktijkexamen alleen afgenomen en afgetekend.”',
-      correctType: 'W5',
-      correctVerdict: 'ongeldig',
-      correctReason: 'art4',
-      reasons: [
-        { id: 'art3', text: 'Art. 3 (Authenticiteit): wanneer de invalcollega naam, functie en datum heeft genoteerd is het bewijs voldoende authentiek om op te slaan.' },
-        { id: 'art2', text: 'Art. 1 (Ontwikkelgericht): behandel dit verslag als tussentijdse ontwikkelgerichte feedback (W4) en registreer het zonder melding aan school.' },
-        { id: 'art4', text: 'Art. 4 (Procedure & bemensing): bevoegde bemensing ontbreekt; meld deze examenafwijking direct bij de onderwijsinstelling en keur niet zelf goed.' }
-      ],
-      okMsg: 'Scherp bewaakt! Bij bpv-examinering (B1-K2-W5) bewaak je bevoegde bemensing en schakel je bij afwijkingen altijd de onderwijsinstelling in.'
+      id: 'lina',
+      label: 'Set B · Lina El-Amrani',
+      student: 'Lina El-Amrani',
+      hint: 'Check steeds beide strijdige signalen tegen de beroepstaak en Art. 1–4. Scheid tussentijdse feedback (W4) scherp van kwalificerende bpv-examinering (W5).',
+      cases: [
+        {
+          id: 'l1',
+          shortDoc: 'Invaller-examen',
+          task: 'Beroepstaak: Summatief praktijkexamen groepsbegeleiding (week 19).',
+          sigA: 'Signaal 1 (invalcollega): “Lina leidde de groep leuk en ontspannen, ik heb het vast afgetekend.”',
+          sigB: 'Signaal 2 (bemensing): “Invalcollega is geen aangewezen/getrainde beoordelaar en tekende alleen.”',
+          draftJudgment: 'Voorlopig oordeel op blad: “Geslaagd — invaller was aanwezig en heeft getekend.”',
+          fixedJudgment: 'Hersteld oordeel (W5): Ongeldig — onbevoegde bemensing direct melden bij school.',
+          correctType: 'W5',
+          correctVerdict: 'ongeldig',
+          correctReason: 'r3',
+          reasons: [
+            { id: 'r1', text: 'Art. 3 (Authenticiteit): omdat de invalcollega de activiteit live heeft gezien en zijn naam met datum heeft ingevuld mag het examenresultaat direct worden vastgelegd.' },
+            { id: 'r2', text: 'Art. 1: boek dit examen zonder overleg om naar tussentijdse voortgang (W4).' },
+            { id: 'r3', text: 'Art. 4 (Bemensing): onbevoegde beoordelaar maakt afname ongeldig; meld bij school.' }
+          ],
+          okMsg: 'Juist bewaakt! Bij bpv-examinering (W5) is bevoegde bemensing verplicht; meld afwijkingen direct bij school.'
+        },
+        {
+          id: 'l2',
+          shortDoc: 'Reflectie wk 6',
+          task: 'Beroepstaak: Tussentijdse STARR-reflectie op omgaan met weerstand (week 6).',
+          sigA: 'Signaal 1 (student): “Ik vond het lastig maar het ging uiteindelijk wel goed.”',
+          sigB: 'Signaal 2 (begeleider): “Lina benoemt nog geen concreet eigen gedrag of leerpunt voor de volgende keer.”',
+          draftJudgment: 'Voorlopig oordeel op blad: “Akkoord — reflectie is ingeleverd.”',
+          fixedJudgment: 'Hersteld oordeel (W4): Aanvullen — concrete actie, resultaat en leerpunt laten toevoegen.',
+          correctType: 'W4',
+          correctVerdict: 'aanvullen',
+          correctReason: 'r2',
+          reasons: [
+            { id: 'r1', text: 'Art. 4 (Examenafwijking): verklaar de voortgangsmap direct ongeldig en escaleer deze week-6 reflectie als formele examenfraude naar de onderwijsinstelling.' },
+            { id: 'r2', text: 'Art. 2 (Concreet gedrag): inleveren alleen is onvoldoende; laat concreet gedrag en leerpunt aanvullen.' },
+            { id: 'r3', text: 'Art. 3: keur direct goed omdat de datum bovenaan staat.' }
+          ],
+          okMsg: 'Helder hersteld! Bij ontwikkelgerichte feedback (W4) help je de student reflecteren op concreet gedrag.'
+        },
+        {
+          id: 'l3',
+          shortDoc: 'Observatie wk 11',
+          task: 'Beroepstaak: Tussentijdse observatie bewonersoverdracht (week 11).',
+          sigA: 'Signaal 1 (observatieblad): “Lina vat 3 cliëntsituaties feitelijk samen, stelt 2 checkvragen en noteert afspraken volledig; gedateerd en getekend.”',
+          sigB: 'Signaal 2 (wandelgang): “Een collega merkt terloops op dat Lina nogal stil is tijdens de lunchpauze.”',
+          draftJudgment: 'Voorlopig oordeel op blad: “Onvoldoende — te stil tijdens de pauze.”',
+          fixedJudgment: 'Hersteld oordeel (W4): Geldig bewijs — taakcriteria zijn objectief en volledig aangetoond.',
+          correctType: 'W4',
+          correctVerdict: 'geldig',
+          correctReason: 'r1',
+          reasons: [
+            { id: 'r1', text: 'Art. 2 & 3: feitelijke, getekende taakobservatie weegt zwaarder dan gedrag in de pauze.' },
+            { id: 'r2', text: 'Art. 1 (Examinering): wijs het voortgangsblad af totdat Lina ook tijdens iedere lunchpauze actief meepraat met het hele afdelingsteam.' },
+            { id: 'r3', text: 'Art. 4: meld deze pauze-opmerking bij de examencommissie.' }
+          ],
+          okMsg: 'Professioneel gewogen! Je beoordeelt op de objectieve taakcriteria uit het observatieblad, niet op informeel pauzegedrag.'
+        },
+        {
+          id: 'l4',
+          shortDoc: 'Examen zonder paraaf',
+          task: 'Beroepstaak: Summatief bpv-examen zorgverlening (week 19).',
+          sigA: 'Signaal 1 (tekst): “Alle 5 examencriteria zijn concreet en objectief beschreven op het actuele formulier.”',
+          sigB: 'Signaal 2 (ondertekening): “Handtekening van de tweede beoordelaar én de student ontbreken; uitslag al gedeeld.”',
+          draftJudgment: 'Voorlopig oordeel op blad: “Definitief geslaagd — handtekeningen komen later wel.”',
+          fixedJudgment: 'Hersteld oordeel (W5): Ongeldig / aanhouden — meld onvolledige examenprocedure bij school.',
+          correctType: 'W5',
+          correctVerdict: 'ongeldig',
+          correctReason: 'r2',
+          reasons: [
+            { id: 'r1', text: 'Art. 2 (Voldoende): omdat alle 5 criteria inhoudelijk netjes beschreven zijn mag de praktijkopleider de uitslag zonder parafen definitief registreren in het systeem.' },
+            { id: 'r2', text: 'Art. 3 & 4: ongetekend examenformulier is onvolledig; stem afwijking direct af met school.' },
+            { id: 'r3', text: 'Art. 1: zet zelf alvast de handtekening namens de student.' }
+          ],
+          okMsg: 'Zorgvuldig geborgd! Zonder vereiste ondertekening mag een summatieve examenuitslag (W5) niet definitief worden vastgesteld.'
+        }
+      ]
     }
   ];
 
@@ -1483,198 +1812,252 @@ function mountExercise3(root, opts) {
   let prevPct = 0;
   let prevDeg = 0;
 
-  function reset(focusSel) {
+  function loadSet(setIdx, focusSel) {
     prevPct = 0;
     prevDeg = 0;
-    state = { idx: 0, selType: null, selVerdict: null, selReason: null, results: {}, errors: 0, feedback: null, stampVerdict: null, stepAnim: true, completed: false };
+    state = {
+      setIdx,
+      idx: 0,
+      selType: null,
+      selVerdict: null,
+      selReason: null,
+      results: {},
+      errors: 0,
+      feedback: null,
+      stampVerdict: null,
+      showHint: false,
+      stepAnim: true,
+      completed: false
+    };
     render(focusSel);
   }
 
-  function svgScale() {
+  function curSet() { return SETS[state.setIdx]; }
+
+  function svgDesk() {
+    const set = curSet();
+    const c = set.cases[state.idx];
     const done = Object.keys(state.results).length;
     const geldig = Object.values(state.results).filter(r => r.verdict === 'geldig').length;
     const aanvullen = Object.values(state.results).filter(r => r.verdict === 'aanvullen').length;
     const ongeldig = Object.values(state.results).filter(r => r.verdict === 'ongeldig').length;
-    const curCase = CASES[state.idx];
+    const isSolved = !!state.results[c.id];
 
-    // Natuurkundig kloppende weegschaal: schalen blijven horizontaal terwijl de balk kantelt!
     const activeV = state.stampVerdict || state.selVerdict;
     const deg = activeV === 'geldig' ? -9 : (activeV === 'ongeldig' ? 9 : 0);
     const rad = (deg * Math.PI) / 180;
-    const arm = 64;
+    const arm = 58;
     const lx = -arm * Math.cos(rad), ly = -arm * Math.sin(rad);
     const rx = arm * Math.cos(rad), ry = arm * Math.sin(rad);
 
     const stampMap = {
-      geldig: { label: 'GELDIG ✓', color: '#146C43', bg: '#EAF6EF' },
-      aanvullen: { label: 'AANVULLEN ▲', color: '#8F4F00', bg: '#FEF6E5' },
-      ongeldig: { label: 'MELDEN W5 ✕', color: '#7C2D12', bg: '#FFF3ED' }
+      geldig: { label: 'HERSTELD · GELDIG ✓', color: '#146C43', bg: '#EAF6EF' },
+      aanvullen: { label: 'AANVULLEN (W4) ▲', color: '#8F4F00', bg: '#FEF6E5' },
+      ongeldig: { label: 'MELDEN SCHOOL (W5) ✕', color: '#7C2D12', bg: '#FFF3ED' }
     };
     const stInfo = state.stampVerdict ? stampMap[state.stampVerdict] : null;
 
     return `
-    <svg viewBox="0 0 540 248" role="img" aria-label="Beoordelingstafel met gebalanceerde weegschaal, bewijsstuk en dossierbakken">
-      <rect x="4" y="4" width="532" height="240" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-      <rect x="4" y="4" width="532" height="36" rx="12" fill="#36404D"/>
-      <rect x="4" y="28" width="532" height="12" fill="#36404D"/>
-      <text x="18" y="27" fill="#FFFFFF" font-size="12.5" font-weight="700">BEOORDELINGSTAFEL · JORIS VAN DIJK</text>
-      <text x="522" y="27" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-weight="600">${done}/5 gewogen</text>
+    <svg viewBox="0 0 540 246" role="img" aria-label="Houten beoordelingstafel met beroepstaak, strijdige signalen, beoordelingsblad en weegschaal">
+      <!-- Houten tafeloppervlak -->
+      <rect x="2" y="2" width="536" height="242" rx="12" fill="#EDE7DC" stroke="#C8BFA8" stroke-width="1.5"/>
+      <rect x="10" y="10" width="520" height="32" rx="8" fill="#36404D"/>
+      <text x="22" y="30" fill="#FFFFFF" font-size="11.8" font-weight="700">BEOORDELINGSTAFEL · ${escHtml(set.student.toUpperCase())}</text>
+      <text x="518" y="30" text-anchor="end" fill="#E2E8F0" font-size="11" font-weight="600">${done}/${set.cases.length} hersteld</text>
 
-      <!-- Natuurkundig kloppende weegschaal (links) -->
-      <g transform="translate(115, 114)">
-        <rect x="-42" y="42" width="84" height="9" rx="4.5" fill="#36404D"/>
-        <rect x="-4.5" y="-36" width="9" height="78" rx="4" fill="#526071"/>
-        <!-- Kantelende balk -->
-        <line data-scale-beam x1="${lx.toFixed(1)}" y1="${(-28 + ly).toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(-28 + ry).toFixed(1)}" stroke="#1E40AF" stroke-width="6" stroke-linecap="round"/>
-        <!-- Linkerschaal (blijft verticaal hangen + horizontale schaal!) -->
-        <line data-scale-lline x1="${lx.toFixed(1)}" y1="${(-28 + ly).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(6 + ly).toFixed(1)}" stroke="#64748B" stroke-width="1.8"/>
-        <path data-scale-lpan d="M${(lx - 26).toFixed(1)} ${(6 + ly).toFixed(1)} Q${lx.toFixed(1)} ${(22 + ly).toFixed(1)} ${(lx + 26).toFixed(1)} ${(6 + ly).toFixed(1)} Z" fill="#EAF6EF" stroke="#146C43" stroke-width="2"/>
-        <!-- Rechterschaal (blijft verticaal hangen + horizontale schaal!) -->
-        <line data-scale-rline x1="${rx.toFixed(1)}" y1="${(-28 + ry).toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(6 + ry).toFixed(1)}" stroke="#64748B" stroke-width="1.8"/>
-        <path data-scale-rpan d="M${(rx - 26).toFixed(1)} ${(6 + ry).toFixed(1)} Q${rx.toFixed(1)} ${(22 + ry).toFixed(1)} ${(rx + 26).toFixed(1)} ${(6 + ry).toFixed(1)} Z" fill="#FFF3ED" stroke="#7C2D12" stroke-width="2"/>
-        <circle cx="0" cy="-28" r="6.5" fill="#FFFFFF" stroke="#36404D" stroke-width="2.4"/>
-        <text x="-58" y="-44" text-anchor="middle" fill="#146C43" font-size="10.2" font-weight="700">BEWIJS ✓</text>
-        <text x="58" y="-44" text-anchor="middle" fill="#7C2D12" font-size="10.2" font-weight="700">AFWIJKING ✕</text>
-      </g>
+      <!-- 3 Documenten fysiek naast elkaar op de tafel -->
+      <!-- 1. Beroepstaak -->
+      <rect x="14" y="49" width="154" height="62" rx="6" fill="#FFFFFF" stroke="#93B4F8" stroke-width="1.6"/>
+      <rect x="14" y="49" width="154" height="16" rx="4" fill="#1E40AF"/>
+      <text x="22" y="60" fill="#FFFFFF" font-size="9" font-weight="700">1. BEROEPSTAAK</text>
+      <rect x="22" y="73" width="128" height="6" rx="2" fill="#CBD5E1"/>
+      <rect x="22" y="84" width="110" height="6" rx="2" fill="#E2E8F0"/>
+      <text x="22" y="103" fill="#1E40AF" font-size="9" font-weight="700">${escHtml(c.shortDoc)}</text>
 
-      <!-- Actueel dossierstuk op tafel met live stempel (rechts) -->
-      <g transform="translate(238, 52)">
-        <rect x="0" y="0" width="280" height="106" rx="8" fill="#FFFDF7" stroke="#D9CFAF" stroke-width="1.8"/>
-        <rect x="14" y="14" width="110" height="10" rx="3" fill="#CBD5E1"/>
-        <rect x="14" y="32" width="248" height="7" rx="3" fill="#E2E8F0"/>
-        <rect x="14" y="45" width="218" height="7" rx="3" fill="#E2E8F0"/>
-        <rect x="14" y="58" width="190" height="7" rx="3" fill="#E2E8F0"/>
-        <text x="14" y="92" fill="#526071" font-size="11" font-weight="700">${state.completed ? 'Alle 5 stukken verwerkt' : 'Stuk ' + (state.idx + 1) + ': ' + curCase.shortDoc}</text>
-        ${stInfo ? `
-          <g transform="translate(150, 44)">
-            <g class="anim-stamp">
-              <rect x="0" y="0" width="116" height="32" rx="5" fill="${stInfo.bg}" stroke="${stInfo.color}" stroke-width="2.4"/>
-              <text x="58" y="21" text-anchor="middle" fill="${stInfo.color}" font-size="11.5" font-weight="800">${stInfo.label}</text>
-            </g>
+      <!-- 2. Strijdige signalen -->
+      <rect x="176" y="49" width="166" height="62" rx="6" fill="#FFFCF4" stroke="#E2B354" stroke-width="1.6"/>
+      <rect x="176" y="49" width="166" height="16" rx="4" fill="#B45309"/>
+      <text x="184" y="60" fill="#FFFFFF" font-size="9" font-weight="700">2. STRIJDIGE SIGNALEN</text>
+      <rect x="184" y="72" width="150" height="14" rx="3" fill="#ECFDF8" stroke="#6EE7D2"/>
+      <text x="190" y="82" fill="#0F766E" font-size="8.6" font-weight="700">Signaal 1 (positief / oppervlakkig)</text>
+      <rect x="184" y="90" width="150" height="14" rx="3" fill="#FFF3ED" stroke="#DC8A63"/>
+      <text x="190" y="100" fill="#7C2D12" font-size="8.6" font-weight="700">Signaal 2 (tegenstrijdig feit)</text>
+
+      <!-- 3. Beoordelingsblad met doorgestreept oordeel + live stempel -->
+      <rect x="350" y="49" width="176" height="62" rx="6" fill="#FFFFFF" stroke="${isSolved ? '#146C43' : '#6EE7D2'}" stroke-width="1.6"/>
+      <rect x="350" y="49" width="176" height="16" rx="4" fill="#0F766E"/>
+      <text x="358" y="60" fill="#FFFFFF" font-size="9" font-weight="700">3. BEOORDELINGSBLAD</text>
+      <text x="358" y="80" fill="${isSolved ? '#94A3B8' : '#7C2D12'}" font-size="8.8" font-weight="700" ${isSolved ? 'text-decoration="line-through"' : ''}>Voorlopig: onjuist onderbouwd</text>
+      ${stInfo ? `
+        <g transform="translate(360, 84)">
+          <g class="anim-stamp-card">
+            <rect x="0" y="0" width="156" height="21" rx="4" fill="${stInfo.bg}" stroke="${stInfo.color}" stroke-width="1.7"/>
+            <text x="78" y="14" text-anchor="middle" fill="${stInfo.color}" font-size="8.6" font-weight="800">${stInfo.label}</text>
           </g>
-        ` : ''}
+        </g>
+      ` : '<text x="358" y="98" fill="#64748B" font-size="8.6">Wacht op jouw herstel...</text>'}
+
+      <!-- Balansweegschaal linksonder -->
+      <g transform="translate(106, 186)">
+        <rect x="-36" y="34" width="72" height="8" rx="4" fill="#36404D"/>
+        <rect x="-4" y="-32" width="8" height="66" rx="4" fill="#526071"/>
+        <line data-scale-beam x1="${lx.toFixed(1)}" y1="${(-28 + ly).toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(-28 + ry).toFixed(1)}" stroke="#1E40AF" stroke-width="5.5" stroke-linecap="round"/>
+        <line data-scale-lline x1="${lx.toFixed(1)}" y1="${(-28 + ly).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(6 + ly).toFixed(1)}" stroke="#64748B" stroke-width="1.7"/>
+        <path data-scale-lpan d="M${(lx - 24).toFixed(1)} ${(6 + ly).toFixed(1)} Q${lx.toFixed(1)} ${(20 + ly).toFixed(1)} ${(lx + 24).toFixed(1)} ${(6 + ly).toFixed(1)} Z" fill="#EAF6EF" stroke="#146C43" stroke-width="1.8"/>
+        <line data-scale-rline x1="${rx.toFixed(1)}" y1="${(-28 + ry).toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(6 + ry).toFixed(1)}" stroke="#64748B" stroke-width="1.7"/>
+        <path data-scale-rpan d="M${(rx - 24).toFixed(1)} ${(6 + ry).toFixed(1)} Q${rx.toFixed(1)} ${(20 + ry).toFixed(1)} ${(rx + 24).toFixed(1)} ${(6 + ry).toFixed(1)} Z" fill="#FFF3ED" stroke="#7C2D12" stroke-width="1.8"/>
+        <circle cx="0" cy="-28" r="5.5" fill="#FFFFFF" stroke="#36404D" stroke-width="2"/>
+        <text x="-52" y="-42" text-anchor="middle" fill="#146C43" font-size="9.5" font-weight="700">GELDIG ✓</text>
+        <text x="52" y="-42" text-anchor="middle" fill="#7C2D12" font-size="9.5" font-weight="700">AFWIJKING ✕</text>
       </g>
 
-      <!-- 3 Dossierbakken onderaan -->
-      <g transform="translate(16, 174)">
-        <rect x="0" y="0" width="162" height="58" rx="8" fill="#EAF6EF" stroke="#76BE97" stroke-width="1.8"/>
-        <text x="12" y="22" fill="#146C43" font-size="11" font-weight="700">✓ GELDIG BEWIJS</text>
-        <text x="12" y="45" fill="#146C43" font-size="22" font-weight="700">${geldig}</text>
-        <text x="40" y="43" fill="#526071" font-size="10.5">gereed dossier</text>
+      <!-- 3 Dossierbakken rechtsonder -->
+      <g transform="translate(216, 134)">
+        <rect x="0" y="0" width="98" height="92" rx="8" fill="#EAF6EF" stroke="#76BE97" stroke-width="1.6"/>
+        <text x="49" y="22" text-anchor="middle" fill="#146C43" font-size="10" font-weight="700">✓ GELDIG</text>
+        <text x="49" y="60" text-anchor="middle" fill="#146C43" font-size="24" font-weight="700">${geldig}</text>
+        <text x="49" y="80" text-anchor="middle" fill="#526071" font-size="9.2">dossier klaar</text>
 
-        <rect x="173" y="0" width="162" height="58" rx="8" fill="#FEF6E5" stroke="#E2B354" stroke-width="1.8"/>
-        <text x="185" y="22" fill="#8F4F00" font-size="11" font-weight="700">▲ AANVULLEN (W4)</text>
-        <text x="185" y="45" fill="#8F4F00" font-size="22" font-weight="700">${aanvullen}</text>
-        <text x="213" y="43" fill="#526071" font-size="10.5">terug begeleider</text>
+        <rect x="106" y="0" width="98" height="92" rx="8" fill="#FEF6E5" stroke="#E2B354" stroke-width="1.6"/>
+        <text x="155" y="22" text-anchor="middle" fill="#8F4F00" font-size="10" font-weight="700">▲ AANVULLEN</text>
+        <text x="155" y="60" text-anchor="middle" fill="#8F4F00" font-size="24" font-weight="700">${aanvullen}</text>
+        <text x="155" y="80" text-anchor="middle" fill="#526071" font-size="9.2">voortgang W4</text>
 
-        <rect x="346" y="0" width="162" height="58" rx="8" fill="#FFF3ED" stroke="#DC8A63" stroke-width="1.8"/>
-        <text x="358" y="22" fill="#7C2D12" font-size="11" font-weight="700">✕ MELDEN (W5)</text>
-        <text x="358" y="45" fill="#7C2D12" font-size="22" font-weight="700">${ongeldig}</text>
-        <text x="386" y="43" fill="#526071" font-size="10.5">overleg school</text>
+        <rect x="212" y="0" width="98" height="92" rx="8" fill="#FFF3ED" stroke="#DC8A63" stroke-width="1.6"/>
+        <text x="261" y="22" text-anchor="middle" fill="#7C2D12" font-size="10" font-weight="700">✕ MELDEN W5</text>
+        <text x="261" y="60" text-anchor="middle" fill="#7C2D12" font-size="24" font-weight="700">${ongeldig}</text>
+        <text x="261" y="80" text-anchor="middle" fill="#526071" font-size="9.2">overleg school</text>
       </g>
     </svg>`;
   }
 
   function submitCase() {
-    const c = CASES[state.idx];
+    const set = curSet();
+    const c = set.cases[state.idx];
     if (!state.selType || !state.selVerdict || !state.selReason) {
-      state.feedback = { type: 'warn', title: 'Vul alle 3 stappen in', text: 'Kies eerst het type (W4 of W5), daarna de weging én de onderbouwing uit het fictieve reglement.' };
+      state.feedback = { type: 'warn', title: 'Vul alle 3 stappen in', text: 'Kies eerst W4 of W5, herstel daarna het oordeel en kies de onderbouwing uit het fictieve reglement.' };
       render('[data-action="submit"]');
       return;
     }
     const errs = [];
     if (state.selType !== c.correctType) {
       errs.push(c.correctType === 'W4'
-        ? 'Type: dit is tussentijdse ontwikkelgerichte feedback (B1-K2-W4), géén kwalificerend examen (W5).'
-        : 'Type: dit betreft een kwalificerend praktijkexamen (B1-K2-W5), géén tussentijdse ontwikkelgerichte feedback (W4).');
+        ? 'Rol: dit is tussentijdse ontwikkelgerichte feedback (W4), geen kwalificerend examen (W5).'
+        : 'Rol: dit betreft kwalificerende bpv-examinering (W5), geen vrijblijvende voortgangsfeedback (W4).');
     }
     if (state.selVerdict !== c.correctVerdict) {
       errs.push(c.correctVerdict === 'ongeldig'
-        ? 'Weging: bij een procedure- of instrumentfout in een examen mag je het bewijs niet goedkeuren of stilzwijgend aanvullen — meld de afwijking bij de onderwijsinstelling.'
+        ? 'Oordeel: bij een procedure-, bemensings- of instrumentfout in een examen meld je de afwijking bij school.'
         : (c.correctVerdict === 'aanvullen'
-          ? 'Weging: dit stuk mist objectiviteit of volledigheid; het is nog niet geldig, maar kan in een W4-voortgangstraject worden aangevuld.'
-          : 'Weging: dit examenbewijs voldoet aan alle criteria (objectief, volledig, actueel instrument, bevoegd getekend) en is geldig.'));
+          ? 'Oordeel: laat ontbrekende objectiviteit of parafen in een W4-dossier eerst aanvullen.'
+          : 'Oordeel: het taakbewijs voldoet aan alle objectieve en formele criteria en is geldig.'));
     }
     if (state.selReason !== c.correctReason) {
-      errs.push('Onderbouwing: open het Fictief Reglement De Linde (Art. 1 t/m 4) en kies het artikel dat precies verklaart waarom dit oordeel klopt.');
+      errs.push('Onderbouwing: controleer Art. 1–4 op de spiekkaart en kies de precieze reglementgrond.');
     }
 
     if (errs.length === 0) {
       state.results[c.id] = { type: state.selType, verdict: state.selVerdict };
       state.stampVerdict = state.selVerdict;
-      state.feedback = { type: 'ok', title: 'Bewijsweging & onderbouwing akkoord!', text: c.okMsg };
+      state.feedback = { type: 'ok', title: 'Oordeel op beoordelingsblad hersteld!', text: c.okMsg };
       SoundFX.ok();
-      if (Object.keys(state.results).length === CASES.length) {
+      if (Object.keys(state.results).length === set.cases.length) {
         state.completed = true;
         SoundFX.win();
-        if (opts && opts.onComplete) opts.onComplete(3, { errors: state.errors });
-        render('[data-action="reset"]');
+        if (opts && opts.onComplete) opts.onComplete(3, { errors: state.errors, setId: set.id });
+        render('[data-action="other-set"]');
         return;
       }
       render('[data-action="next"]');
     } else {
       state.errors++;
-      state.feedback = { type: 'err', title: 'Herstel je bewijsweging', text: errs.join(' ') + ' Pas je selectie aan en controleer opnieuw.' };
+      state.feedback = { type: 'err', title: 'Herstel je afweging', text: errs.join(' ') };
       SoundFX.err();
       render('[data-action="submit"]');
     }
   }
 
   function nextCase() {
-    if (state.idx < CASES.length - 1) {
+    const set = curSet();
+    if (state.idx < set.cases.length - 1) {
       state.idx++;
       state.selType = null;
       state.selVerdict = null;
       state.selReason = null;
       state.stampVerdict = null;
       state.feedback = null;
+      state.stepAnim = true;
       render('[data-type="W4"]');
     }
   }
 
   function render(focusSel) {
+    const set = curSet();
     const done = Object.keys(state.results).length;
-    const pct = Math.round((done / CASES.length) * 100);
-    const c = CASES[state.idx];
+    const pct = Math.round((done / set.cases.length) * 100);
+    const c = set.cases[state.idx];
     const isSolved = !!state.results[c.id];
 
     root.innerHTML = `
       <div class="status-bar" role="region" aria-label="Voortgang oefening 3">
         <div class="progress-wrap">
           <div class="progress-label">
-            <span>Voortgang: ${done} van ${CASES.length} bewijsstukken gewogen</span>
+            <span>Voortgang: ${done} van ${set.cases.length} beoordelingsbladen hersteld</span>
             <span>${pct}%</span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${prevPct}%"></div></div>
         </div>
         <div class="status-pills">
-          <button type="button" class="btn-ghost" data-open-reg>${ICONS.clipboard} Fictief reglement De Linde</button>
+          <button type="button" class="btn-ghost" data-toggle-hint aria-expanded="${state.showHint}">Hint</button>
+          <button type="button" class="btn-ghost" data-open-reg>${ICONS.clipboard} Reglement</button>
           <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
           <button type="button" class="btn-secondary" data-action="reset">${ICONS.reset} Opnieuw</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
+        <div class="case-bar">
           <div>
-            <span class="badge badge-w4">B1-K2-W4 (p. 12) · Ontwikkelgericht</span>
-            <span class="badge badge-w5">B1-K2-W5 (p. 13) · Bewaking examinering</span>
-            <h2 class="card-title" style="margin-top:5px;">Oefening 3 · Bewijs wegen en onderbouwen</h2>
-            <p class="card-desc">Beoordeel 5 bewijsstukken van student <strong>Joris van Dijk</strong> (<em>De Linde</em>). Scheid <code>W4</code> van <code>W5</code> en onderbouw met het fictieve reglement.</p>
+            <span class="badge badge-w4">B1-K2-W4 (p. 12)</span>
+            <span class="badge badge-w5">B1-K2-W5 (p. 13)</span>
+          </div>
+          <div class="case-pills" role="group" aria-label="Kies dossier-set">
+            ${SETS.map((st, i) => `
+              <button type="button" class="case-btn ${i === state.setIdx ? 'is-active' : ''}" data-switch-set="${i}" aria-pressed="${i === state.setIdx}">${st.label}</button>
+            `).join('')}
           </div>
         </div>
+
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Oefening 3 · Strijdige signalen afwegen &amp; oordeel herstellen</h2>
+            <p class="card-desc">Leg beroepstaak, twee strijdige observatiesignalen en het voorlopige beoordelingsblad naast elkaar voor <strong>${set.student}</strong> en herstel het oordeel.</p>
+          </div>
+        </div>
+
+        ${state.showHint ? `<div class="hint-box" role="note" style="margin-bottom:10px;"><strong>Hint:</strong> ${escHtml(set.hint)}</div>` : ''}
 
         ${!state.completed ? `
           <div class="workspace-split">
             <div class="workspace-left">
-              <div class="svg-stage">${svgScale()}</div>
-              <div class="evidence-paper ${state.stepAnim ? 'anim-fade' : ''}">
-                <div class="evidence-paper-meta">
-                  <span class="badge badge-neutral">Stuk ${state.idx + 1} van ${CASES.length}</span>
-                  <span><strong>${c.title}</strong></span>
+              <div class="svg-stage">${svgDesk()}</div>
+              <div class="doc-trio-grid ${state.stepAnim ? 'anim-fade' : ''}" data-testid="doc-trio">
+                <div class="doc-sheet">
+                  <h4>1. Beroepstaak</h4>
+                  <p>${escHtml(c.task)}</p>
                 </div>
-                <p style="margin:0 0 6px;font-size:0.84rem;color:var(--text-muted);">${c.meta}</p>
-                <p class="evidence-quote">${c.quote}</p>
+                <div class="doc-sheet sheet-obs">
+                  <h4>2. Strijdige signalen</h4>
+                  <div class="signal-pair">
+                    <div class="signal-chip sig-a">${escHtml(c.sigA)}</div>
+                    <div class="signal-chip sig-b">${escHtml(c.sigB)}</div>
+                  </div>
+                </div>
+                <div class="doc-sheet sheet-form">
+                  <h4>3. Beoordelings&shy;blad</h4>
+                  <p class="${isSolved ? 'struck-judgment' : ''}">${escHtml(c.draftJudgment)}</p>
+                  ${isSolved ? `<span class="fixed-judgment" data-testid="fixed-judgment">${escHtml(c.fixedJudgment)}</span>` : ''}
+                </div>
               </div>
               ${REG_SPIEKSTRIP_HTML}
             </div>
@@ -1683,68 +2066,59 @@ function mountExercise3(root, opts) {
               <div class="step-section">
                 <h3 class="step-section-title">1. Welke situatie is dit? (Scheid W4 van W5)</h3>
                 <div class="pill-row">
-                  <button type="button" class="pill-choice ${state.selType === 'W4' ? 'selected' : ''}" data-type="W4" ${isSolved ? 'disabled' : ''}>
-                    ● Ontwikkelgerichte feedback (W4)
-                  </button>
-                  <button type="button" class="pill-choice ${state.selType === 'W5' ? 'selected' : ''}" data-type="W5" ${isSolved ? 'disabled' : ''}>
-                    ◆ Bewaking bpv-examinering (W5)
-                  </button>
+                  <button type="button" class="pill-choice ${state.selType === 'W4' ? 'selected' : ''}" data-type="W4" ${isSolved ? 'disabled' : ''}>● Ontwikkelgericht (W4)</button>
+                  <button type="button" class="pill-choice ${state.selType === 'W5' ? 'selected' : ''}" data-type="W5" ${isSolved ? 'disabled' : ''}>◆ Examinering (W5)</button>
                 </div>
               </div>
 
               <div class="step-section">
-                <h3 class="step-section-title">2. Wat is jouw bewijsweging?</h3>
+                <h3 class="step-section-title">2. Herstel het oordeel op het beoordelingsblad:</h3>
                 <div class="pill-row">
-                  <button type="button" class="pill-choice ${state.selVerdict === 'geldig' ? 'selected' : ''}" data-verdict="geldig" ${isSolved ? 'disabled' : ''}>
-                    ✓ Geldig bewijs
-                  </button>
-                  <button type="button" class="pill-choice ${state.selVerdict === 'aanvullen' ? 'selected' : ''}" data-verdict="aanvullen" ${isSolved ? 'disabled' : ''}>
-                    ▲ Aanvullen
-                  </button>
-                  <button type="button" class="pill-choice ${state.selVerdict === 'ongeldig' ? 'selected' : ''}" data-verdict="ongeldig" ${isSolved ? 'disabled' : ''}>
-                    ✕ Ongeldig — melden school
-                  </button>
+                  <button type="button" class="pill-choice ${state.selVerdict === 'geldig' ? 'selected' : ''}" data-verdict="geldig" ${isSolved ? 'disabled' : ''}>✓ Geldig</button>
+                  <button type="button" class="pill-choice ${state.selVerdict === 'aanvullen' ? 'selected' : ''}" data-verdict="aanvullen" ${isSolved ? 'disabled' : ''}>▲ Aanvullen</button>
+                  <button type="button" class="pill-choice ${state.selVerdict === 'ongeldig' ? 'selected' : ''}" data-verdict="ongeldig" ${isSolved ? 'disabled' : ''}>✕ Melden school</button>
                 </div>
               </div>
 
               <div class="step-section">
-                <h3 class="step-section-title">3. Onderbouw met het fictieve reglement van De Linde:</h3>
+                <h3 class="step-section-title">3. Vervang de onjuiste onderbouwing (Fictief Reglement De Linde):</h3>
                 <div class="choice-list">
                   ${c.reasons.map((r, i) => `
                     <button type="button" class="choice-btn ${state.selReason === r.id ? 'selected' : ''}" data-reason="${r.id}" ${isSolved ? 'disabled' : ''}>
                       <span class="choice-key">${i + 1}</span>
-                      <span>${r.text}</span>
+                      <span>${escHtml(r.text)}</span>
                     </button>
                   `).join('')}
                 </div>
               </div>
 
               ${state.feedback ? `
-                <div class="feedback-box feedback-${state.feedback.type} ${state.feedback.type === 'err' ? 'anim-shake' : 'anim-fade'}" role="status" aria-live="polite">
+                <div class="feedback-box feedback-${state.feedback.type} ${state.feedback.type === 'err' ? 'anim-shake' : ''}" role="status" aria-live="polite">
                   <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : (state.feedback.type === 'err' ? '✕' : '!')}</span>
-                  <div class="feedback-body">
-                    <strong>${escHtml(state.feedback.title)}</strong>
-                    <p>${escHtml(state.feedback.text)}</p>
-                  </div>
+                  <div class="feedback-body"><strong>${escHtml(state.feedback.title)}</strong><p>${escHtml(state.feedback.text)}</p></div>
                 </div>
               ` : ''}
 
               <div class="action-row">
                 <button type="button" class="btn-ghost" data-open-reg-inline>${ICONS.clipboard} Open reglement</button>
                 ${!isSolved
-                  ? `<button type="button" class="btn-primary" data-action="submit">Controleer bewijsweging</button>`
-                  : (state.idx < CASES.length - 1 ? `<button type="button" class="btn-primary" data-action="next">Volgende bewijsstuk →</button>` : '')
+                  ? `<button type="button" class="btn-primary" data-action="submit">Herstel &amp; controleer oordeel</button>`
+                  : (state.idx < set.cases.length - 1 ? `<button type="button" class="btn-primary" data-action="next">Volgende dossier →</button>` : '')
                 }
               </div>
             </div>
           </div>
         ` : `
-          <div class="svg-stage" style="max-width:560px;margin:0 auto 14px;">${svgScale()}</div>
+          <div class="svg-stage" style="max-width:560px;margin:0 auto 14px;">${svgDesk()}</div>
           <div class="feedback-box feedback-ok anim-pop" role="status">
             <span class="feedback-icon" aria-hidden="true">✓</span>
             <div class="feedback-body">
-              <strong>Oefening 3 voltooid — Alle 5 bewijsstukken gewogen en onderbouwd!</strong>
-              <p>Je hebt ontwikkelgerichte feedback (<code>B1-K2-W4</code>) zuiver gescheiden van kwalificerende bpv-examinering (<code>B1-K2-W5</code>) en elke afwijking onderbouwd met het fictieve reglement. Aantal fouten: ${state.errors}.</p>
+              <strong>Oefening 3 voltooid — Alle ${set.cases.length} beoordelingsbladen van ${set.student} hersteld!</strong>
+              <p>Je hebt strijdige signalen zuiver afgewogen, W4 van W5 gescheiden en elk onjuist onderbouwd oordeel hersteld (fouten: ${state.errors}).</p>
+              <div class="action-row">
+                <span></span>
+                <button type="button" class="btn-primary" data-action="other-set">Oefen andere dossier-set →</button>
+              </div>
             </div>
           </div>
         `}
@@ -1763,41 +2137,26 @@ function mountExercise3(root, opts) {
     if (inReg) inReg.addEventListener('click', e => openReglementModal(e.currentTarget));
     const spReg = root.querySelector('[data-open-reg-spiek]');
     if (spReg) spReg.addEventListener('click', e => openReglementModal(e.currentTarget));
-    root.querySelector('[data-action="reset"]').addEventListener('click', () => reset('[data-type="W4"]'));
+    root.querySelector('[data-toggle-hint]').addEventListener('click', () => { state.showHint = !state.showHint; render('[data-toggle-hint]'); });
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => loadSet(state.completed ? (state.setIdx + 1) % SETS.length : state.setIdx, '[data-type="W4"]'));
+    root.querySelectorAll('[data-switch-set]').forEach(b => b.addEventListener('click', () => loadSet(Number(b.getAttribute('data-switch-set')), '[data-type="W4"]')));
+    const os = root.querySelector('[data-action="other-set"]');
+    if (os) os.addEventListener('click', () => loadSet((state.setIdx + 1) % SETS.length, '[data-type="W4"]'));
 
-    root.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => {
-      const v = b.getAttribute('data-type');
-      state.selType = v;
-      state.stepAnim = false;
-      render(`[data-type="${v}"]`);
-    }));
-    root.querySelectorAll('[data-verdict]').forEach(b => b.addEventListener('click', () => {
-      const v = b.getAttribute('data-verdict');
-      state.selVerdict = v;
-      state.stepAnim = false;
-      render(`[data-verdict="${v}"]`);
-    }));
-    root.querySelectorAll('[data-reason]').forEach(b => b.addEventListener('click', () => {
-      const v = b.getAttribute('data-reason');
-      state.selReason = v;
-      state.stepAnim = false;
-      render(`[data-reason="${v}"]`);
-    }));
+    root.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => { state.selType = b.getAttribute('data-type'); state.stepAnim = false; render(`[data-type="${state.selType}"]`); }));
+    root.querySelectorAll('[data-verdict]').forEach(b => b.addEventListener('click', () => { state.selVerdict = b.getAttribute('data-verdict'); state.stepAnim = false; render(`[data-verdict="${state.selVerdict}"]`); }));
+    root.querySelectorAll('[data-reason]').forEach(b => b.addEventListener('click', () => { state.selReason = b.getAttribute('data-reason'); state.stepAnim = false; render(`[data-reason="${state.selReason}"]`); }));
     const sub = root.querySelector('[data-action="submit"]');
     if (sub) sub.addEventListener('click', () => { state.stepAnim = false; submitCase(); });
     const nxt = root.querySelector('[data-action="next"]');
-    if (nxt) nxt.addEventListener('click', () => { state.stepAnim = true; nextCase(); });
+    if (nxt) nxt.addEventListener('click', nextCase);
 
     bindArrowKeys(root);
     restoreFocus(root, focusSel);
   }
 
-  reset();
+  loadSet(0);
 }
-
-/* =========================================================================
-   OEFENING 4 — Werkbegeleider coachen (volwassen flat-vector SVG + gelijkwaardige opties)
-   ========================================================================= */
 
 
     document.addEventListener('DOMContentLoaded', () => {

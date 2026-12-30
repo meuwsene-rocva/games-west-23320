@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 2 · Individueel leerplan bijstellen — MBO College West</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
-  
-  
-  
   <style>
 :root {
   --text: #36404D;
@@ -1243,6 +1240,79 @@ body.is-embed .hint-box { padding: 7px 10px; font-size: 0.82rem; }
   .cert-shell, .anim-pop, .anim-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
+
+/* ===== H87: Lokale lettertypestapel + oefenwerkplaats-stijlen ===== */
+html, body {
+  font-family: 'Figtree', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.svg-beacon { animation: pulseBeacon 1.4s ease-in-out infinite; }
+.svg-slide { transition: transform 0.45s cubic-bezier(.22,.85,.32,1), opacity 0.3s ease; }
+.anim-stamp { transform-box: fill-box; transform-origin: center; }
+@keyframes stampCardDrop {
+  0% { opacity: 0; transform: scale(1.22) rotate(-5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+.anim-stamp-card { animation: stampCardDrop 0.28s cubic-bezier(.2,.85,.35,1.1) both; transform-box: fill-box; transform-origin: center; }
+
+.doc-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.doc-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-top: 4px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.83rem;
+}
+.doc-sheet.sheet-obs { border-top-color: var(--warn); background: #FFFCF4; }
+.doc-sheet.sheet-form { border-top-color: var(--w4); background: #FFFFFF; }
+.doc-sheet h4 { margin: 0 0 4px; font-size: 0.81rem; color: var(--text); text-transform: uppercase; letter-spacing: 0.02em; }
+.doc-sheet p { margin: 0; color: var(--text); line-height: 1.38; }
+.signal-pair { display: grid; gap: 5px; margin-top: 4px; }
+.signal-chip {
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.signal-chip.sig-a { border-left: 3px solid var(--w4); }
+.signal-chip.sig-b { border-left: 3px solid var(--err); background: var(--err-bg); }
+.struck-judgment { text-decoration: line-through; color: var(--err); opacity: 0.78; }
+.fixed-judgment { display: block; margin-top: 4px; font-weight: 700; color: var(--ok); }
+
+.dossier-link-box {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.dossier-link-row {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #E5DEC8;
+}
+.dossier-link-row:last-child { border-bottom: none; }
+
+@media (max-width: 780px) {
+  .doc-trio-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .doc-trio-grid { gap: 6px; }
+body.is-embed .doc-sheet { padding: 7px 7px; font-size: 0.78rem; }
+body.is-embed .doc-sheet h4 { font-size: 0.71rem; letter-spacing: 0; overflow-wrap: break-word; }
+body.is-embed .signal-chip { padding: 4px 6px; font-size: 0.76rem; }
+
 /* Print styles for certificate */
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
@@ -1493,11 +1563,12 @@ function animateSvgWidth(root, selector, prevW, nextW) {
   });
 }
 
-function animateSvgClimate(root, prevTrust, nextTrust) {
+function animateSvgClimate(root, prevTrust, nextTrust, baseY, maxH) {
   const el = root.querySelector('[data-climate-bar]');
   if (!el || prevTrust === nextTrust) return;
-  const toH = t => Math.round(92 * t / 100);
-  const toY = t => 92 + (92 - toH(t));
+  const bY = baseY || 92, mH = maxH || 92;
+  const toH = t => Math.round(mH * t / 100);
+  const toY = t => bY + (mH - toH(t));
   const start = performance.now();
   const dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 380;
   function tick(now) {
@@ -1581,6 +1652,8 @@ function mountExercise2(root, opts) {
       intake: 'Conceptnotitie Samira: “Ik wil deze periode groeien in het contact met bewoners op Wilg.” Roosterregel De Linde: per 2 praktijkdiensten is er ruimte voor 1 begeleide oefenkans.',
       startShifts: 3,
       reducedShifts: 1,
+      missedNote: 'Praktijkbewijs dienst 1: Mevr. De Vries had pijn — gepland LSD-gesprek uitgesteld (1 taak gemist).',
+      missedShiftEffect: 'Taak schuift door naar volgende dienst → extra druk, nog maar 1 begeleide dienst/wk over!',
       minCount: 2,
       hint: 'Een toetsbaar en haalbaar leerdoel bevat concreet gedrag dat past bij afdeling Wilg, een haalbaar aantal binnen het beschikbare dienstenrooster, een vaste termijn en een ondertekend bewijsstuk.',
       actions: [
@@ -1617,6 +1690,8 @@ function mountExercise2(root, opts) {
       intake: 'Conceptnotitie Noah: “Ik wil sterker worden in het begeleiden van groepsmomenten op Esdoorn.” Roosterregel De Linde: per 2 praktijkdiensten is er ruimte voor 1 begeleide groepsactiviteit.',
       startShifts: 4,
       reducedShifts: 1,
+      missedNote: 'Praktijkbewijs dienst 1: Huiskamer bezet door fysio — groepsactiviteit vervallen (1 taak gemist).',
+      missedShiftEffect: 'Taak schuift door naar volgende dienst → drukker rooster, nog maar 1 begeleide dienst/wk over!',
       minCount: 2,
       hint: 'Stem de handeling af op afdeling Esdoorn (kleinschalige huiskameractiviteit), reken uit hoeveel begeleide kansen er passen in het huidige rooster en kies een objectief, ondertekend bewijsstuk.',
       actions: [
@@ -1662,7 +1737,8 @@ function mountExercise2(root, opts) {
       evidenceId: '',
       savedGoal: null,       // { actionId, countId, termId, evidenceId, shiftsAtSave }
       needsRebalance: false, // true zodra opgeslagen doel door dienstenkrimp onhaalbaar werd
-      rebalancedOnce: false, // true nadat een verlaagd rooster opnieuw haalbaar is bijgesteld
+      rebalancedOnce: false,
+      taskMissed: false,
       showHint: false,
       errors: 0,
       feedback: null,
@@ -1757,8 +1833,11 @@ function mountExercise2(root, opts) {
 
   function triggerRoosterKrimp() {
     const c = currentCase();
+    state.taskMissed = true;
     if (state.shiftsPerWeek > c.reducedShifts) {
       changeShifts(c.reducedShifts - state.shiftsPerWeek);
+    } else {
+      render('[data-action="submit"]');
     }
   }
 
@@ -1822,56 +1901,68 @@ function mountExercise2(root, opts) {
     const maxChances = calcMaxChances(state.shiftsPerWeek, weeks);
     const reqNum = cntObj && cntObj.num ? cntObj.num : 0;
     const barMax = Math.max(8, maxChances, reqNum);
-    const capW = Math.round((maxChances / barMax) * 210);
-    const reqW = Math.round((reqNum / barMax) * 210);
+    const capW = Math.round((maxChances / barMax) * 204);
+    const reqW = Math.round((reqNum / barMax) * 204);
     const overCap = reqNum > 0 && reqNum > maxChances;
+    const shiftWord = state.shiftsPerWeek === 1 ? 'dienst' : 'diensten';
+    const showMissed = state.taskMissed || state.shiftsPerWeek < c.startShifts;
 
     const statusFill = state.needsRebalance ? '#FEF6E5' : (state.completed ? '#EAF6EF' : (state.lastCheckOk ? '#EAF6EF' : '#FFFFFF'));
     const statusStroke = state.needsRebalance ? '#E2B354' : (state.completed || state.lastCheckOk ? '#146C43' : '#CBD5E1');
     const statusLabel = state.needsRebalance
-      ? '▲ BIJSTELLING VEREIST (ROOSTER TE KRAP)'
-      : (state.completed ? '✓ BIJGESTELD & HAALBAAR NA KRIMP' : (state.lastCheckOk ? '✓ VASTGELEGD (TEST NU DIENSTENKRIMP)' : 'CONCEPT — STEL 4 BOUWSTENEN SAMEN'));
+      ? '▲ BIJSTELLING VEREIST — VOLGENDE DIENST OVERVOL'
+      : (state.completed ? '✓ LEERPLAN AANGEPAST · VOLGENDE DIENST HAALBAAR' : (state.lastCheckOk ? '✓ VASTGELEGD — VERWERK NU GEMISTE TAAK / KRIMP' : 'LEERPLANBUREAU — STEL 4 BOUWSTENEN SAMEN'));
     const statusColor = state.needsRebalance ? '#8F4F00' : (state.completed || state.lastCheckOk ? '#146C43' : '#526071');
 
+    const nextShiftFill = state.needsRebalance ? '#FFF3ED' : (state.completed ? '#EAF6EF' : '#F8FAFC');
+    const nextShiftStroke = state.needsRebalance ? '#7C2D12' : (state.completed ? '#146C43' : '#94A3B8');
+
     return `
-    <svg viewBox="0 0 540 232" role="img" aria-label="Leerplan- en dienstenbord Woonzorgcentrum De Linde">
-      <rect x="4" y="4" width="532" height="224" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-      <rect x="4" y="4" width="532" height="36" rx="12" fill="#36404D"/>
-      <rect x="4" y="28" width="532" height="12" fill="#36404D"/>
-      <text x="18" y="27" fill="#FFFFFF" font-size="12.2" font-weight="700">LEERPLAN &amp; DIENSTENROOSTER · ${escHtml(c.student.toUpperCase())}</text>
-      <text x="522" y="27" text-anchor="end" fill="#E2E8F0" font-size="11.2" font-weight="600">${state.shiftsPerWeek} ${state.shiftsPerWeek === 1 ? 'dienst' : 'diensten'}/wk</text>
+    <svg viewBox="0 0 540 264" role="img" aria-label="Praktijkbureau met leerplan, praktijkbewijs en verschuivende diensten">
+      <!-- Houten praktijkbureau -->
+      <rect x="2" y="2" width="536" height="260" rx="12" fill="#EDE7DC" stroke="#C8BFA8" stroke-width="1.5"/>
+      <rect x="10" y="10" width="520" height="34" rx="8" fill="#36404D"/>
+      <text x="22" y="31" fill="#FFFFFF" font-size="12" font-weight="700">PRAKTIJKBUREAU DE LINDE · ${escHtml(c.student.toUpperCase())}</text>
+      <text x="518" y="31" text-anchor="end" fill="#E2E8F0" font-size="11" font-weight="600">${state.shiftsPerWeek} ${shiftWord}/wk</text>
 
-      <!-- Linker paneel: Roostercapaciteit -->
-      <rect x="16" y="50" width="244" height="114" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-      <text x="28" y="70" fill="#36404D" font-size="11.5" font-weight="700">BESCHIKBARE DIENSTEN (DE LINDE)</text>
-      <text x="28" y="88" fill="#526071" font-size="10.8">${state.shiftsPerWeek} ${state.shiftsPerWeek === 1 ? 'dienst' : 'diensten'}/wk × ${weeks} wk = ${totalShifts} diensten</text>
-      <text x="28" y="106" fill="#0F766E" font-size="11" font-weight="700">Max. begeleide kansen: ${maxChances} (1 per 2 diensten)</text>
-      <rect x="28" y="116" width="210" height="11" rx="5.5" fill="#E2E8F0"/>
-      <rect class="svg-smooth-bar" x="28" y="116" width="${capW}" height="11" rx="5.5" fill="#0F766E"/>
-      <text x="28" y="143" fill="${overCap ? '#7C2D12' : '#526071'}" font-size="10.5" font-weight="700">Gevraagd: ${reqNum ? reqNum + '×' : 'nog kiezen'}${overCap ? ' (past niet!)' : ''}</text>
-      <rect x="28" y="148" width="210" height="8" rx="4" fill="#E2E8F0"/>
-      <rect class="svg-smooth-bar" x="28" y="148" width="${reqW}" height="8" rx="4" fill="${overCap ? '#7C2D12' : '#1E40AF'}"/>
+      <!-- Linksboven: Diensten & Capaciteit -->
+      <rect x="14" y="52" width="248" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="24" y="70" fill="#36404D" font-size="11" font-weight="700">ROOSTERCAPACITEIT (${state.shiftsPerWeek} ${shiftWord}/wk)</text>
+      <text x="24" y="86" fill="#526071" font-size="10.2">${state.shiftsPerWeek} × ${weeks} wk = ${totalShifts} diensten → max. ${maxChances} kansen</text>
+      <rect x="24" y="94" width="204" height="10" rx="5" fill="#E2E8F0"/>
+      <rect class="svg-smooth-bar" x="24" y="94" width="${capW}" height="10" rx="5" fill="#0F766E"/>
+      <text x="24" y="122" fill="${overCap ? '#7C2D12' : '#526071'}" font-size="10.2" font-weight="700">Gevraagd in doel: ${reqNum ? reqNum + '×' : 'nog kiezen'}${overCap ? ' (past niet!)' : ''}</text>
+      <rect x="24" y="129" width="204" height="9" rx="4.5" fill="#E2E8F0"/>
+      <rect class="svg-smooth-bar" x="24" y="129" width="${reqW}" height="9" rx="4.5" fill="${overCap ? '#7C2D12' : '#1E40AF'}"/>
 
-      <!-- Rechter paneel: 4 bouwstenen status -->
-      <rect x="272" y="50" width="252" height="114" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-      <text x="284" y="70" fill="#36404D" font-size="11.5" font-weight="700">4 BOUWSTENEN LEERDOEL</text>
-      ${[
-        { label: '1. Handeling', filled: !!state.actionId },
-        { label: '2. Aantal', filled: !!state.countId },
-        { label: '3. Termijn', filled: !!state.termId },
-        { label: '4. Bewijs', filled: !!state.evidenceId }
-      ].map((b, idx) => {
-        const y = 84 + idx * 19;
-        return `
-          <rect x="284" y="${y}" width="228" height="15" rx="4" fill="${b.filled ? '#EEF4FF' : '#F1F5F9'}"/>
-          <text x="292" y="${y + 11}" fill="${b.filled ? '#1E40AF' : '#64748B'}" font-size="10.5" font-weight="700">${b.filled ? '● ' : '○ '}${b.label}</text>
-          <text x="504" y="${y + 11}" text-anchor="end" fill="${b.filled ? '#1E40AF' : '#94A3B8'}" font-size="10">${b.filled ? 'ingevuld' : 'open'}</text>
-        `;
-      }).join('')}
+      <!-- Rechtsboven: Zichtbaar effect gemiste taak -> Volgende dienst! -->
+      <rect x="272" y="52" width="254" height="104" rx="8" fill="#FFFDF7" stroke="#D9CFAF" stroke-width="1.5"/>
+      <!-- Paperclip accent -->
+      <path d="M286 48 v14 a4 4 0 0 0 8 0 v-10" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="302" y="69" fill="#36404D" font-size="10.8" font-weight="700">EFFECT PRAKTIJKBEWIJS OP DIENSTEN</text>
 
-      <!-- Statusbalk onderaan -->
-      <rect x="16" y="176" width="508" height="38" rx="8" fill="${statusFill}" stroke="${statusStroke}" stroke-width="1.8"/>
-      <text x="270" y="200" text-anchor="middle" fill="${statusColor}" font-size="11.5" font-weight="700">${statusLabel}</text>
+      <!-- Dienst 1 kaartje -->
+      <rect x="282" y="79" width="102" height="66" rx="6" fill="${showMissed ? '#FFF3ED' : '#EAF6EF'}" stroke="${showMissed ? '#7C2D12' : '#76BE97'}" stroke-width="1.5"/>
+      <text x="290" y="95" fill="#36404D" font-size="10" font-weight="700">Dienst 1</text>
+      <text x="290" y="112" fill="${showMissed ? '#7C2D12' : '#146C43'}" font-size="9.6" font-weight="700">${showMissed ? '✕ Taak gemist' : '✓ Gepland'}</text>
+      <text x="290" y="129" fill="#526071" font-size="8.8">${showMissed ? 'Schuift door →' : 'Normale druk'}</text>
+
+      <!-- Doorschuifpijl -->
+      <path d="M388 112 L408 112 M403 107 L409 112 L403 117" fill="none" stroke="${showMissed ? '#E4002B' : '#94A3B8'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Volgende dienst kaartje -->
+      <rect x="414" y="79" width="102" height="66" rx="6" fill="${nextShiftFill}" stroke="${nextShiftStroke}" stroke-width="1.7"/>
+      <text x="422" y="95" fill="#36404D" font-size="10" font-weight="700">Volgende dienst</text>
+      <text x="422" y="112" fill="${state.needsRebalance ? '#7C2D12' : (state.completed ? '#146C43' : '#526071')}" font-size="9.5" font-weight="700">${state.needsRebalance ? '▲ +1 taak (vol!)' : (state.completed ? '✓ Hersteld' : (showMissed ? '▲ Extra taak' : 'Ruimte vrij'))}</text>
+      <text x="422" y="129" fill="#526071" font-size="8.8">${state.needsRebalance ? 'Doel aanpassen' : (state.completed ? 'Haalbaar plan' : 'Begeleide kans')}</text>
+
+      <!-- Praktijkbewijs-strook onderaan -->
+      <rect x="14" y="166" width="512" height="36" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="24" y="188" fill="#36404D" font-size="10.2" font-weight="600">${escHtml(showMissed ? c.missedNote : 'Praktijkbewijs: rooster op startcapaciteit — klik “Verwerk gemiste taak” of pas diensten aan.')}</text>
+
+      <!-- Statusbalk -->
+      <rect x="14" y="212" width="512" height="38" rx="8" fill="${statusFill}" stroke="${statusStroke}" stroke-width="1.8"/>
+      <text x="270" y="236" text-anchor="middle" fill="${statusColor}" font-size="11.2" font-weight="700">${statusLabel}</text>
     </svg>`;
   }
 
@@ -2003,7 +2094,7 @@ function mountExercise2(root, opts) {
 
             <div class="action-row">
               ${canSimulateDrop
-                ? `<button type="button" class="btn-secondary" data-action="simulate-drop">Simuleer roosterwijziging (${c.reducedShifts} dienst/wk)</button>`
+                ? `<button type="button" class="btn-secondary" data-action="simulate-drop">Verwerk gemiste taak (volgende dienst krapper)</button>`
                 : (state.completed
                     ? `<button type="button" class="btn-secondary" data-action="other-case">Oefen andere casus →</button>`
                     : '<span></span>')
@@ -2018,7 +2109,7 @@ function mountExercise2(root, opts) {
     animateProgress(root, prevPct, pct);
     prevPct = pct;
 
-    root.querySelector('[data-action="reset"]').addEventListener('click', () => loadCase(state.caseIdx, '#ex2-action'));
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => loadCase(state.completed ? (state.caseIdx + 1) % CASES.length : state.caseIdx, '#ex2-action'));
     root.querySelector('[data-toggle-hint]').addEventListener('click', () => { state.showHint = !state.showHint; render('[data-toggle-hint]'); });
     root.querySelectorAll('[data-switch-case]').forEach(b => b.addEventListener('click', () => loadCase(Number(b.getAttribute('data-switch-case')), '#ex2-action')));
     root.querySelector('[data-shift-dec]').addEventListener('click', () => changeShifts(-1));

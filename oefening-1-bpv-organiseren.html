@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 1 · Bpv organiseren — MBO College West</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ED1A3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27%23FFFFFF%27 font-family=%27Arial,sans-serif%27 font-size=%2716%27 font-weight=%27700%27%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
 :root {
   --text: #36404D;
@@ -1066,6 +1063,256 @@ body.is-embed .evidence-quote { font-size: 0.88rem; }
 body.is-embed .action-row { margin-top: 4px; }
 body.is-embed .action-row button { min-height: 40px; padding: 6px 13px; }
 
+
+/* ===== H33: Compacte bouwstenen, rooster-stepper, hint-box, casus-switcher ===== */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.case-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.case-btn:hover { background: var(--bg); }
+.case-btn.is-active {
+  background: var(--text);
+  color: #FFFFFF;
+  border-color: var(--text);
+}
+.hint-box {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid var(--text-muted);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.shift-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border-strong);
+}
+.shift-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-mini-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+.step-mini-btn:hover:not(:disabled) { background: var(--bg); border-color: var(--text); }
+.shift-readout {
+  min-width: 118px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.builder-field {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+}
+.builder-field label, .builder-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.builder-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.builder-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.goal-preview {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w4);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.92rem;
+}
+.goal-preview.needs-adjust {
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+.goal-preview.is-valid {
+  border-left-color: var(--ok);
+  background: var(--ok-bg);
+}
+.objection-banner {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.compact-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.compact-slot-btn {
+  min-height: 78px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  font-size: 0.84rem;
+}
+.compact-slot-btn:hover:not(:disabled) { border-color: var(--w5); background: #F6F9FF; }
+.compact-slot-btn.selected {
+  border-color: var(--w5);
+  background: var(--w5-bg);
+  box-shadow: inset 0 0 0 1px var(--w5);
+}
+.compact-slot-btn.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.compact-slot-btn.is-wrong { border-color: var(--err); background: var(--err-bg); }
+
+@media (max-width: 720px) {
+  .builder-grid, .compact-slot-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .case-bar { margin-bottom: 6px; }
+body.is-embed .shift-control { padding: 7px 10px; }
+body.is-embed .builder-field { padding: 8px 9px; }
+body.is-embed .builder-select { min-height: 36px; font-size: 0.83rem; }
+body.is-embed .hint-box { padding: 7px 10px; font-size: 0.82rem; }
+@media print {
+  .cert-shell, .anim-pop, .anim-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+
+/* ===== H87: Lokale lettertypestapel + oefenwerkplaats-stijlen ===== */
+html, body {
+  font-family: 'Figtree', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.svg-beacon { animation: pulseBeacon 1.4s ease-in-out infinite; }
+.svg-slide { transition: transform 0.45s cubic-bezier(.22,.85,.32,1), opacity 0.3s ease; }
+.anim-stamp { transform-box: fill-box; transform-origin: center; }
+@keyframes stampCardDrop {
+  0% { opacity: 0; transform: scale(1.22) rotate(-5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+.anim-stamp-card { animation: stampCardDrop 0.28s cubic-bezier(.2,.85,.35,1.1) both; transform-box: fill-box; transform-origin: center; }
+
+.doc-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.doc-sheet {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-top: 4px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.83rem;
+}
+.doc-sheet.sheet-obs { border-top-color: var(--warn); background: #FFFCF4; }
+.doc-sheet.sheet-form { border-top-color: var(--w4); background: #FFFFFF; }
+.doc-sheet h4 { margin: 0 0 4px; font-size: 0.81rem; color: var(--text); text-transform: uppercase; letter-spacing: 0.02em; }
+.doc-sheet p { margin: 0; color: var(--text); line-height: 1.38; }
+.signal-pair { display: grid; gap: 5px; margin-top: 4px; }
+.signal-chip {
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.signal-chip.sig-a { border-left: 3px solid var(--w4); }
+.signal-chip.sig-b { border-left: 3px solid var(--err); background: var(--err-bg); }
+.struck-judgment { text-decoration: line-through; color: var(--err); opacity: 0.78; }
+.fixed-judgment { display: block; margin-top: 4px; font-weight: 700; color: var(--ok); }
+
+.dossier-link-box {
+  background: #FFFDF7;
+  border: 1.5px solid #D9CFAF;
+  border-left: 5px solid var(--w5);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.dossier-link-row {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #E5DEC8;
+}
+.dossier-link-row:last-child { border-bottom: none; }
+
+@media (max-width: 780px) {
+  .doc-trio-grid { grid-template-columns: 1fr; }
+}
+body.is-embed .doc-trio-grid { gap: 6px; }
+body.is-embed .doc-sheet { padding: 7px 7px; font-size: 0.78rem; }
+body.is-embed .doc-sheet h4 { font-size: 0.71rem; letter-spacing: 0; overflow-wrap: break-word; }
+body.is-embed .signal-chip { padding: 4px 6px; font-size: 0.76rem; }
+
 /* Print styles for certificate */
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
@@ -1316,11 +1563,12 @@ function animateSvgWidth(root, selector, prevW, nextW) {
   });
 }
 
-function animateSvgClimate(root, prevTrust, nextTrust) {
+function animateSvgClimate(root, prevTrust, nextTrust, baseY, maxH) {
   const el = root.querySelector('[data-climate-bar]');
   if (!el || prevTrust === nextTrust) return;
-  const toH = t => Math.round(92 * t / 100);
-  const toY = t => 92 + (92 - toH(t));
+  const bY = baseY || 92, mH = maxH || 92;
+  const toH = t => Math.round(mH * t / 100);
+  const toY = t => bY + (mH - toH(t));
   const start = performance.now();
   const dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 380;
   function tick(now) {
@@ -1395,345 +1643,465 @@ function bindArrowKeys(root) {
    ========================================================================= */
 function mountExercise1(root, opts) {
   activeExerciseContext = 1;
-  const STUDENTS = [
-    { id: 'mila', name: 'Mila Hendriks', level: 'BOL niv. 3 · 1e jaar', need: 'Basiszorg leren; heeft veel structuur en een ervaren begeleider nodig.', targetSlot: 'esdoorn' },
-    { id: 'daan', name: 'Daan Peters', level: 'BBL niv. 4 · 2e jaar', need: 'Complexe zorg & coördinatie; kan al zelfstandig deeltaken oppakken.', targetSlot: 'berk-lotte' },
-    { id: 'youssef', name: 'Youssef Amrani', level: 'BOL niv. 3 · MZ', need: 'Begeleiden van groepsactiviteiten en welzijnsondersteuning.', targetSlot: 'wilg' }
+
+  const VARIANTS = [
+    {
+      id: 'varA',
+      label: 'Variant A · Dienstwissel Esdoorn',
+      hint: 'Koppel elke student aan een afdeling met vrije capaciteit én het passende leerdoel. Als Karim straks avonddienst krijgt, mag 1e-jaars Mila alleen overdag stage lopen: verplaats haar dan naar een ervaren dagbegeleider op Esdoorn.',
+      students: [
+        { id: 'mila', name: 'Mila Hendriks', level: 'BOL niv. 3 · 1e jaar · Dag', need: 'Basiszorg leren; mag alleen dagdiensten lopen.', targetSlot: 'esdoorn-karim', targetGoal: 'g_basis' },
+        { id: 'daan', name: 'Daan Peters', level: 'BBL niv. 4 · 2e jaar · Dag', need: 'Complexe PG-zorg en dienstoverdracht coördineren.', targetSlot: 'berk-lotte', targetGoal: 'g_complex' },
+        { id: 'youssef', name: 'Youssef Amrani', level: 'BOL niv. 3 · MZ · Dag', need: 'Groepsactiviteiten en welzijn organiseren.', targetSlot: 'wilg-roos', targetGoal: 'g_welzijn' }
+      ],
+      goals: [
+        { id: 'g_basis', label: 'Basiszorg ADL onder begeleiding (niv. 3)' },
+        { id: 'g_complex', label: 'Dienstoverdracht & PG-coördinatie (niv. 4)' },
+        { id: 'g_welzijn', label: 'Groepsactiviteit & welzijn begeleiden (MZ)' }
+      ],
+      slots: [
+        { id: 'esdoorn-karim', dept: 'Esdoorn · Basis', mentor: 'Karim', shift: 'Dag', cap: '1/2 vrij', trap: false },
+        { id: 'berk-lotte', dept: 'Berk · PG Complex', mentor: 'Lotte', shift: 'Dag', cap: '0/2 vrij', trap: false },
+        { id: 'berk-sanne', dept: 'Berk · PG Complex', mentor: 'Sanne', shift: 'Dag', cap: '2/2 VOL!', trap: true },
+        { id: 'wilg-roos', dept: 'Wilg · Dagbesteding', mentor: 'Roos', shift: 'Dag', cap: '1/2 vrij', trap: false }
+      ],
+      shiftChange: {
+        affectedSlot: 'esdoorn-karim',
+        affectedStudent: 'mila',
+        newShiftLabel: 'Avond!',
+        alertTitle: 'Dienstwijziging Esdoorn: Karim gaat naar avonddienst!',
+        alertText: 'Mila (1e-jaars BOL) mag alleen overdag werken. Haar plaatsing bij Karim op Esdoorn vervalt nu. Herplaats Mila naar een beschikbare dagbegeleider die past bij haar leerdoel basiszorg.',
+        backupSlot: { id: 'esdoorn-eva', dept: 'Esdoorn · Basis', mentor: 'Eva (invaller Dag)', shift: 'Dag', cap: '1/2 vrij', trap: false },
+        targetAfterChange: 'esdoorn-eva',
+        recoverMsg: 'Uitstekend opgelost! Mila blijft op Esdoorn werken aan haar basiszorg-leerdoel, nu onder dagbegeleider Eva.'
+      }
+    },
+    {
+      id: 'varB',
+      label: 'Variant B · Dienstwissel Berk',
+      hint: 'Let op capaciteit (Sanne zit vol) en koppel het juiste leerdoel aan elke student. Na de dienstwissel van Lotte naar nachtdienst heeft Daan een bevoegde dagbegeleider op niveau 4 op afdeling Berk nodig.',
+      students: [
+        { id: 'mila', name: 'Mila Hendriks', level: 'BOL niv. 3 · 1e jaar · Dag', need: 'Basiszorg leren op rustige somatiekafdeling.', targetSlot: 'esdoorn-karim', targetGoal: 'g_basis' },
+        { id: 'daan', name: 'Daan Peters', level: 'BBL niv. 4 · 2e jaar · Dag', need: 'Complexe PG-zorg & overdrachten overdag leiden.', targetSlot: 'berk-lotte', targetGoal: 'g_complex' },
+        { id: 'youssef', name: 'Youssef Amrani', level: 'BOL niv. 3 · MZ · Dag', need: 'Welzijnsactiviteiten voor groepen organiseren.', targetSlot: 'wilg-roos', targetGoal: 'g_welzijn' }
+      ],
+      goals: [
+        { id: 'g_welzijn', label: 'Groepsactiviteit & welzijn begeleiden (MZ)' },
+        { id: 'g_basis', label: 'Basiszorg ADL onder begeleiding (niv. 3)' },
+        { id: 'g_complex', label: 'Dienstoverdracht & PG-coördinatie (niv. 4)' }
+      ],
+      slots: [
+        { id: 'esdoorn-karim', dept: 'Esdoorn · Basis', mentor: 'Karim', shift: 'Dag', cap: '1/2 vrij', trap: false },
+        { id: 'berk-lotte', dept: 'Berk · PG Complex', mentor: 'Lotte', shift: 'Dag', cap: '0/2 vrij', trap: false },
+        { id: 'berk-sanne', dept: 'Berk · PG Complex', mentor: 'Sanne', shift: 'Dag', cap: '2/2 VOL!', trap: true },
+        { id: 'wilg-roos', dept: 'Wilg · Dagbesteding', mentor: 'Roos', shift: 'Dag', cap: '1/2 vrij', trap: false }
+      ],
+      shiftChange: {
+        affectedSlot: 'berk-lotte',
+        affectedStudent: 'daan',
+        newShiftLabel: 'Nacht!',
+        alertTitle: 'Dienstwijziging Berk: Lotte draait 4 weken nachtdienst!',
+        alertText: 'Daan (BBL niv. 4) voert zijn coördinatie- en overdrachtstaken overdag uit. Zijn plaatsing bij Lotte klopt niet meer. Herplaats Daan naar een bevoegde dagbegeleider op niveau 4.',
+        backupSlot: { id: 'berk-tarik', dept: 'Berk · PG Complex', mentor: 'Tarik (senior Dag)', shift: 'Dag', cap: '0/2 vrij', trap: false },
+        targetAfterChange: 'berk-tarik',
+        recoverMsg: 'Scherp herplaatst! Daan werkt overdag verder aan zijn niv.-4 leerdoel bij senior begeleider Tarik op Berk.'
+      }
+    }
   ];
-  const SLOTS = [
-    { id: 'esdoorn', dept: 'Afdeling Esdoorn', type: 'Somatiek basis', mentor: 'Karim (ervaren · 1/2 bezet)', cap: 'Ruimte voor 1e-jaars niv. 3', trap: false },
-    { id: 'berk-lotte', dept: 'Afdeling Berk', type: 'Psychogeriatrie complex', mentor: 'Lotte (senior · 0/2 bezet)', cap: 'Bevoegd niv. 4 complexe zorg', trap: false },
-    { id: 'berk-sanne', dept: 'Afdeling Berk', type: 'Psychogeriatrie complex', mentor: 'Sanne (startend · 2/2 VOL)', cap: 'Geen extra capaciteit!', trap: true },
-    { id: 'wilg', dept: 'Afdeling Wilg', type: 'Dagbesteding & Welzijn', mentor: 'Roos (ervaren · 1/2 bezet)', cap: 'Welzijn & groepsactiviteiten', trap: false }
-  ];
+
   const MILESTONES = [
-    { id: 'intro', label: 'Introductie & hulpmiddelen', detail: 'Kennismaking, toegangspas, rooster en werkafspraken', targetWeek: 'w1' },
-    { id: 'voortgang', label: 'Tussentijdse voortgang', detail: 'Voortgangsgesprek en ontwikkelgerichte feedback', targetWeek: 'w10' },
-    { id: 'beoordeling', label: 'Eindbeoordeling & borging', detail: 'Beoordeling afronden en resultaten registreren', targetWeek: 'w19' }
+    { id: 'intro', label: 'Introductie & pasje', targetWeek: 'w1' },
+    { id: 'voortgang', label: 'Voortgangsgesprek', targetWeek: 'w10' },
+    { id: 'beoordeling', label: 'Eindbeoordeling', targetWeek: 'w19' }
   ];
   const WEEKS = [
-    { id: 'w1', label: 'Week 1 (Start bpv)' },
-    { id: 'w10', label: 'Week 10 (Halverwege)' },
-    { id: 'w19', label: 'Week 19 (Afronding)' }
+    { id: 'w1', label: 'Week 1 (Start)' },
+    { id: 'w10', label: 'Week 10 (Midden)' },
+    { id: 'w19', label: 'Week 19 (Slot)' }
   ];
 
   let state = {};
   let prevPct = 0;
 
-  function reset(focusSel) {
+  function loadVariant(vIdx, focusSel) {
     prevPct = 0;
     state = {
+      vIdx,
       selectedStudent: null,
-      matched: {},
+      selectedGoal: '',
+      matched: {}, // slotId -> { studentId, goalId }
+      shiftChanged: false,
+      shiftResolved: false,
       selectedMilestone: null,
-      planned: {},
+      planned: {}, // weekId -> milestoneId
       errors: 0,
       lastSlotErr: null,
       lastPopId: null,
+      showHint: false,
       feedback: null,
       completed: false
     };
     render(focusSel);
   }
 
-  function totalDone() {
-    return Object.keys(state.matched).length + Object.keys(state.planned).length;
+  function curVar() { return VARIANTS[state.vIdx]; }
+
+  function allSlots() {
+    const v = curVar();
+    return state.shiftChanged ? [...v.slots, v.shiftChange.backupSlot] : v.slots;
   }
 
-  function svgBoard() {
-    const m = state.matched;
-    const p = state.planned;
-    const phaseBReady = Object.keys(m).length === 3;
-    const studentName = id => { const s = STUDENTS.find(x => x.id === id); return s ? s.name : ''; };
-    const slotFill = (id, trap) => m[id] ? '#EAF6EF' : (state.lastSlotErr === id ? '#FFF3ED' : (trap ? '#FEF6E5' : '#FFFFFF'));
-    const slotStroke = (id, trap) => m[id] ? '#146C43' : (state.lastSlotErr === id ? '#7C2D12' : (state.selectedStudent && !m[id] ? '#1E40AF' : (trap ? '#E2B354' : '#94A3B8')));
-    const wkFill = id => p[id] ? '#EAF6EF' : (state.selectedMilestone && !p[id] ? '#EEF4FF' : '#FFFFFF');
-    const wkStroke = id => p[id] ? '#146C43' : (state.selectedMilestone && !p[id] ? '#1E40AF' : '#94A3B8');
-    const wkText = id => { const ms = MILESTONES.find(x => x.id === p[id]); return ms ? ms.label : (phaseBReady ? 'Klik om mijlpaal te plaatsen' : 'Beschikbaar na Stap A'); };
+  function totalScoreSteps() {
+    // 3 eerste matches + 1 herplaatsing na dienstwijziging + 3 mijlpalen = 7 stappen
+    const mCount = Object.keys(state.matched).length;
+    const baseMatched = Math.min(3, mCount);
+    const pCount = Object.keys(state.planned).length;
+    return baseMatched + (state.shiftResolved ? 1 : 0) + pCount;
+  }
 
-    const deptBoxes = [
-      { id: 'esdoorn', x: 18, title: 'Esdoorn · Basis', sub: m['esdoorn'] ? 'Karim (2/2 bezet)' : 'Karim (1/2 vrij)', trap: false },
-      { id: 'berk-lotte', x: 222, title: 'Berk · PG Complex', sub: m['berk-lotte'] ? 'Lotte (1/2 bezet)' : 'Lotte (0/2 vrij)', trap: false },
-      { id: 'berk-sanne', x: 426, title: 'Berk · PG Complex', sub: 'Sanne (2/2 VOL!)', trap: true },
-      { id: 'wilg', x: 630, title: 'Wilg · Dagbesteding', sub: m['wilg'] ? 'Roos (2/2 bezet)' : 'Roos (1/2 vrij)', trap: false }
-    ];
-    const weekBoxes = [
-      { id: 'w1', x: 24, label: 'Week 1 · Start' },
-      { id: 'w10', x: 300, label: 'Week 10 · Halverwege' },
-      { id: 'w19', x: 576, label: 'Week 19 · Afronding' }
-    ];
+  function triggerShiftChange() {
+    const v = curVar();
+    if (state.shiftChanged) return;
+    state.shiftChanged = true;
+    // Verwijder het vervallen slot uit matched zodat de student het actief herplaatst!
+    const sc = v.shiftChange;
+    delete state.matched[sc.affectedSlot];
+    state.selectedStudent = sc.affectedStudent;
+    state.selectedGoal = v.students.find(s => s.id === sc.affectedStudent).targetGoal;
+    state.feedback = {
+      type: 'warn',
+      title: sc.alertTitle,
+      text: sc.alertText
+    };
+    SoundFX.err();
+    render('[data-assign-slot]');
+  }
+
+  function assignToSlot(slotId) {
+    const v = curVar();
+    const sc = v.shiftChange;
+    const slot = allSlots().find(x => x.id === slotId);
+    if (!slot || state.matched[slotId]) return;
+
+    if (!state.selectedStudent) {
+      state.feedback = { type: 'warn', title: 'Kies eerst een student', text: 'Selecteer een student én een leerdoel en klik daarna op een werkplek op het magnetisch planbord.' };
+      render('[data-select-student]:not([disabled])');
+      return;
+    }
+    const stu = v.students.find(s => s.id === state.selectedStudent);
+    if (!state.selectedGoal) {
+      state.feedback = { type: 'warn', title: 'Koppel ook het leerdoel', text: `Kies eerst welk leerdoel past bij ${stu.name} voordat je op het planbord plaatst.` };
+      render('#ex1-goal-select');
+      return;
+    }
+
+    // Controleer of dit het vervallen avond-/nachtslot is na dienstwijziging
+    if (state.shiftChanged && !state.shiftResolved && slotId === sc.affectedSlot) {
+      state.errors++;
+      state.lastSlotErr = slotId;
+      state.feedback = {
+        type: 'err',
+        title: `Dienstconflict op ${slot.dept}`,
+        text: `${slot.mentor} draait nu ${sc.newShiftLabel.replace('!', '').toLowerCase()}dienst en kan ${stu.name} niet overdag begeleiden. Kies de beschikbare dagbegeleider op het bord.`
+      };
+      SoundFX.err();
+      render('[data-assign-slot]');
+      return;
+    }
+
+    const expectedSlot = (state.shiftChanged && !state.shiftResolved && stu.id === sc.affectedStudent)
+      ? sc.targetAfterChange
+      : stu.targetSlot;
+
+    if (slotId === expectedSlot && state.selectedGoal === stu.targetGoal) {
+      state.matched[slotId] = { studentId: stu.id, goalId: state.selectedGoal };
+      state.selectedStudent = null;
+      state.selectedGoal = '';
+      state.lastSlotErr = null;
+      state.lastPopId = slotId;
+      if (state.shiftChanged && !state.shiftResolved && slotId === sc.targetAfterChange) {
+        state.shiftResolved = true;
+        state.feedback = { type: 'ok', title: 'Dienstconflict opgelost!', text: sc.recoverMsg + ' Plan nu onderaan de 3 bpv-mijlpalen op de tijdlijn.' };
+      } else {
+        const gLabel = v.goals.find(g => g.id === stu.targetGoal).label;
+        state.feedback = { type: 'ok', title: `Geplaatst: ${stu.name} → ${slot.dept} (${slot.mentor})`, text: `Werkplek, begeleider en leerdoel (“${gLabel}”) sluiten op elkaar aan.` };
+      }
+      SoundFX.ok();
+      // Zodra alle 3 initiële matches staan, activeer direct de dienstwijziging!
+      if (!state.shiftChanged && Object.keys(state.matched).length === 3) {
+        triggerShiftChange();
+        return;
+      }
+    } else {
+      state.errors++;
+      state.lastSlotErr = slotId;
+      state.lastPopId = null;
+      let msg = '';
+      if (slot.trap) {
+        msg = `Gevolg: Sanne zit op maximale bezetting (2/2 VOL). Extra belasting verhoogt uitvalrisico. Herstel: kies een begeleider met vrije capaciteit.`;
+      } else if (slotId !== expectedSlot) {
+        msg = `Gevolg: ${slot.dept} (${slot.mentor}) past niet bij het niveau of werkveld van ${stu.name}. Herstel: match met het juiste leerplaatsprofiel.`;
+      } else {
+        msg = `Gevolg: het gekozen leerdoel past niet bij ${stu.name} en ${slot.dept}. Herstel: kies het leerdoel dat bij deze student en afdeling hoort.`;
+      }
+      state.feedback = { type: 'err', title: `Combinatie klopt nog niet voor ${stu.name}`, text: msg };
+      SoundFX.err();
+    }
+    checkComplete();
+    render(state.shiftResolved ? '[data-select-ms]:not([disabled])' : '[data-select-student]:not([disabled])');
+  }
+
+  function assignWeek(weekId) {
+    if (!state.selectedMilestone || state.planned[weekId]) return;
+    const ms = MILESTONES.find(x => x.id === state.selectedMilestone);
+    if (ms.targetWeek === weekId) {
+      state.planned[weekId] = ms.id;
+      state.selectedMilestone = null;
+      state.lastPopId = weekId;
+      state.feedback = { type: 'ok', title: `Mijlpaal gepland: ${ms.label}`, text: 'De mijlpaal staat op het juiste moment in het 20-wekentraject.' };
+      SoundFX.ok();
+    } else {
+      state.errors++;
+      state.feedback = {
+        type: 'err',
+        title: `Onlogische week voor ${ms.label}`,
+        text: ms.id === 'intro'
+          ? 'Introductie & toegangspas horen in Week 1 zodat de student veilig start.'
+          : (ms.id === 'voortgang' ? 'Het voortgangsgesprek hoort halverwege (Week 10) om tijdig bij te sturen.' : 'De eindbeoordeling hoort aan het slot (Week 19).')
+      };
+      SoundFX.err();
+    }
+    checkComplete();
+    render(state.completed ? '[data-action="other-variant"]' : '[data-select-ms]:not([disabled])');
+  }
+
+  function checkComplete() {
+    if (state.shiftResolved && Object.keys(state.planned).length === 3 && !state.completed) {
+      state.completed = true;
+      SoundFX.win();
+      if (opts && opts.onComplete) opts.onComplete(1, { errors: state.errors, variant: curVar().id });
+    }
+  }
+
+  function svgWorkplace() {
+    const v = curVar();
+    const sc = v.shiftChange;
+    const slots = allSlots();
+    const cols = slots.length; // 4 normaal, 5 na dienstwijziging (compact uitgelijnd)
+    const cardW = cols === 5 ? 156 : 194;
+    const gap = cols === 5 ? 8 : 10;
+    const startX = 16;
+
+    const stuName = id => { const x = v.students.find(s => s.id === id); return x ? x.name.split(' ')[0] : ''; };
+    const goalShort = id => id === 'g_basis' ? 'Basiszorg ADL' : (id === 'g_complex' ? 'PG-coördinatie' : 'Groep & welzijn');
 
     return `
-    <svg viewBox="0 0 840 278" role="img" aria-label="Interactief BPV-planbord Woonzorgcentrum De Linde">
+    <svg viewBox="0 0 840 302" role="img" aria-label="Magnetisch BPV-planbord en dienstrooster Woonzorgcentrum De Linde">
       <defs>
-        <filter id="cardShadow1" x="-5%" y="-5%" width="110%" height="115%">
-          <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#36404D" flood-opacity="0.08"/>
-        </filter>
+        <linearGradient id="boardFrame" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E2E8F0"/>
+          <stop offset="100%" stop-color="#CBD5E1"/>
+        </linearGradient>
       </defs>
-      <rect x="4" y="4" width="832" height="270" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-      <rect x="4" y="4" width="832" height="36" rx="12" fill="#36404D"/>
-      <rect x="4" y="28" width="832" height="12" fill="#36404D"/>
-      <text x="20" y="27" fill="#FFFFFF" font-size="13.5" font-weight="700">BPV-PLANBORD · WOONZORGCENTRUM DE LINDE (KLIK DIRECT OP EEN VAK)</text>
-      <text x="820" y="27" text-anchor="end" fill="#E2E8F0" font-size="12" font-weight="600">${totalDone()}/6 ingepland</text>
+      <!-- Kantoorwand + aluminium magnetisch planbord -->
+      <rect x="2" y="2" width="836" height="298" rx="14" fill="url(#boardFrame)" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="10" y="10" width="820" height="282" rx="10" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1.2"/>
+      <!-- Bovenbalk planbord + magneetjes -->
+      <rect x="10" y="10" width="820" height="36" rx="10" fill="#36404D"/>
+      <rect x="10" y="34" width="820" height="12" fill="#36404D"/>
+      <circle cx="28" cy="28" r="5" fill="#E4002B"/>
+      <circle cx="44" cy="28" r="5" fill="#0F766E"/>
+      <text x="60" y="33" fill="#FFFFFF" font-size="13" font-weight="700">MAGNETISCH BPV-PLANBORD · WOONZORGCENTRUM DE LINDE</text>
+      <text x="816" y="33" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-weight="600">${totalScoreSteps()}/7 afgerond</text>
 
-      ${deptBoxes.map(b => {
-        const clickable = !m[b.id];
-        const barW = b.trap ? 168 : (m[b.id] ? 154 : (b.id === 'berk-lotte' ? 20 : 84));
-        const animCls = state.lastPopId === b.id ? 'anim-pop' : (state.lastSlotErr === b.id ? 'anim-shake' : '');
+      <!-- Afdelingskolommen met magneten & dienstbadges -->
+      ${slots.map((sl, i) => {
+        const x = startX + i * (cardW + gap);
+        const m = state.matched[sl.id];
+        const isConflict = state.shiftChanged && !state.shiftResolved && sl.id === sc.affectedSlot;
+        const isBackup = state.shiftChanged && sl.id === sc.backupSlot.id;
+        const isErr = state.lastSlotErr === sl.id;
+        const clickable = !m && !isConflict && (!state.shiftResolved);
+        const fill = m ? '#EAF6EF' : (isConflict ? '#FFF3ED' : (isErr ? '#FFF3ED' : (sl.trap ? '#FEF6E5' : (isBackup ? '#EEF4FF' : '#FFFFFF'))));
+        const stroke = m ? '#146C43' : (isConflict ? '#7C2D12' : (isErr ? '#7C2D12' : (isBackup ? '#1E40AF' : (sl.trap ? '#E2B354' : '#94A3B8'))));
+        const pinColor = m ? '#146C43' : (isConflict ? '#E4002B' : (sl.trap ? '#D97706' : (isBackup ? '#1E40AF' : '#0F766E')));
+        const shiftText = isConflict ? sc.newShiftLabel : sl.shift;
+        const shiftBg = isConflict ? '#7C2D12' : '#E2E8F0';
+        const shiftFg = isConflict ? '#FFFFFF' : '#36404D';
+        const capNow = m ? (sl.cap.startsWith('0/2') ? '1/2 bezet' : '2/2 bezet') : sl.cap;
+
         return `
-        <g class="${clickable ? 'svg-interactive' : ''} ${animCls}"
-           ${clickable ? `data-assign-slot="${b.id}" role="button" tabindex="0" aria-label="${b.title} bij ${b.sub}"` : ''}>
-          <rect x="${b.x}" y="52" width="192" height="106" rx="9" fill="${slotFill(b.id, b.trap)}" stroke="${slotStroke(b.id, b.trap)}" stroke-width="${state.selectedStudent && !m[b.id] ? 2.4 : 1.8}" filter="url(#cardShadow1)"/>
-          <text x="${b.x + 12}" y="74" fill="#36404D" font-size="13" font-weight="700">${b.title}</text>
-          <text x="${b.x + 12}" y="92" fill="${b.trap ? '#8F4F00' : '#526071'}" font-size="11.5" font-weight="600">${b.sub}</text>
-          <rect x="${b.x + 12}" y="101" width="168" height="7" rx="3.5" fill="#E2E8F0"/>
-          <rect class="svg-smooth-bar" x="${b.x + 12}" y="101" width="${barW}" height="7" rx="3.5" fill="${b.trap ? '#D97706' : (m[b.id] ? '#146C43' : '#0F766E')}"/>
-          ${m[b.id]
-            ? `<rect x="${b.x + 12}" y="118" width="168" height="28" rx="6" fill="#146C43"/>
-               <text x="${b.x + 22}" y="136" fill="#FFFFFF" font-size="12" font-weight="700">✓ ${studentName(m[b.id])}</text>`
-            : `<rect x="${b.x + 12}" y="118" width="168" height="28" rx="6" fill="${b.trap ? '#FDECC8' : (state.selectedStudent ? '#EEF4FF' : '#F1F5F9')}" stroke="${state.selectedStudent ? '#1E40AF' : '#CBD5E1'}" stroke-dasharray="4 3"/>
-               <text x="${b.x + 96}" y="136" text-anchor="middle" fill="${b.trap ? '#8F4F00' : (state.selectedStudent ? '#1E40AF' : '#64748B')}" font-size="11.2" font-weight="600">${b.trap ? '▲ Geen plek vrij' : (state.selectedStudent ? 'Klik om te plaatsen' : 'Wacht op match')}</text>`
+        <g class="${clickable ? 'svg-interactive' : ''} ${state.lastPopId === sl.id ? 'anim-pop' : ''}"
+           ${clickable ? `data-assign-slot="${sl.id}" role="button" tabindex="0" aria-label="${escHtml(sl.dept + ' ' + sl.mentor + ' ' + shiftText)}"` : ''}>
+          <rect x="${x}" y="56" width="${cardW}" height="128" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${isConflict || isBackup ? 2.4 : 1.7}"/>
+          <!-- Magneet-pin bovenin -->
+          <circle cx="${x + cardW / 2}" cy="56" r="6" fill="${pinColor}" stroke="#FFFFFF" stroke-width="1.8"/>
+          <text x="${x + 10}" y="78" fill="#36404D" font-size="${cols === 5 ? 11.2 : 12.2}" font-weight="700">${escHtml(sl.dept)}</text>
+          <text x="${x + 10}" y="95" fill="#526071" font-size="${cols === 5 ? 10.2 : 11}" font-weight="600">${escHtml(sl.mentor)} · ${capNow}</text>
+          <!-- Dienstkaartje (verandert live bij dienstwijziging!) -->
+          <rect class="${isConflict ? 'svg-beacon' : ''}" x="${x + 10}" y="103" width="${cardW - 20}" height="20" rx="4" fill="${shiftBg}"/>
+          <text x="${x + cardW / 2}" y="117" text-anchor="middle" fill="${shiftFg}" font-size="10.2" font-weight="700">Dienst: ${escHtml(shiftText)}</text>
+          ${m
+            ? `<rect x="${x + 10}" y="129" width="${cardW - 20}" height="46" rx="6" fill="#146C43"/>
+               <text x="${x + 17}" y="146" fill="#FFFFFF" font-size="11" font-weight="700">✓ ${stuName(m.studentId)}</text>
+               <text x="${x + 17}" y="164" fill="#D1FAE5" font-size="9.6">${goalShort(m.goalId)}</text>`
+            : `<rect x="${x + 10}" y="131" width="${cardW - 20}" height="42" rx="6" fill="${isConflict ? '#FDE2D4' : (sl.trap ? '#FDECC8' : '#F1F5F9')}" stroke="${isConflict ? '#7C2D12' : '#CBD5E1'}" stroke-dasharray="4 3"/>
+               <text x="${x + cardW / 2}" y="156" text-anchor="middle" fill="${isConflict ? '#7C2D12' : (sl.trap ? '#8F4F00' : '#64748B')}" font-size="10" font-weight="700">${isConflict ? '▲ Vervalt (dienst)' : (sl.trap ? '▲ Geen plek' : (isBackup ? '★ Herplaats hier' : 'Klik / sleep hier'))}</text>`
           }
         </g>`;
       }).join('')}
 
-      <!-- Tijdlijn rij -->
-      <text x="20" y="184" fill="#36404D" font-size="12.5" font-weight="700">BPV-TIJDLIJN (20 WEKEN) ${phaseBReady ? '· KLIK EEN TIJDVAK' : '· WORDT ACTIEF NA STAP A'}</text>
-      <line x1="36" y1="229" x2="804" y2="229" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-      ${weekBoxes.map(w => {
-        const clickable = phaseBReady && !p[w.id];
-        const animCls = state.lastPopId === w.id ? 'anim-pop' : '';
+      <!-- Tijdlijnstrook onderaan planbord -->
+      <rect x="18" y="198" width="804" height="82" rx="9" fill="#F1F5F9" stroke="#CBD5E1"/>
+      <text x="30" y="216" fill="#36404D" font-size="11.5" font-weight="700">BPV-TIJDLIJN (20 WEKEN) ${state.shiftResolved ? '· KLIK EEN TIJDVAK' : '· OPENT NA PLAATSING & DIENSTHERSTEL'}</text>
+      <line x1="42" y1="252" x2="798" y2="252" stroke="#94A3B8" stroke-width="2.5"/>
+      ${WEEKS.map((w, i) => {
+        const x = 30 + i * 264;
+        const msId = state.planned[w.id];
+        const ms = MILESTONES.find(m => m.id === msId);
+        const clickable = state.shiftResolved && !ms;
         return `
-        <g class="${clickable ? 'svg-interactive' : ''} ${animCls}" opacity="${phaseBReady ? 1 : 0.62}"
+        <g class="${clickable ? 'svg-interactive' : ''}" opacity="${state.shiftResolved ? 1 : 0.6}"
            ${clickable ? `data-assign-week="${w.id}" role="button" tabindex="0" aria-label="${w.label}"` : ''}>
-          <rect x="${w.x}" y="196" width="240" height="62" rx="8" fill="${wkFill(w.id)}" stroke="${wkStroke(w.id)}" stroke-width="${state.selectedMilestone && !p[w.id] ? 2.4 : 1.8}" filter="url(#cardShadow1)"/>
-          <text x="${w.x + 12}" y="218" fill="#1E40AF" font-size="12" font-weight="700">${w.label}</text>
-          <text x="${w.x + 12}" y="241" fill="${p[w.id] ? '#146C43' : '#526071'}" font-size="11.8" font-weight="600">${p[w.id] ? '✓ ' + wkText(w.id) : wkText(w.id)}</text>
+          <rect x="${x}" y="226" width="248" height="44" rx="7" fill="${ms ? '#EAF6EF' : '#FFFFFF'}" stroke="${ms ? '#146C43' : (state.selectedMilestone && !ms ? '#1E40AF' : '#94A3B8')}" stroke-width="1.8"/>
+          <text x="${x + 12}" y="244" fill="#1E40AF" font-size="11" font-weight="700">${w.label}</text>
+          <text x="${x + 12}" y="261" fill="${ms ? '#146C43' : '#526071'}" font-size="10.8" font-weight="600">${ms ? '✓ ' + ms.label : 'Leeg tijdvak'}</text>
         </g>`;
       }).join('')}
     </svg>`;
   }
 
-  function assignStudentToSlot(slotId) {
-    if (!state.selectedStudent) {
-      state.feedback = { type: 'warn', title: 'Selecteer eerst een student', text: 'Klik eerst op een studentkaart in Stap A en kies daarna de passende afdeling (op het planbord of op een afdelingskaart).' };
-      render('[data-select-student]:not([disabled])');
-      return;
-    }
-    const stu = STUDENTS.find(s => s.id === state.selectedStudent);
-    const slot = SLOTS.find(sl => sl.id === slotId);
-    if (state.matched[slotId]) return;
-
-    if (stu.targetSlot === slotId) {
-      state.matched[slotId] = stu.id;
-      state.selectedStudent = null;
-      state.lastSlotErr = null;
-      state.lastPopId = slotId;
-      state.feedback = {
-        type: 'ok',
-        title: `Match akkoord: ${stu.name} → ${slot.dept} (${slot.mentor.split(' ')[0]})`,
-        text: 'Het leerplaatsprofiel, het mbo-niveau en de beschikbare begeleiderscapaciteit sluiten goed aan.'
-      };
-      SoundFX.ok();
-    } else {
-      state.errors++;
-      state.lastSlotErr = slotId;
-      state.lastPopId = null;
-      let reason = '';
-      if (slot.trap) {
-        reason = `Gevolg: Sanne is startend werkbegeleider en zit al op maximale capaciteit (2/2). Extra belasting geeft risico op uitval en zwakke begeleiding. Herstel: kies een ervaren begeleider met vrije capaciteit die past bij ${stu.name}.`;
-      } else if (stu.id === 'mila' && slotId === 'berk-lotte') {
-        reason = `Gevolg: Psychogeriatrie complex is te zwaar voor een eerstejaars BOL-student die eerst basiszorg moet oefenen. Herstel: plaats Mila op een basisafdeling met structuur.`;
-      } else if (stu.id === 'mila' && slotId === 'wilg') {
-        reason = `Gevolg: Afdeling Wilg richt zich op welzijn/dagbesteding en biedt te weinig verpleegtechnische basiszorg voor Mila. Herstel: kies Afdeling Esdoorn (Somatiek basis).`;
-      } else if (stu.id === 'daan') {
-        reason = `Gevolg: Daan (BBL niv. 4, 2e jaar) heeft complexe zorg en coördinatietaken nodig. Op ${slot.dept} kan hij zijn niveau-4 leerdoelen niet halen. Herstel: match Daan met senior begeleider Lotte op Afdeling Berk.`;
-      } else {
-        reason = `Gevolg: Youssef (Maatschappelijke Zorg) moet groepsactiviteiten en welzijn oefenen. Op ${slot.dept} ligt de nadruk te eenzijdig op medische zorg. Herstel: plaats Youssef op Afdeling Wilg.`;
-      }
-      state.feedback = { type: 'err', title: `Mismatch bij ${stu.name} op ${slot.dept}`, text: reason };
-      SoundFX.err();
-    }
-    checkComplete();
-    render(Object.keys(state.matched).length === 3 ? '[data-select-ms]:not([disabled])' : '[data-select-student]:not([disabled])');
-  }
-
-  function assignMilestoneToWeek(weekId) {
-    if (!state.selectedMilestone) {
-      state.feedback = { type: 'warn', title: 'Selecteer eerst een mijlpaal', text: 'Klik eerst op een mijlpaalkaart in Stap B en kies daarna het juiste tijdvak op de tijdlijn.' };
-      render('[data-select-ms]:not([disabled])');
-      return;
-    }
-    const ms = MILESTONES.find(x => x.id === state.selectedMilestone);
-    if (state.planned[weekId]) return;
-
-    if (ms.targetWeek === weekId) {
-      state.planned[weekId] = ms.id;
-      state.selectedMilestone = null;
-      state.lastPopId = weekId;
-      state.feedback = {
-        type: 'ok',
-        title: `Ingepland: ${ms.label} in ${WEEKS.find(w => w.id === weekId).label}`,
-        text: 'De mijlpaal staat op het juiste moment in het 20-wekentraject.'
-      };
-      SoundFX.ok();
-    } else {
-      state.errors++;
-      state.lastPopId = null;
-      let reason = '';
-      if (ms.id === 'intro') {
-        reason = 'Gevolg: Zonder introductie in Week 1 start de student zonder toegangspas, werkafspraken en kennismaking (B1-K1-W3). Herstel: plan de introductie in Week 1.';
-      } else if (ms.id === 'voortgang') {
-        reason = 'Gevolg: Zonder tussentijdse evaluatie halverwege signaleer je knelpunten te laat om bij te sturen. Herstel: plan dit in Week 10.';
-      } else {
-        reason = 'Gevolg: De eindbeoordeling hoort aan het einde van het traject zodat alle leerdoelen voldoende zijn geoefend. Herstel: plan deze in Week 19.';
-      }
-      state.feedback = { type: 'err', title: `Onlogisch moment voor ${ms.label}`, text: reason };
-      SoundFX.err();
-    }
-    checkComplete();
-    render(state.completed ? '[data-action="reset"]' : '[data-select-ms]:not([disabled])');
-  }
-
-  function checkComplete() {
-    if (totalDone() === 6 && !state.completed) {
-      state.completed = true;
-      SoundFX.win();
-      if (opts && opts.onComplete) opts.onComplete(1, { errors: state.errors });
-    }
-  }
-
-  function feedbackBlock() {
-    if (!state.feedback) return '';
-    const anim = state.feedback.type === 'err' ? 'anim-shake' : 'anim-fade';
-    return `
-      <div class="feedback-box feedback-${state.feedback.type} ${anim}" role="status" aria-live="polite" style="margin-top:10px;">
-        <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : (state.feedback.type === 'err' ? '✕' : '!')}</span>
-        <div class="feedback-body">
-          <strong>${escHtml(state.feedback.title)}</strong>
-          <p>${escHtml(state.feedback.text)}</p>
-        </div>
-      </div>`;
-  }
-
   function render(focusSel) {
-    const done = totalDone();
-    const pct = Math.round((done / 6) * 100);
-    const matchedStudentIds = Object.values(state.matched);
-    const plannedMilestoneIds = Object.values(state.planned);
-    const phaseBReady = matchedStudentIds.length === 3;
-    const selStuObj = STUDENTS.find(s => s.id === state.selectedStudent);
-    const selMsObj = MILESTONES.find(m => m.id === state.selectedMilestone);
+    const v = curVar();
+    const sc = v.shiftChange;
+    const doneSteps = totalScoreSteps();
+    const pct = Math.round((doneSteps / 7) * 100);
+    const placedIds = Object.values(state.matched).map(x => x.studentId);
+    const plannedIds = Object.values(state.planned);
 
     root.innerHTML = `
       <div class="status-bar" role="region" aria-label="Voortgang oefening 1">
         <div class="progress-wrap">
           <div class="progress-label">
-            <span>Voortgang: ${done} van 6 onderdelen</span>
+            <span>Voortgang: ${doneSteps} van 7 planstappen</span>
             <span>${pct}%</span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${prevPct}%"></div></div>
         </div>
         <div class="status-pills">
+          <button type="button" class="btn-ghost" data-toggle-hint aria-expanded="${state.showHint}">Hint</button>
           <span class="stat-pill ${state.errors > 0 ? 'has-errors' : ''}" data-testid="error-count">Fouten: ${state.errors}</span>
           <button type="button" class="btn-secondary" data-action="reset">${ICONS.reset} Opnieuw</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div>
-            <span class="badge badge-w4">B1-K2-W1 (p. 11) · i.c.m. B1-K1-W1 (p. 7–8)</span>
-            <h2 class="card-title" style="margin-top:5px;">Oefening 1 · Fictieve bpv organiseren</h2>
-            <p class="card-desc">Match 3 nieuwe studenten bij <strong>Woonzorgcentrum De Linde</strong> aan een passende afdeling en werkbegeleider (klik direct op het planbord of de kaarten) en vul daarna de 20-wekentijdlijn.</p>
+        <div class="case-bar">
+          <div><span class="badge badge-w4">B1-K2-W1 (p. 11) · i.c.m. B1-K1-W1 (p. 7–8)</span></div>
+          <div class="case-pills" role="group" aria-label="Kies rooster-variant">
+            ${VARIANTS.map((vr, i) => `
+              <button type="button" class="case-btn ${i === state.vIdx ? 'is-active' : ''}" data-switch-var="${i}" aria-pressed="${i === state.vIdx}">${vr.label}</button>
+            `).join('')}
           </div>
         </div>
 
-        <div class="svg-stage" style="margin-bottom:14px;">${svgBoard()}</div>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Oefening 1 · Bpv organiseren op het planbord</h2>
+            <p class="card-desc">Breng <strong>werkplek, begeleider en leerdoel</strong> samen op het planbord van <strong>Woonzorgcentrum De Linde</strong>, vang daarna de dienstwissel op en vul de tijdlijn.</p>
+          </div>
+        </div>
 
-        ${!phaseBReady ? `
+        ${state.showHint ? `<div class="hint-box" role="note" style="margin-bottom:10px;"><strong>Hint:</strong> ${escHtml(v.hint)}</div>` : ''}
+
+        <div class="svg-stage" style="margin-bottom:12px;">${svgWorkplace()}</div>
+
+        ${!state.shiftResolved ? `
           <div class="step-section">
-            <h3 class="step-section-title">Stap A · Koppel elke student aan de passende leerwerkplek (${matchedStudentIds.length}/3)</h3>
-            ${selStuObj
-              ? `<div class="select-guide-bar"><span>Geselecteerd: <strong>${selStuObj.name}</strong> (${selStuObj.level}) → klik nu op de juiste afdeling op het planbord of hieronder.</span></div>`
-              : `<div class="select-guide-bar" style="background:var(--surface);border-color:var(--border);color:var(--text-muted);"><span>1. Klik of sleep een studentkaart → 2. Plaats op de passende afdeling (op het planbord of hieronder).</span></div>`
-            }
+            <h3 class="step-section-title">${state.shiftChanged ? 'Stap B · Herstel de plaatsing na de dienstwijziging!' : 'Stap A · Kies student + leerdoel en klik op de werkplek op het bord'}</h3>
             <div class="pool-grid">
-              ${STUDENTS.map(s => {
-                const isPlaced = matchedStudentIds.includes(s.id);
+              ${v.students.map(s => {
+                const isPlaced = placedIds.includes(s.id);
                 const isSel = state.selectedStudent === s.id;
                 return `
                   <button type="button" class="item-card ${isPlaced ? 'placed' : ''} ${isSel ? 'active' : ''}"
                     data-select-student="${s.id}" ${isPlaced ? 'disabled' : 'draggable="true"'} aria-pressed="${isSel}">
-                    <span class="badge ${isPlaced ? 'badge-ok' : 'badge-neutral'}">${isPlaced ? '✓ Gematcht' : s.level}</span>
+                    <span class="badge ${isPlaced ? 'badge-ok' : 'badge-neutral'}">${isPlaced ? '✓ Op planbord' : s.level}</span>
                     <strong>${s.name}</strong>
-                    <span style="font-size:0.84rem;color:var(--text-muted);">${s.need}</span>
+                    <span style="font-size:0.82rem;color:var(--text-muted);">${s.need}</span>
                   </button>`;
               }).join('')}
             </div>
+
+            <div class="builder-field" style="margin-bottom:10px;">
+              <label for="ex1-goal-select">Koppel leerdoel aan geselecteerde student:</label>
+              <select id="ex1-goal-select" class="builder-select">
+                <option value="">— Kies passend leerdoel —</option>
+                ${v.goals.map(g => `<option value="${g.id}" ${state.selectedGoal === g.id ? 'selected' : ''}>${escHtml(g.label)}</option>`).join('')}
+              </select>
+            </div>
+
             <div class="slot-grid">
-              ${SLOTS.map(sl => {
-                const stuId = state.matched[sl.id];
-                const stu = STUDENTS.find(s => s.id === stuId);
+              ${allSlots().map(sl => {
+                const m = state.matched[sl.id];
+                const isConflict = state.shiftChanged && !state.shiftResolved && sl.id === sc.affectedSlot;
                 return `
-                  <button type="button" class="slot-card ${stu ? 'filled' : ''} ${sl.trap ? 'trap-warn' : ''} ${state.lastSlotErr === sl.id ? 'slot-err anim-shake' : ''}"
-                    data-assign-slot="${sl.id}" ${stu ? 'disabled' : ''}>
-                    <span class="badge ${stu ? 'badge-ok' : (sl.trap ? 'badge-warn' : 'badge-w4')}">${stu ? '✓ ' + stu.name : sl.type}</span>
-                    <strong>${sl.dept}</strong>
-                    <span style="font-size:0.84rem;color:var(--text-muted);">${stu ? sl.mentor.replace('1/2 bezet', '2/2 bezet').replace('0/2 bezet', '1/2 bezet') : sl.mentor}</span>
-                    <span style="font-size:0.81rem;color:${sl.trap ? 'var(--warn)' : 'var(--text-muted)'};">${sl.cap}</span>
+                  <button type="button" class="slot-card ${m ? 'filled' : ''} ${sl.trap || isConflict ? 'trap-warn' : ''}" style="min-height:76px;"
+                    data-assign-slot="${sl.id}" ${m ? 'disabled' : ''}>
+                    <span class="badge ${m ? 'badge-ok' : (isConflict ? 'badge-err' : (sl.trap ? 'badge-warn' : 'badge-w4'))}">${m ? '✓ Geplaatst' : (isConflict ? '✕ ' + sc.newShiftLabel : 'Dienst: ' + sl.shift)}</span>
+                    <strong>${escHtml(sl.dept)} · ${escHtml(sl.mentor)}</strong>
+                    <span style="font-size:0.8rem;color:var(--text-muted);">${escHtml(sl.cap)}</span>
                   </button>`;
               }).join('')}
             </div>
-            ${feedbackBlock()}
-          </div>
-          <div style="margin-top:10px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--surface-subtle);border:1px dashed var(--border);font-size:0.86rem;color:var(--text-muted);">
-            <strong>Stap B · BPV-tijdlijn (3 mijlpalen):</strong> opent automatisch zodra alle 3 studenten in Stap A zijn gematcht.
+
+            ${state.feedback ? `
+              <div class="feedback-box feedback-${state.feedback.type} ${state.feedback.type === 'err' ? 'anim-shake' : ''}" role="status" aria-live="polite" style="margin-top:10px;">
+                <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : (state.feedback.type === 'err' ? '✕' : '!')}</span>
+                <div class="feedback-body"><strong>${escHtml(state.feedback.title)}</strong><p>${escHtml(state.feedback.text)}</p></div>
+              </div>
+            ` : ''}
           </div>
         ` : (!state.completed ? `
           <div class="step-section">
-            <h3 class="step-section-title">Stap B · Plan de 3 bpv-mijlpalen op de 20-wekentijdlijn (${plannedMilestoneIds.length}/3)</h3>
-            ${selMsObj
-              ? `<div class="select-guide-bar"><span>Geselecteerd: <strong>${selMsObj.label}</strong> → klik nu op het juiste tijdvak op het planbord of hieronder.</span></div>`
-              : `<div class="select-guide-bar" style="background:var(--surface);border-color:var(--border);color:var(--text-muted);"><span>Alle 3 studenten zijn gematcht ✓ · Kies nu een mijlpaal en klik op Week 1, Week 10 of Week 19.</span></div>`
-            }
+            <h3 class="step-section-title">Stap C · Plan de 3 bpv-mijlpalen op de 20-wekentijdlijn (${plannedIds.length}/3)</h3>
             <div class="pool-grid">
               ${MILESTONES.map(ms => {
-                const isPlaced = plannedMilestoneIds.includes(ms.id);
+                const isP = plannedIds.includes(ms.id);
                 const isSel = state.selectedMilestone === ms.id;
                 return `
-                  <button type="button" class="item-card ${isPlaced ? 'placed' : ''} ${isSel ? 'active' : ''}"
-                    data-select-ms="${ms.id}" ${isPlaced ? 'disabled' : 'draggable="true"'} aria-pressed="${isSel}">
-                    <span class="badge ${isPlaced ? 'badge-ok' : 'badge-w5'}">${isPlaced ? '✓ Ingepland' : 'Mijlpaal'}</span>
-                    <strong>${ms.label}</strong>
-                    <span style="font-size:0.84rem;color:var(--text-muted);">${ms.detail}</span>
+                  <button type="button" class="item-card ${isP ? 'placed' : ''} ${isSel ? 'active' : ''}" style="min-height:58px;"
+                    data-select-ms="${ms.id}" ${isP ? 'disabled' : 'draggable="true"'} aria-pressed="${isSel}">
+                    <strong>${isP ? '✓ ' : ''}${ms.label}</strong>
                   </button>`;
               }).join('')}
             </div>
             <div class="slot-grid">
               ${WEEKS.map(w => {
-                const msId = state.planned[w.id];
-                const ms = MILESTONES.find(x => x.id === msId);
+                const ms = MILESTONES.find(m => m.id === state.planned[w.id]);
                 return `
-                  <button type="button" class="slot-card ${ms ? 'filled' : ''}" style="min-height:72px;"
-                    data-assign-week="${w.id}" ${ms ? 'disabled' : ''}>
+                  <button type="button" class="slot-card ${ms ? 'filled' : ''}" style="min-height:64px;" data-assign-week="${w.id}" ${ms ? 'disabled' : ''}>
                     <strong>${w.label}</strong>
-                    <span style="font-size:0.84rem;color:${ms ? 'var(--ok)' : 'var(--text-muted)'};">${ms ? '✓ ' + ms.label : 'Klik om geselecteerde mijlpaal te plaatsen'}</span>
+                    <span style="font-size:0.83rem;color:${ms ? 'var(--ok)' : 'var(--text-muted)'};">${ms ? '✓ ' + ms.label : 'Klik om mijlpaal te plaatsen'}</span>
                   </button>`;
               }).join('')}
             </div>
-            ${feedbackBlock()}
+            ${state.feedback ? `
+              <div class="feedback-box feedback-${state.feedback.type} ${state.feedback.type === 'err' ? 'anim-shake' : ''}" role="status" aria-live="polite" style="margin-top:10px;">
+                <span class="feedback-icon" aria-hidden="true">${state.feedback.type === 'ok' ? '✓' : (state.feedback.type === 'err' ? '✕' : '!')}</span>
+                <div class="feedback-body"><strong>${escHtml(state.feedback.title)}</strong><p>${escHtml(state.feedback.text)}</p></div>
+              </div>
+            ` : ''}
           </div>
         ` : `
           <div class="feedback-box feedback-ok anim-pop" role="status">
             <span class="feedback-icon" aria-hidden="true">✓</span>
             <div class="feedback-body">
-              <strong>Oefening 1 voltooid — BPV-planning Woonzorgcentrum De Linde gereed!</strong>
-              <p>Alle 3 studenten zijn passend gematcht op leerplaatsprofiel en capaciteit (Sanne bleef terecht ontzien) en de 20-wekentijdlijn is compleet. Aantal fouten: ${state.errors}.</p>
-              <div class="summary-list">
-                <div class="summary-item"><span>✓</span><span><strong>Karim (Esdoorn):</strong> begeleidt Mila Hendriks (basiszorg, structuur).</span></div>
-                <div class="summary-item"><span>✓</span><span><strong>Lotte (Berk):</strong> begeleidt Daan Peters (complexe zorg &amp; coördinatie niv. 4).</span></div>
-                <div class="summary-item"><span>✓</span><span><strong>Roos (Wilg):</strong> begeleidt Youssef Amrani (dagbesteding &amp; welzijn).</span></div>
+              <strong>Oefening 1 voltooid — Planbord &amp; dienstwissel opgelost!</strong>
+              <p>Alle werkplekken, begeleiders, leerdoelen en mijlpalen staan kloppend op het bord van De Linde (fouten: ${state.errors}).</p>
+              <div class="action-row">
+                <span></span>
+                <button type="button" class="btn-primary" data-action="other-variant">Speel andere dienstwissel-variant →</button>
               </div>
             </div>
           </div>
@@ -1744,78 +2112,62 @@ function mountExercise1(root, opts) {
     animateProgress(root, prevPct, pct);
     prevPct = pct;
 
-    root.querySelector('[data-action="reset"]').addEventListener('click', () => reset('[data-select-student]'));
-    root.querySelectorAll('[data-select-student]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-select-student');
-        state.selectedStudent = id;
-        state.lastSlotErr = null;
-        render(`[data-select-student="${id}"]`);
-      });
+    // Opnieuw wisselt op verzoek óf herstart huidige variant; expliciete knop wisselt direct
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => {
+      const nextV = state.completed ? (state.vIdx + 1) % VARIANTS.length : state.vIdx;
+      loadVariant(nextV, '[data-select-student]');
     });
-    root.querySelectorAll('[data-assign-slot]').forEach(el => {
-      const act = () => assignStudentToSlot(el.getAttribute('data-assign-slot'));
-      el.addEventListener('click', act);
-      if (el.tagName !== 'BUTTON') {
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
-      }
-    });
-    root.querySelectorAll('[data-select-ms]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-select-ms');
-        state.selectedMilestone = id;
-        render(`[data-select-ms="${id}"]`);
-      });
-    });
-    root.querySelectorAll('[data-assign-week]').forEach(el => {
-      const act = () => assignMilestoneToWeek(el.getAttribute('data-assign-week'));
-      el.addEventListener('click', act);
-      if (el.tagName !== 'BUTTON') {
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
-      }
-    });
+    root.querySelector('[data-toggle-hint]').addEventListener('click', () => { state.showHint = !state.showHint; render('[data-toggle-hint]'); });
+    root.querySelectorAll('[data-switch-var]').forEach(b => b.addEventListener('click', () => loadVariant(Number(b.getAttribute('data-switch-var')), '[data-select-student]')));
+    const ov = root.querySelector('[data-action="other-variant"]');
+    if (ov) ov.addEventListener('click', () => loadVariant((state.vIdx + 1) % VARIANTS.length, '[data-select-student]'));
 
-    // Drag-and-drop voor studenten (Stap A) en mijlpalen (Stap B)
-    root.querySelectorAll('[data-select-student][draggable="true"]').forEach(btn => {
+    root.querySelectorAll('[data-select-student]').forEach(btn => {
+      btn.addEventListener('click', () => { state.selectedStudent = btn.getAttribute('data-select-student'); render(`[data-select-student="${state.selectedStudent}"]`); });
       btn.addEventListener('dragstart', e => {
         const id = btn.getAttribute('data-select-student');
         state.selectedStudent = id;
-        e.dataTransfer.setData('text/plain', 'student:' + id);
-        e.dataTransfer.effectAllowed = 'move';
-        btn.classList.add('is-dragging');
+        e.dataTransfer.setData('text/plain', 'stu:' + id);
       });
-      btn.addEventListener('dragend', () => btn.classList.remove('is-dragging'));
     });
-    root.querySelectorAll('[data-assign-slot]').forEach(target => {
-      target.addEventListener('dragover', e => { e.preventDefault(); target.classList.add('drop-hover'); });
-      target.addEventListener('dragleave', () => target.classList.remove('drop-hover'));
-      target.addEventListener('drop', e => {
+    const gSel = root.querySelector('#ex1-goal-select');
+    if (gSel) gSel.addEventListener('change', e => { state.selectedGoal = e.target.value; });
+
+    root.querySelectorAll('[data-assign-slot]').forEach(el => {
+      const act = () => assignToSlot(el.getAttribute('data-assign-slot'));
+      el.addEventListener('click', act);
+      if (el.tagName !== 'BUTTON') el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drop-hover'); });
+      el.addEventListener('dragleave', () => el.classList.remove('drop-hover'));
+      el.addEventListener('drop', e => {
         e.preventDefault();
-        target.classList.remove('drop-hover');
-        const payload = e.dataTransfer.getData('text/plain') || '';
-        if (payload.startsWith('student:')) state.selectedStudent = payload.slice(8);
-        assignStudentToSlot(target.getAttribute('data-assign-slot'));
+        el.classList.remove('drop-hover');
+        const d = e.dataTransfer.getData('text/plain') || '';
+        if (d.startsWith('stu:')) state.selectedStudent = d.slice(4);
+        act();
       });
     });
-    root.querySelectorAll('[data-select-ms][draggable="true"]').forEach(btn => {
+
+    root.querySelectorAll('[data-select-ms]').forEach(btn => {
+      btn.addEventListener('click', () => { state.selectedMilestone = btn.getAttribute('data-select-ms'); render(`[data-select-ms="${state.selectedMilestone}"]`); });
       btn.addEventListener('dragstart', e => {
         const id = btn.getAttribute('data-select-ms');
         state.selectedMilestone = id;
         e.dataTransfer.setData('text/plain', 'ms:' + id);
-        e.dataTransfer.effectAllowed = 'move';
-        btn.classList.add('is-dragging');
       });
-      btn.addEventListener('dragend', () => btn.classList.remove('is-dragging'));
     });
-    root.querySelectorAll('[data-assign-week]').forEach(target => {
-      target.addEventListener('dragover', e => { e.preventDefault(); target.classList.add('drop-hover'); });
-      target.addEventListener('dragleave', () => target.classList.remove('drop-hover'));
-      target.addEventListener('drop', e => {
+    root.querySelectorAll('[data-assign-week]').forEach(el => {
+      const act = () => assignWeek(el.getAttribute('data-assign-week'));
+      el.addEventListener('click', act);
+      if (el.tagName !== 'BUTTON') el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drop-hover'); });
+      el.addEventListener('dragleave', () => el.classList.remove('drop-hover'));
+      el.addEventListener('drop', e => {
         e.preventDefault();
-        target.classList.remove('drop-hover');
-        const payload = e.dataTransfer.getData('text/plain') || '';
-        if (payload.startsWith('ms:')) state.selectedMilestone = payload.slice(3);
-        assignMilestoneToWeek(target.getAttribute('data-assign-week'));
+        el.classList.remove('drop-hover');
+        const d = e.dataTransfer.getData('text/plain') || '';
+        if (d.startsWith('ms:')) state.selectedMilestone = d.slice(3);
+        act();
       });
     });
 
@@ -1823,12 +2175,8 @@ function mountExercise1(root, opts) {
     restoreFocus(root, focusSel);
   }
 
-  reset();
+  loadVariant(0);
 }
-
-/* =========================================================================
-   OEFENING 2 — Individueel leerplan bijstellen (2-staps: diagnose + SMART)
-   ========================================================================= */
 
 
     document.addEventListener('DOMContentLoaded', () => {
